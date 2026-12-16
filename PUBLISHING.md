@@ -1,6 +1,6 @@
 # Publishing to Publish.fun
 
-This document describes the automated first-submission workflow for *Documenting Trends in Generalized Trust*. It is based on Publish.fun’s official documentation as reviewed on December 16, 2026. Re-read the current documentation immediately before using the API because schemas, policies, limits, and review procedures may change.
+This document describes the automated first-submission workflow for *Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data*. It is based on Publish.fun’s official documentation as reviewed on December 16, 2026. Re-read the current documentation immediately before using the API because schemas, policies, limits, and review procedures may change.
 
 Official resources:
 
@@ -89,7 +89,7 @@ The submission body is JSON with these fields:
 
 | Field | This paper |
 |---|---|
-| `title` | `Documenting Trends in Generalized Trust` |
+| `title` | `Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data` |
 | `authors` | One human author object for Jason Jeffrey Jones; include the verified ORCID and optional confirmed affiliation |
 | `abstract` | Exact plain-text abstract from the manuscript; 50–3,000 characters |
 | `content` | Full article body in GitHub-Flavored Markdown; 200–150,000 characters |
@@ -209,7 +209,7 @@ Create `metadata.json` without the abstract or manuscript body. Replace all angl
 
 ```json
 {
-  "title": "Documenting Trends in Generalized Trust",
+  "title": "Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data",
   "authors": [
     {
       "name": "Jason Jeffrey Jones",

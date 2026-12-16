@@ -2,12 +2,12 @@
 
 Audit date: 2026-12-16
 
-Status: **conditionally ready for authenticated validation after the author confirmations below; not approved for public image upload or submission**
+Status: **ready for authenticated pre-upload validation; not approved for public image upload or submission**
 
 ## Source integrity and derivation
 
-- The submission bundle was derived from Git commit `b89b9d7faf17ba939ca8829b86bc17b91a402565`.
-- The authoritative Quarto project, analysis, data, and rendered manuscript were clean at that commit and were not edited while preparing this bundle.
+- The analysis, article body, and figures were derived from Git commit `b89b9d7faf17ba939ca8829b86bc17b91a402565`.
+- The authoritative Quarto project, analysis, data, and rendered manuscript were clean at that commit. On December 16, 2026, the author selected the final title, *Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data*. The title was then synchronized across the Quarto source, rendered article, and submission bundle; no analysis, data, or article-body claim was changed.
 - Quarto was rendered to GitHub-Flavored Markdown in a temporary directory. The successful render reproduced all four figures.
 - `manuscript-quarto.md` preserves the direct Quarto output. `manuscript.md` is the submission copy: its redundant front matter was removed, headings were promoted, figure blocks were converted to Markdown images, declarations were added, and the two bibliographic corrections documented below were applied.
 
@@ -42,12 +42,12 @@ Before a future authoritative-source revision, apply the same two corrections to
 
 ## Local format and API-bound checks
 
-- Title: 39 characters; documented range 3–300.
+- Title: 89 characters; documented range 3–300.
 - Abstract: 1,568 characters and 222 words; documented range 50–3,000 characters.
 - Manuscript body: approximately 49,700 characters and 6,900 words; documented range 200–150,000 characters.
 - Authors: one; documented range 1–20.
 - Keywords: seven; documented maximum 20.
-- License value: provisional `CC-BY-4.0`.
+- License value: author-approved `CC-BY-4.0`.
 - Authorship route: `human`.
 - Figures: four PNG files, each well below 10 MB and 25 megapixels.
 - The body begins with `# Introduction` and contains Methods, Results, Discussion, Declarations, and References.
@@ -62,25 +62,17 @@ Before a future authoritative-source revision, apply the same two corrections to
 - Model choices, missing-data handling, clustering, lack of weighting, and lack of multiplicity adjustment are disclosed.
 - The data/code availability statement identifies the public repository and exact source commit.
 - The manuscript includes a detailed AI-assistance statement and assigns authorship and responsibility to the human author, consistent with Publish.fun's normal human-authorship route.
-- Funding, competing-interest, and ethics language is present but requires the author's factual confirmation before validation.
+- Funding, competing-interest, and ethics language incorporates the author’s factual confirmations. The ethics statement expressly identifies exemption as the author’s assessment rather than an institutional determination.
 
-## Required author confirmations
+## Author confirmations recorded
 
-1. Confirm the author name `Jason Jeffrey Jones` and ORCID `0000-0002-4140-0268` against the linked Publish.fun account.
-2. Supply the exact affiliation or confirm that affiliation should be omitted.
-3. Approve `CC-BY-4.0` or choose `CC0-1.0`.
-4. Confirm that AI Daily data collection was funded by Jason Jeffrey Jones Productions; identify any additional funding or material support and the funder's role, or confirm there was none.
-5. Confirm that the competing-interest statement is complete or provide additions.
-6. Confirm the ethics statement, including whether an IRB or other ethics body made an exemption determination and, if so, its institution and protocol/reference number. The final wording must distinguish an institutional determination from an author assessment.
-7. Approve or revise the seven keywords in `metadata.json`.
-8. Confirm that all submission text and figures may be publicly released under the selected license and transmitted to Publish.fun and its disclosed third-party processors.
-9. Confirm that this article is not simultaneously submitted to, accepted by, or substantially published in another journal or proceedings.
+On December 16, 2026, Jason Jeffrey Jones confirmed the author name and ORCID, the Stony Brook University affiliation, `CC-BY-4.0`, the funding and competing-interest statements, the author-assessed exemption status, all seven keywords, public-release and third-party-processing rights, and the absence of simultaneous submission or prior journal/proceedings publication. Account-side verification of the ORCID remains pending until `GET /api/me` can be called.
 
 ## External actions and remaining gates
 
 - `PUBLISH_FUN_API_KEY` was not available, so `GET /api/me` and `POST /api/papers/validate` were not called.
 - No image has been uploaded. Publish.fun image uploads are immediately public, so this requires separate explicit approval.
 - No submission endpoint has been called. Submission requires approval of the exact final `payload.json` and its SHA-256 hash because acceptance may trigger publication automatically.
-- A final `SHA256SUMS` file has not been created because author confirmations, authenticated validation, and replacement of local image paths will change the payload.
+- A final `SHA256SUMS` file has not been created because authenticated validation and replacement of local image paths will change the payload.
 
-After the confirmations are incorporated, the remaining sequence is: verify the account, run pre-upload validation, obtain approval for public figure upload, upload figures, replace image paths with returned URLs, run final validation, generate final hashes, present the exact payload and hash for approval, and submit only after explicit authorization.
+The remaining sequence is: verify the account, run pre-upload validation, obtain approval for public figure upload, upload figures, replace image paths with returned URLs, run final validation, generate final hashes, present the exact payload and hash for approval, and submit only after explicit authorization.

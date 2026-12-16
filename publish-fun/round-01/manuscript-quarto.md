@@ -1,4 +1,4 @@
-# Documenting Trends in Generalized Trust
+# Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data
 Jason Jeffrey Jones
 2026-12-16
 

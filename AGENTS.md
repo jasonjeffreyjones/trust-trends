@@ -1,4 +1,4 @@
-# Documenting Trends in Generalized Trust
+# Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data
 
 The purpose of this repo is to develop a research article and submit it to publish.fun.
 

@@ -50,7 +50,7 @@ This recruitment process yields a dense view of recent responses, but not a prob
 
 ## Human subjects, consent, and privacy
 
-Respondents consented by accepting and completing the online survey and could stop participating at any time without penalty. The data collection meets the exemption criteria for survey research in 45 C.F.R. § 46.104(d)(2): the released records contain no information through which respondents’ identities can readily be ascertained, directly or through linked identifiers ([U.S. Department of Health and Human Services, 2018](#ref-hhs2018)). The processing workflow used the Prolific participant identifier only to join a survey response to that participant’s demographic record, then removed it before publication. Our analysis uses this deidentified, publicly released dataset. Some Prolific demographic values were subsequently replaced by the service with labels such as `DATA_EXPIRED` or `CONSENT_REVOKED`; we treat those labels as unavailable rather than as respondent characteristics.
+Respondents consented by accepting and completing the online survey and could stop participating at any time without penalty. In the author’s assessment, the data collection meets the exemption criteria for survey research in 45 C.F.R. § 46.104(d)(2): the released records contain no information through which respondents’ identities can readily be ascertained, directly or through linked identifiers ([U.S. Department of Health and Human Services, 2018](#ref-hhs2018)). The processing workflow used the Prolific participant identifier only to join a survey response to that participant’s demographic record, then removed it before publication. Our analysis uses this deidentified, publicly released dataset. Some Prolific demographic values were subsequently replaced by the service with labels such as `DATA_EXPIRED` or `CONSENT_REVOKED`; we treat those labels as unavailable rather than as respondent characteristics.
 
 ## Measures
 
@@ -202,15 +202,15 @@ The deidentified data analyzed in this article, the complete R analysis code, an
 
 ## Funding
 
-AI Daily data collection was funded by Jason Jeffrey Jones Productions. **AUTHOR CONFIRMATION REQUIRED:** confirm whether there was any additional funding or material support for the analysis or manuscript and state the funder’s role.
+AI Daily data collection was funded by Jason Jeffrey Jones Productions. No additional funding or material support was received for this analysis or manuscript. The funder’s interest is in providing free, open datasets; its role in this work was funding the source data collection.
 
 ## Competing interests
 
-Jason Jeffrey Jones created and controls AI Daily and Jason Jeffrey Jones Productions, the organization that funded and released the source data. **AUTHOR CONFIRMATION REQUIRED:** confirm whether this is the complete competing-interest disclosure.
+Jason Jeffrey Jones created and controls AI Daily and Jason Jeffrey Jones Productions, the organization that funded and released the source data. The funder’s interest is in providing free, open datasets. The author declares no competing interests.
 
 ## Human-subjects ethics
 
-Respondents consented by accepting and completing the online survey and could stop participating at any time without penalty. The data collection meets the exemption criteria for survey research in 45 C.F.R. § 46.104(d)(2) because the released records contain no information through which respondents’ identities can readily be ascertained, directly or through linked identifiers. This analysis uses the deidentified, publicly released dataset.
+Respondents consented by accepting and completing the online survey and could stop participating at any time without penalty. In the author’s assessment, the data collection meets the exemption criteria for survey research in 45 C.F.R. § 46.104(d)(2) because the released records contain no information through which respondents’ identities can readily be ascertained, directly or through linked identifiers. No institutional review board or other ethics body made this exemption determination. This analysis uses the deidentified, publicly released dataset.
 
 # References
 
