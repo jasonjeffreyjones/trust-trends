@@ -1,0 +1,17 @@
+---
+title: "Documenting Trends in Generalized Trust"
+author:
+  - name: Jason Jeffrey Jones
+date: last-modified
+bibliography: references.bib
+csl: https://www.zotero.org/styles/apa
+link-citations: true
+---
+
+{{< include sections/introduction.qmd >}}
+
+## References
+
+::: {#refs}
+:::
+
