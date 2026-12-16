@@ -2,6 +2,8 @@
 title: "Documenting Trends in Generalized Trust"
 author:
   - name: Jason Jeffrey Jones
+abstract: |
+  Generalized trust—the expectation that other people can usually be relied upon—has declined in the United States over recent decades, but conventional surveys provide limited resolution for examining recent change. We analyze 11,291 valid responses from AI Daily, a repeated cross-sectional survey of U.S. adult participants recruited through Prolific on 966 dates from February 16, 2024, through December 15, 2026. We compare equal 90-day endpoint windows, estimate flexible temporal trajectories, examine the stability of age and sex differences, and evaluate Democrats’ responses during symmetric 42-day windows around the November 3, 2026 election. Generalized trust was 31.6% in the ending window versus 38.2% in the beginning window, a difference of −6.5 percentage points (95% CI [−10.8, −2.3]). Trust increased strongly with age, from 29.4% among respondents aged 18–24 to 55.4% among those aged 65 or older, without clear evidence that age-group trajectories diverged. Female respondents reported less trust than male respondents (34.4% versus 39.9%), reversing the proposed direction by −5.4 points (95% CI [−7.2, −3.6]). Democrats’ post-election trust was 3.8 points lower than before the election, but the estimate was imprecise (95% CI [−11.6, 4.1]). We recommend Believe for an overall decrease, Believe for broadly stable age differences, Disbelieve for a stable female advantage, and Withhold Judgement for a post-election Democratic increase. These conclusions describe the sampled respondents rather than nationally representative population change.
 date: last-modified
 bibliography: references.bib
 ## Downloaded from https://www.zotero.org/styles/apa to local
@@ -12,6 +14,10 @@ link-citations: true
 {{< include sections/introduction.qmd >}}
 
 {{< include sections/methods.qmd >}}
+
+{{< include sections/results.qmd >}}
+
+{{< include sections/discussion.qmd >}}
 
 ## References
 

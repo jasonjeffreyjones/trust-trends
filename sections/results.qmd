@@ -1,0 +1,71 @@
+## Results
+
+```{r}
+#| label: setup-results
+#| include: false
+source("R/results-analysis.R", encoding = "UTF-8")
+```
+
+### Proposition 1: Generalized trust decreased over time
+
+```{r}
+#| label: fig-overall-trust
+#| echo: false
+#| fig-width: 13
+#| fig-height: 6.8
+#| fig-cap: "Generalized trust across the complete series and in the prespecified beginning and ending windows."
+#| fig-alt: "A time-series chart shows generalized trust gradually declining from 2024 through 2026. A comparison panel shows 38.2 percent trust in the beginning window and 31.6 percent in the ending window, a difference of negative 6.5 percentage points."
+figure_overall
+```
+
+The primary endpoint comparison was consistent with the first proposition. In the beginning 90-day window, `r scales::comma(window_estimates$n[window_estimates$window == "Beginning"])` respondents supplied valid trust responses, and `r pct(window_estimates$estimate[window_estimates$window == "Beginning"])` chose “Most people can be trusted” (95% CI [`r pct(window_estimates$conf_low[window_estimates$window == "Beginning"])`, `r pct(window_estimates$conf_high[window_estimates$window == "Beginning"])`]). Among the `r scales::comma(window_estimates$n[window_estimates$window == "End"])` respondents in the ending window, the corresponding proportion was `r pct(window_estimates$estimate[window_estimates$window == "End"])` (95% CI [`r pct(window_estimates$conf_low[window_estimates$window == "End"])`, `r pct(window_estimates$conf_high[window_estimates$window == "End"])`]). The end-minus-beginning contrast was therefore `r pp(window_difference$estimate)` (95% CI [`r pp(window_difference$conf_low)`, `r pp(window_difference$conf_high)`], *p* `r p_text(window_difference$p_value)`). The interval excludes zero and even its upper endpoint represents a decrease of more than two percentage points.
+
+The flexible full-series model told the same broad story without assuming constant change. Its estimated trust probability was `r pct(time_predictions$estimate[which.min(abs(time_predictions$Obs_Date - series_start))])` at the opening of the series and `r pct(tail(time_predictions$estimate, 1))` at the cutoff. Monthly observations fluctuated around the curve, but the fitted level was approximately flat through much of 2024 and 2025 before declining more sharply during 2026. The observed endpoint contrast is therefore part of a broader downward trajectory rather than the product of one unusual final collection date.
+
+### Proposition 2: Age differences were large and broadly stable
+
+```{r}
+#| label: fig-trust-age
+#| echo: false
+#| fig-width: 13
+#| fig-height: 8.5
+#| fig-cap: "Observed and model-estimated generalized trust over time within six age groups."
+#| fig-alt: "Six small-multiple time-series charts show that generalized trust is lowest among respondents aged 18 to 24 and rises across age categories, reaching its highest level among respondents aged 65 or older. The trajectories fluctuate but show no clear divergence over time."
+figure_age
+```
+
+Age differences were large and ordered. Across the complete series, the proportion choosing the trusting response rose from `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "18–24"])` among respondents aged 18–24 to `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "65+"])` among those aged 65 or older. The intermediate estimates increased from `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "25–34"])` at ages 25–34, to `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "35–44"])` at ages 35–44, `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "45–54"])` at ages 45–54, and `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "55–64"])` at ages 55–64. The oldest-minus-youngest contrast was `r pp(oldest_youngest_difference$estimate)` (95% CI [`r pp(oldest_youngest_difference$conf_low)`, `r pp(oldest_youngest_difference$conf_high)`], *p* `r p_text(oldest_youngest_difference$p_value)`).
+
+The group-specific trajectories changed shape somewhat, as expected with smaller samples in the oldest categories, but they did not provide clear evidence that the age gradient systematically widened, narrowed, or crossed during the series. The joint date-by-age interaction test was $\chi^2(`r age_interaction_test$degrees_freedom`) = `r scales::number(age_interaction_test$statistic, accuracy = 0.01)`$, *p* `r p_text(age_interaction_test$p_value)`. At the beginning, midpoint, and end of the fitted series, the 65-or-older group remained the highest-trust group and the 18–24 group remained the lowest or nearly lowest. Failure to detect an interaction does not establish that every age difference was literally constant, but the data show a persistent age ordering with no clear coordinated departure from stability.
+
+### Proposition 3: Female respondents did not report more trust
+
+```{r}
+#| label: fig-trust-sex
+#| echo: false
+#| fig-width: 12
+#| fig-height: 9
+#| fig-cap: "Generalized trust trajectories for female and male respondents and the model-estimated female-minus-male difference."
+#| fig-alt: "The male trust trajectory lies above the female trajectory through most of the series. A difference plot shows a negative female-minus-male estimate throughout, with uncertainty bands sometimes crossing zero."
+figure_sex
+```
+
+The directional part of the third proposition was contradicted by the observed data. Across all dates, `r pct(sex_pooled_estimates$estimate[sex_pooled_estimates$sex == "Female"])` of female respondents selected the trusting response (95% CI [`r pct(sex_pooled_estimates$conf_low[sex_pooled_estimates$sex == "Female"])`, `r pct(sex_pooled_estimates$conf_high[sex_pooled_estimates$sex == "Female"])`]), compared with `r pct(sex_pooled_estimates$estimate[sex_pooled_estimates$sex == "Male"])` of male respondents (95% CI [`r pct(sex_pooled_estimates$conf_low[sex_pooled_estimates$sex == "Male"])`, `r pct(sex_pooled_estimates$conf_high[sex_pooled_estimates$sex == "Male"])`]). Expressed in the proposition's female-minus-male direction, the difference was `r pp(female_male_difference$estimate)` (95% CI [`r pp(female_male_difference$conf_low)`, `r pp(female_male_difference$conf_high)`], *p* `r p_text(female_male_difference$p_value)`). Thus, the estimated difference was not merely inconsistent with a female advantage; it favored male respondents by about five percentage points.
+
+There was no clear evidence that this difference followed a different temporal trajectory for the two groups. The joint date-by-sex interaction test was $\chi^2(`r sex_interaction_test$degrees_freedom`) = `r scales::number(sex_interaction_test$statistic, accuracy = 0.01)`$, *p* `r p_text(sex_interaction_test$p_value)`. The fitted female-minus-male difference varied in magnitude and its interval included zero during parts of the series, but its point estimate remained on the female-lower side throughout the weekly prediction grid. The evidence is therefore compatible with a fairly stable difference, but its direction is the reverse of the proposition.
+
+### Proposition 4: Democrats' trust did not increase after the election
+
+```{r}
+#| label: fig-trust-election
+#| echo: false
+#| fig-width: 13
+#| fig-height: 6.9
+#| fig-cap: "Democrats' generalized trust during symmetric 42-day windows around the November 3, 2026 election."
+#| fig-alt: "A local time-series chart shows noisy Democratic trust proportions before and after the November 3 election, with slightly declining fitted lines on both sides. A comparison panel shows 34.0 percent before and 30.3 percent after, a difference of negative 3.8 percentage points with a confidence interval spanning zero."
+figure_election
+```
+
+The direct period comparison did not show the increase stated in the fourth proposition. Before the election, `r election_period_estimates$n[election_period_estimates$period == "Before"]` Democrats contributed valid responses and `r pct(election_period_estimates$estimate[election_period_estimates$period == "Before"])` chose the trusting response (95% CI [`r pct(election_period_estimates$conf_low[election_period_estimates$period == "Before"])`, `r pct(election_period_estimates$conf_high[election_period_estimates$period == "Before"])`]). After the election, `r election_period_estimates$n[election_period_estimates$period == "After"]` Democrats contributed responses and `r pct(election_period_estimates$estimate[election_period_estimates$period == "After"])` chose the trusting response (95% CI [`r pct(election_period_estimates$conf_low[election_period_estimates$period == "After"])`, `r pct(election_period_estimates$conf_high[election_period_estimates$period == "After"])`]). The after-minus-before difference was `r pp(election_period_difference$estimate)` (95% CI [`r pp(election_period_difference$conf_low)`, `r pp(election_period_difference$conf_high)`], *p* `r p_text(election_period_difference$p_value)`). Although the point estimate is negative, the interval remains compatible with either a moderate decrease or a small increase.
+
+The segmented model likewise supplied little evidence of an election-linked increase. At the election boundary, it estimated an immediate change of `r pp(election_jump$estimate)` (95% CI [`r pp(election_jump$conf_low)`, `r pp(election_jump$conf_high)`], *p* `r p_text(election_jump$p_value)`). The fitted trajectory declined modestly before the election and continued to decline modestly afterward; the change in slope was small and uncertain (*p* `r p_text(segmented_slope_test$p_value)`). With only 500 off-election-day Democratic responses in the local comparison and just 42 days of post-election follow-up, these estimates are imprecise. What they do show is that neither the observed period proportions nor the interrupted trajectory contains a clear post-election increase.
