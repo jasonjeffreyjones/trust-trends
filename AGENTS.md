@@ -42,3 +42,29 @@ Jones, J. J. (2024). Thinking Machines, Pondering Humans—Public Perception of 
 Jones, J. J. (2026). Support for AI Development: Automated Daily Measurement with Open Data and Code. In R. Thomson, D. Mortimore, & N. Agarwal (Eds.), Social, Cultural, and Behavioral Modeling (Vol. 16997, pp. 64–74). Springer Nature Switzerland. https://doi.org/10.1007/978-3-032-40581-4_6
 
 
+## Further Considerations
+
+### Length and audience
+
+Total intended article word count is roughly 8000. Write for a broad publish.fun audience.
+
+### Preferred citation style
+
+Use APA style Author, Year inline citations. Create and keep synced to the article a bibliography file: references.bib.
+
+### Literature scope
+
+Conduct your own scholarly search for the most relevant articles.
+
+### Novelty framing
+
+Main focus on daily measurement, recent U.S. evidence, and open/reproducible data
+
+### Voice
+
+Use first-person plural (“we examine”).
+
+### File destination
+
+The full article should be a Quarto manuscript. Place each section in its own file.
+
