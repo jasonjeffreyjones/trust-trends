@@ -81,3 +81,7 @@ Dr. Jason Jeffrey Jones created and controls AI Daily by Jason Jeffrey Jones Pro
 ### Presentation of the propositions
 
 In the Introduction reproduce the four propositions explicitly as a numbered list near the end, retaining their meaning while lightly editing for manuscript style.
+
+### Human subjects
+
+AI Daily survey respondents were recruited through Prolific.com. Sample requested was: Standard sample, Current Country of Residence = United States. Respondents consented by accepting and completing the online survey. They could opt out at any time without penalty. New respondents were recruited by increasing the original study participant count each day; the respondent pool was sampled without replacement. The identity of the respondents cannot readily be ascertained, directly or through identifiers linked to the subjects. The survey data collection qualifies as Exempt research under the criteria specified in Department of Health and Human Services code § 46.104(d)(2).
