@@ -68,3 +68,16 @@ Use first-person plural (“we examine”).
 
 The full article should be a Quarto manuscript. Place each section in its own file.
 
+### Authorship
+
+At your recommendation, describe authorship this way: list Dr. Jason Jeffrey Jones as the sole author, retaining “we” as the manuscript voice, and add a detailed AI-use disclosure such as:
+
+> OpenAI Codex, a GPT-5–based AI system, contributed substantively to literature discovery, manuscript drafting, analytical code, statistical analysis, and visualization. Dr. Jason Jeffrey Jones defined the research questions, supplied the data and project requirements, reviewed the work, and accepts responsibility for the complete article.
+
+### Data-source relationship
+
+Dr. Jason Jeffrey Jones created and controls AI Daily by Jason Jeffrey Jones Productions.
+
+### Presentation of the propositions
+
+In the Introduction reproduce the four propositions explicitly as a numbered list near the end, retaining their meaning while lightly editing for manuscript style.
