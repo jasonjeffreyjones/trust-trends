@@ -4,11 +4,14 @@ author:
   - name: Jason Jeffrey Jones
 date: last-modified
 bibliography: references.bib
-csl: https://www.zotero.org/styles/apa
+## Downloaded from https://www.zotero.org/styles/apa to local
+csl: apa.csl
 link-citations: true
 ---
 
 {{< include sections/introduction.qmd >}}
+
+{{< include sections/methods.qmd >}}
 
 ## References
 
