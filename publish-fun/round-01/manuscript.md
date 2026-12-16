@@ -98,7 +98,7 @@ OpenAI Codex, a GPT-5–based AI system, contributed substantively to literature
 
 ## Proposition 1: Generalized trust decreased over time
 
-![Generalized trust across the complete series and in the prespecified beginning and ending windows.](figures/01-overall-trust.png)
+![Generalized trust across the complete series and in the prespecified beginning and ending windows.](https://files.publish.fun/uploads/up_8kNMWdKm2q-i7t4O/figures/figure-1.png)
 
 The primary endpoint comparison was consistent with the first proposition. In the beginning 90-day window, 948 respondents supplied valid trust responses, and 38.2% chose “Most people can be trusted” (95% CI \[35.4%, 41.0%\]). Among the 923 respondents in the ending window, the corresponding proportion was 31.6% (95% CI \[28.6%, 34.9%\]). The end-minus-beginning contrast was therefore -6.5 percentage points (95% CI \[-10.8 percentage points, -2.3 percentage points\], *p* = .002). The interval excludes zero and even its upper endpoint represents a decrease of more than two percentage points.
 
@@ -106,7 +106,7 @@ The flexible full-series model told the same broad story without assuming consta
 
 ## Proposition 2: Age differences were large and broadly stable
 
-![Observed and model-estimated generalized trust over time within six age groups.](figures/02-trust-by-age.png)
+![Observed and model-estimated generalized trust over time within six age groups.](https://files.publish.fun/uploads/up_WfK0P5r14HwaU9dD/figures/figure-1.png)
 
 Age differences were large and ordered. Across the complete series, the proportion choosing the trusting response rose from 29.4% among respondents aged 18–24 to 55.4% among those aged 65 or older. The intermediate estimates increased from 33.5% at ages 25–34, to 35.4% at ages 35–44, 39.7% at ages 45–54, and 45.4% at ages 55–64. The oldest-minus-youngest contrast was 26.1 percentage points (95% CI \[20.8 percentage points, 31.3 percentage points\], *p* \< .001).
 
@@ -114,7 +114,7 @@ The group-specific trajectories changed shape somewhat, as expected with smaller
 
 ## Proposition 3: Female respondents did not report more trust
 
-![Generalized trust trajectories for female and male respondents and the model-estimated female-minus-male difference.](figures/03-trust-by-sex.png)
+![Generalized trust trajectories for female and male respondents and the model-estimated female-minus-male difference.](https://files.publish.fun/uploads/up_tkR4nnLRfK8lVkLa/figures/figure-1.png)
 
 The directional part of the third proposition was contradicted by the observed data. Across all dates, 34.4% of female respondents selected the trusting response (95% CI \[33.2%, 35.7%\]), compared with 39.9% of male respondents (95% CI \[38.5%, 41.2%\]). Expressed in the proposition’s female-minus-male direction, the difference was -5.4 percentage points (95% CI \[-7.2 percentage points, -3.6 percentage points\], *p* \< .001). Thus, the estimated difference was not merely inconsistent with a female advantage; it favored male respondents by about five percentage points.
 
@@ -122,7 +122,7 @@ There was no clear evidence that this difference followed a different temporal t
 
 ## Proposition 4: Democrats’ trust did not increase after the election
 
-![Democrats’ generalized trust during symmetric 42-day windows around the November 3, 2026 election.](figures/04-election-democrats.png)
+![Democrats’ generalized trust during symmetric 42-day windows around the November 3, 2026 election.](https://files.publish.fun/uploads/up_PSFTgijEDUN9P9c2/figures/figure-1.png)
 
 The direct period comparison did not show the increase stated in the fourth proposition. Before the election, 282 Democrats contributed valid responses and 34.0% chose the trusting response (95% CI \[28.9%, 39.6%\]). After the election, 218 Democrats contributed responses and 30.3% chose the trusting response (95% CI \[24.9%, 36.3%\]). The after-minus-before difference was -3.8 percentage points (95% CI \[-11.6 percentage points, 4.1 percentage points\], *p* = .345). Although the point estimate is negative, the interval remains compatible with either a moderate decrease or a small increase.
 
@@ -198,7 +198,7 @@ The article’s central lesson is not that every proposition receives the same k
 
 ## Data and code availability
 
-The deidentified data analyzed in this article, the complete R analysis code, and the Quarto manuscript source are publicly available at <https://github.com/jasonjeffreyjones/trust-trends>. The source version used to derive this submission is Git commit `b89b9d7faf17ba939ca8829b86bc17b91a402565`.
+The deidentified data analyzed in this article, the complete R analysis code, and the Quarto manuscript source are publicly available at <https://github.com/jasonjeffreyjones/trust-trends>. The source version used to derive this submission is Git commit `51c98c9e1505c2c8c99f4b87dfbffa23376a0ed8`.
 
 ## Funding
 

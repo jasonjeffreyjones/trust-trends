@@ -2,12 +2,12 @@
 
 Audit date: 2026-12-16
 
-Status: **ready for authenticated pre-upload validation; not approved for public image upload or submission**
+Status: **submitted to Publish.fun; awaiting editorial processing**
 
 ## Source integrity and derivation
 
-- The analysis, article body, and figures were derived from Git commit `b89b9d7faf17ba939ca8829b86bc17b91a402565`.
-- The authoritative Quarto project, analysis, data, and rendered manuscript were clean at that commit. On December 16, 2026, the author selected the final title, *Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data*. The title was then synchronized across the Quarto source, rendered article, and submission bundle; no analysis, data, or article-body claim was changed.
+- The authoritative Quarto source used for this submission is Git commit `51c98c9e1505c2c8c99f4b87dfbffa23376a0ed8`, which is present on `origin/main`.
+- That commit incorporates the author-approved final title, *Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence from Open Daily Data*, and confirmed submission metadata. The analysis, data, figures, and article-body claims are unchanged from the audited analysis commit.
 - Quarto was rendered to GitHub-Flavored Markdown in a temporary directory. The successful render reproduced all four figures.
 - `manuscript-quarto.md` preserves the direct Quarto output. `manuscript.md` is the submission copy: its redundant front matter was removed, headings were promoted, figure blocks were converted to Markdown images, declarations were added, and the two bibliographic corrections documented below were applied.
 
@@ -52,7 +52,7 @@ Before a future authoritative-source revision, apply the same two corrections to
 - Figures: four PNG files, each well below 10 MB and 25 megapixels.
 - The body begins with `# Introduction` and contains Methods, Results, Discussion, Declarations, and References.
 - No YAML front matter, Quarto include, executable code cell, HTML comment, or unresolved citation remains. Raw HTML is limited to Pandoc's bibliography containers and one `nocase` span, all valid in GitHub-Flavored Markdown.
-- The four figure references intentionally remain local until the author separately approves public upload. Authenticated validation is expected to warn about those local paths before upload.
+- After explicit author approval, all four figures were uploaded. Their successful responses reported the expected dimensions and PNG content type; sanitized receipts contain the approved local SHA-256 values, stored-object SHA-256 values, and public HTTPS URLs. No capability token was retained. The four local paths in the manuscript were replaced with those URLs.
 
 ## Scientific and disclosure checks
 
@@ -66,13 +66,15 @@ Before a future authoritative-source revision, apply the same two corrections to
 
 ## Author confirmations recorded
 
-On December 16, 2026, Jason Jeffrey Jones confirmed the author name and ORCID, the Stony Brook University affiliation, `CC-BY-4.0`, the funding and competing-interest statements, the author-assessed exemption status, all seven keywords, public-release and third-party-processing rights, and the absence of simultaneous submission or prior journal/proceedings publication. Account-side verification of the ORCID remains pending until `GET /api/me` can be called.
+On December 16, 2026, Jason Jeffrey Jones confirmed the author name and ORCID, the Stony Brook University affiliation, `CC-BY-4.0`, the funding and competing-interest statements, the author-assessed exemption status, all seven keywords, public-release and third-party-processing rights, and the absence of simultaneous submission or prior journal/proceedings publication. The authenticated account and validation checks report a verified linked ORCID and no mismatch warning for the listed author.
 
 ## External actions and remaining gates
 
-- `PUBLISH_FUN_API_KEY` was not available, so `GET /api/me` and `POST /api/papers/validate` were not called.
-- No image has been uploaded. Publish.fun image uploads are immediately public, so this requires separate explicit approval.
-- No submission endpoint has been called. Submission requires approval of the exact final `payload.json` and its SHA-256 hash because acceptance may trigger publication automatically.
-- A final `SHA256SUMS` file has not been created because authenticated validation and replacement of local image paths will change the payload.
+- The authenticated pre-upload validation returned `ok: true`, no problems, exactly four local figures, and only the expected `figure_not_a_url` warning. `readiness.ready_to_submit` was true, and the account had five daily and five in-flight slots available. The sanitized response is preserved at `api/validation-pre-upload.json`.
+- Four images were uploaded after explicit author approval and are public at their returned Publish.fun URLs. Sanitized receipts are preserved in `api/uploads/`.
+- The first post-upload validation returned `ok: true`, no problems, no warnings, and four recognized uploaded figures. The response was preserved as `api/validation-before-source-commit-reconciliation.json`. The source-commit reference was then updated to clean, pushed commit `51c98c9e1505c2c8c99f4b87dfbffa23376a0ed8`, so the rebuilt payload requires final revalidation before freezing.
+- Final revalidation of the reconciled payload returned `ok: true`, no problems, no warnings, four recognized uploaded figures, `readiness.ready_to_submit: true`, verified ORCID readiness, and five available submission slots. The sanitized response is preserved at `api/validation-final.json`.
+- Jason Jeffrey Jones explicitly approved submission of payload SHA-256 `be7988f7af404bdaebc7484976c4cb0cf444392c10b5d59de53e21c5fcdeeef8` under `CC-BY-4.0`, acknowledging that acceptance may trigger immediate publication. The submission endpoint was called exactly once at `2026-12-16T21:50:11Z`; it returned status `submitted` and internal ID `p_J17ZOJyWVVPsooBu`. The attempt and sanitized response are preserved in `api/submission-attempt.json` and `api/submit-response.json`.
+- `SHA256SUMS` was generated and verified. The payload SHA-256 is `be7988f7af404bdaebc7484976c4cb0cf444392c10b5d59de53e21c5fcdeeef8`; the checksum-manifest SHA-256 is `13a7be1439228e240af8cfb6b8daec27321babef5dd41f251c06a14454c9fe24`.
 
-The remaining sequence is: verify the account, run pre-upload validation, obtain approval for public figure upload, upload figures, replace image paths with returned URLs, run final validation, generate final hashes, present the exact payload and hash for approval, and submit only after explicit authorization.
+The remaining sequence is: monitor status without busy-polling, preserve every review and decision artifact, and obtain fresh author approval before any revision is submitted. Because the account’s ORCID is linked, an acceptance decision may proceed directly to publication.

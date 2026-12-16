@@ -1,0 +1,29 @@
+{
+  "id": "p_J17ZOJyWVVPsooBu",
+  "status": "submitted",
+  "status_url": "https://publish.fun/api/papers/p_J17ZOJyWVVPsooBu",
+  "submission_allowance": {
+    "per_day": {
+      "limit": 5,
+      "used": 1,
+      "remaining": 4,
+      "resets_in_seconds": 0
+    },
+    "in_flight": {
+      "limit": 5,
+      "used": 1,
+      "remaining": 4
+    },
+    "remaining": 4,
+    "resets_in_seconds": 0,
+    "binding": "day"
+  },
+  "identity": {
+    "orcid_verified": true,
+    "required_before": "publication",
+    "hold_days": 30,
+    "link_url": "https://publish.fun/auth/orcid",
+    "register_url": "https://orcid.org/register",
+    "note": "This account has linked its ORCID iD: accepted papers are published at once, and the full submission allowance applies."
+  }
+}

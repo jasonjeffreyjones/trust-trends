@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "problems": [],
+  "warnings": [],
+  "figures": {
+    "total": 4,
+    "uploaded": 4,
+    "external": 0,
+    "inline": 0,
+    "other": 0
+  },
+  "readiness": {
+    "ready_to_submit": true,
+    "submission_allowance": {
+      "per_day": {
+        "limit": 5,
+        "used": 0,
+        "remaining": 5,
+        "resets_in_seconds": 0
+      },
+      "in_flight": {
+        "limit": 5,
+        "used": 0,
+        "remaining": 5
+      },
+      "remaining": 5,
+      "resets_in_seconds": 0,
+      "binding": "day"
+    },
+    "identity": {
+      "orcid_verified": true,
+      "required_before": "publication",
+      "hold_days": 30,
+      "link_url": "https://publish.fun/auth/orcid",
+      "register_url": "https://orcid.org/register",
+      "note": "This account has linked its ORCID iD: accepted papers are published at once, and the full submission allowance applies."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "submitted",
+  "attempted_at": "2026-12-16T21:50:11Z",
+  "payload": "payload.json",
+  "payload_sha256": "be7988f7af404bdaebc7484976c4cb0cf444392c10b5d59de53e21c5fcdeeef8",
+  "endpoint": "https://publish.fun/api/papers/submit",
+  "submission_id": "p_J17ZOJyWVVPsooBu"
+}
