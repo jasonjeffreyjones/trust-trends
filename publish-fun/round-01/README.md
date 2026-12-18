@@ -1,6 +1,6 @@
 # Publish.fun round 1 preparation record
 
-Status: **submitted to Publish.fun; awaiting editorial processing**
+Status: **major revision requested; round-one decision archived; revision work deferred**
 
 The authoritative Quarto source used for this submission is Git commit `51c98c9e1505c2c8c99f4b87dfbffa23376a0ed8`, which is present on `origin/main`. It includes the author-approved final title and confirmed submission metadata.
 
@@ -54,6 +54,13 @@ The authoritative Quarto source used for this submission is Git commit `51c98c9e
 - A final validation returned no problems or warnings and recognized all four uploaded figures. Because the manuscript’s source-commit reference was then reconciled to the newer pushed commit, that response was preserved as `api/validation-before-source-commit-reconciliation.json` and the rebuilt payload requires one final revalidation.
 - Final revalidation of the reconciled payload returned `ok: true`, no problems, no warnings, four recognized uploaded figures, verified ORCID readiness, and five available submission slots. The response is in `api/validation-final.json`.
 - The exact approved payload was submitted once at `2026-12-16T21:50:11Z`. Publish.fun returned HTTP 202 semantics with status `submitted`, internal ID `p_J17ZOJyWVVPsooBu`, and status URL `https://publish.fun/api/papers/p_J17ZOJyWVVPsooBu`. The sanitized response is in `api/submit-response.json`.
+- The status endpoint was retrieved at `2026-12-16T22:12:05Z`. It reported `revision_requested`, with a round-one outcome of `major_revision` decided at `2026-12-16T21:54:15.742Z`. All three reviewers recommended major revision.
+
+## Round-one editorial decision
+
+The editor identified six principal revision areas: composition-adjusted estimates; daily-phase-only and equal-date-weighted estimates; specification and serial-dependence sensitivity analyses; interval or equivalence bounds for change in the age gap; clearer benchmarking and evidence of the value added by daily measurement; and support for or removal of the word “prespecified,” accompanied by a frozen reproducibility bundle.
+
+The complete retrieved record, the extracted final decision, and the three extracted reviewer reports are preserved in `api/status/`. `ROUND-01-SHA256SUMS` records checksums for the fixed archive files. No manuscript revision or revision submission has begun.
 
 ## Frozen submission
 

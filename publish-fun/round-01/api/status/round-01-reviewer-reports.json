@@ -1,0 +1,901 @@
+[
+  {
+    "round": 1,
+    "role": "reviewer",
+    "model": "~openai/gpt-sol-latest",
+    "resolved_model": "openai/gpt-6.2-sol",
+    "content": {
+      "score": 5,
+      "summary": "The paper analyzes generalized trust as an outcome in the AI Daily opt-in survey, using 11,291 valid responses to estimate change between 2024 and 2026, compare age and sex trajectories, and examine Democrats’ responses around the November 2026 election. It reports lower trust in the ending window, a persistent age ordering, lower pooled trust among female than male respondents, and an inconclusive post-election contrast among Democrats.",
+      "evidence": [
+        {
+          "url": "https://www.mcgill.ca/newsroom/channels/news/supporters-losing-political-parties-express-less-trust-fellow-citizens-study-says-373624",
+          "title": "Supporters of losing political parties express less trust in fellow citizens, study says | Newsroom - McGill University",
+          "snippet": "Published: 28 July 2026 Supporters of losing parties express more distrust of their fellow citizens after elections than do supporters of winning parties, a new study has found, with voters who more strongly disliked rival parties showing even greater distrust. “Social trust is one of the most important ingredients in a well-functioning society. This paper suggests that electoral competition – th…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/overall-predict-trust.html",
+          "title": "Americans' AI Support predicted by Generalized Trust | Jason Jeffrey Jones Productions' AI Daily Dashboard | 2026-12-16",
+          "snippet": "Americans' AI Support predicted by Generalized Trust | Jason Jeffrey Jones Productions' AI Daily Dashboard | 2026-12-16 How well does Generalized Trust predict Americans' AI Support? The current data support the following: - Generalized Trust is a statistically significant predictor of AI Support. - Higher Generalized Trust is associated with greater AI Support. - Over time, AI Support decreased…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/data/jjjp-ai-support-daily.csv",
+          "title": "",
+          "snippet": "Obs_Date,Support,Risk_Preference,Generalized_Trust,Party_1,Party_2,Age,Sex,Ethnicity,BirthCountry,ResidenceCountry,Nationality,Language,Student,Employment,Text_Response 2024-02-16,1,7,Most people can be trusted.,Democrat,NA,23,Female,White,United States,United States,United States,English,Yes,Other,\"I think it is a great tool, but that its abilities may exceed what the everyday person expects/re…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/ai-support-trend.html",
+          "title": "Over time, has support for AI development changed? | Jason Jeffrey Jones Productions' AI Daily Dashboard | 2026-12-16",
+          "snippet": "Yes, AI Support decreased over time. - Results update daily. - Based on responses from daily samples of American adults. - Aggregated to monthly estimates of AI Support. - The data suggest an annual rate of change of -0.247. - Data collection began: 2024-02-16. - Most recent data collected on: 2026-12-15. - Total Observations: 11291. #### Methods, briefly On a seven-point agreement scale, random…"
+        },
+        {
+          "url": "https://jasonjones.ninja/thinking-machines-pondering-humans/ai-trust.html",
+          "title": "8  Did Americans trust artificial intelligence? – Thinking Machines, Pondering Humans: Public Perception of Artificial Intelligence",
+          "snippet": "#### 8.1.1.2 Model 2: General personal ... These are our next candidates for predictors: generalized trust and general willingness to take risks. ... This second approach did a better job of predicting trust in AI. Trusting individuals and those more willing to take risks trusted AI more. Adding generalized trust and general willingness to take risks improved the model beyond age and sex, (F(2,4…"
+        },
+        {
+          "url": "https://jasonjones.ninja/thinking-machines-pondering-humans/agi-subsets.html",
+          "title": "3  AGI Results by Subpopulation – Thinking Machines, Pondering Humans: Public Perception of Artificial Intelligence",
+          "snippet": "In the 2024 survey, I presented respondents additional items after the AGI attitude items. Each was a standard measure from previous academic work. The first was a single-item measure of generalized trust. ## 3.3 Trust Some people are more trusting than others. As social scientists, we call this trait generalized trust. It has been measured many ways, but my favorite is very simple; it is one it…"
+        },
+        {
+          "url": "https://jasonjones.ninja/thinking-machines-pondering-humans/ai-surveys-golden-age.html",
+          "title": "10  Leading a Golden Age of Surveys – Thinking Machines, Pondering Humans: Public Perception of Artificial Intelligence",
+          "snippet": "The Social Science Dashboard Inator was the result. I wrote code to combine all the necessary parts: online surveys, respondent recruitment, and data distribution. I named the first dashboard AI Daily by Jason Jeffrey Jones Productions and began collecting data daily in April, 2024. The main goal was to measure support and opposition to further development of artificial intelligence. The headlin…"
+        },
+        {
+          "url": "https://arxiv.org/html/2412.05163v5",
+          "title": "Support for AI Development:Automated Daily Measurement with Open Data and Code",
+          "snippet": "### 4.4 Generalized Trust Individuals vary as to whether they are generally trusting or wary. Rosenberg (1956) operationalized Generalized Trust with the following item: > Generally speaking, would you say that most people can be trusted or that you can’t be too careful in dealing with people? This item is widely used to assess levels of generalized trust both within the United States in the Gen…"
+        },
+        {
+          "url": "https://github.com/jasonjeffreyjones/social-science-dashboard-inator",
+          "title": "jasonjeffreyjones/social-science-dashboard-inator",
+          "snippet": "## Overview Social Science Dashboard Inator is a web application to fully automate data collection and analysis of daily, short online surveys. ## Features - **Persistent:** Continuous measurement instead of one-off studies. - **Consistent:** A simple operationalization with repeated measurement. - **Transparent:** Shared microdata, downloadable analysis scripts. - **Standardized:** One file, st…"
+        },
+        {
+          "url": "https://arxiv.org/abs/2412.05163",
+          "title": "Support for AI Development -- Automated Daily Measurement with Open Data and Code",
+          "snippet": "arXiv:2412.05163. cs.CY. Submitted 2024-12-06. Latest version v5, 2026-06-09. ## Authors Jason Jeffrey Jones ## Details - DOI: https://doi.org/10.1007/978-3-032-40581-4_6 - License: http://creativecommons.org/licenses/by/4.0/ ## Versions - v1: 2024-12-06 - v2: 2025-02-24 - v3: 2025-04-28 - v4: 2025-06-12 - v5: 2026-06-09 ... Full text of v5. ## Abstract This manuscript presents and advocates for…"
+        },
+        {
+          "url": "https://www.pewresearch.org/2025/05/08/americans-trust-in-one-another/",
+          "title": "Americans' Declining Trust in Each Other and Reasons Behind It | Pew Research Center",
+          "snippet": "May 8, 2025 Americans trust each other less than they did a few decades ago. The share of adults who said “most people can be trusted” declined from 46% in 1972 to 34% in 2018, according to the General Social Survey. In a 2023-24 Pew Research Center poll, an identical 34% said most people can be trusted. ... In two surveys roughly five years apart, we asked Americans whether most people can be t…"
+        },
+        {
+          "url": "https://www.pewresearch.org/2025/05/08/methodology-social-trust/",
+          "title": "Methodology | Pew Research Center",
+          "snippet": "### The Religious Landscape Study The RLS is a national cross-sectional survey conducted for the Center by NORC at the University of Chicago. It was conducted in English and Spanish from July 17, 2023, to March 4, 2024, among a nationally representative sample of 36,908 respondents. ... ### General Social Survey We report on the trend in social trust from the General Social Survey (GSS). The GSS…"
+        },
+        {
+          "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/12/SR_25.12.01_social-trust_topline.pdf",
+          "title": "Topline questionnaire",
+          "snippet": "**Spring 2025 Global Attitudes Survey** **December 1, 2025 Release** ... | | | Q104. Which of the following comes closer to your view? | | | | | --- | --- | --- | --- | --- | --- | | | | **Most people can be trusted** | **Most people can’t be trusted** | **DK/Refused** | **Total** | | **U.S.** | **February, 2025** | 55 | 44 | 1 | 100 | | | **March, 2020** | 53 | 46 | 1 | 100 | | | **November, 20…"
+        },
+        {
+          "url": "https://usstats.io/s/peopleCanBeTrusted/",
+          "title": "Most People Can Be Trusted — U.S. Stats",
+          "snippet": "# MOST PEOPLE CAN BE TRUSTED percent saying most people can be trusted · 1972–2024 · higher is better · NORC General Social Survey (cumulative file 1972–2024) 24.8% 2024 (latest) 46.6% 1972 49.2% high · 1984 24.8% low · 2024 −22 pts since 1972 ... Method & caveats. Generally speaking, would you say that most people can be trusted or that you can't be too careful in dealing with people? NORC Gene…"
+        },
+        {
+          "url": "https://law.marquette.edu/poll/2026/07/07/marquette-law-school-poll-finds-a-steady-decline-by-age-in-trust-in-other-people/",
+          "title": "Marquette Law School Poll finds a steady decline, by age, in trust in other people – Marquette Law School Poll",
+          "snippet": "- Post published: July 7, 2026 ... In four polls conducted with 4,500 respondents in 2026, 77% of those born before 1960 say most people can be trusted, a markedly high level of interpersonal trust. Contrast that with those born in the 2000s, among whom only 35% say most people can be trusted. This dramatic difference is no fluke. Trust steadily declines according to age cohort, as shown in Figu…"
+        },
+        {
+          "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/social-trust_2025.05.08_topline-combined.pdf",
+          "title": "2025 PEW RESEARCH CENTER’S AMERICAN TRENDS PANEL WAVE 162 FEBRUARY 2025 FINAL TOPLINE FEBRUARY 3-9, 2025 TOTAL N= 9,544",
+          "snippet": "# 2025 PEW RESEARCH CENTER’S AMERICAN TRENDS PANEL WAVE 162 FEBRUARY 2025 FINAL TOPLINE FEBRUARY 3-9, 2025 TOTAL N= 9,544 **Note: All numbers are percentages unless otherwise noted. Percentages less than 0.5% are** **replaced by an asterisk (*). Rows/columns may not total 100% due to rounding. The** **questions presented below are part of a larger survey conducted on the American Trends** **Pane…"
+        },
+        {
+          "url": "https://doi.org/10.1001/jamahealthforum.2026.4471",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "**IMPORTANCE:** The US has experienced a reduction in social trust and a stagnation in its average life expectancy, associated, in part, with rising working-age mortality in those aged 25 to 64 years. While researchers have long theorized a link between better health and various types of trust, including social trust, the empirical evidence of that association with individual causes of US mortal…"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810249/",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "PMC13810249. JAMA Health Forum, 7(11):e264471. Published 2026-11-25. ## Authors Thomas J. Bollyky, Nishali Patel, Chloe Searchinger, Anya Hirschfeld, Heidi J. Larson, Joseph L. Dieleman ## Details - DOI: https://doi.org/10.1001/jamahealthforum.2026.4471 - PMID: 43084332 (https://pubmed.ncbi.nlm.nih.gov/43084332/) - PMCID: PMC13810249 ... ## Abstract Is eroding US social trust associated with dec…"
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election: The Social Science Journal: Vol 62, No 1",
+          "snippet": "Partisanship and generalized trust in response to the 2016 U.S. presidential election: The Social Science Journal: Vol 62, No 1 ## ABSTRACT Election outcomes often produce winner-loser gaps in political attitudes. However, existing research has largely overlooked the relationship between election outcomes and generalized trust. This article explores the impact of electoral loss on how partisan l…"
+        },
+        {
+          "url": "https://doi.org/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election",
+          "snippet": "# Partisanship and generalized trust in response to the 2016 U.S. presidential election The Social Science Journal. Published: 2021-04-02. 7 citations. ## Abstract Election outcomes often produce winner-loser gaps in political attitudes. However, existing research has largely overlooked the relationship between election outcomes and generalized trust. This article explores the impact of electora…"
+        },
+        {
+          "url": "https://ethnos.app/works/12007974",
+          "title": "Partisanship and generalized trust in response to the 2016… (2021)",
+          "snippet": "## Bibliographic Data | ID | 12007974 | | --- | --- | | Authors | Nicholas Spina (0000-0003-3816-1267, Slippery Rock University, corresponding author) | | Year | 2021 | | Volume | 62 | | Issue | 1 | | Pages | 123-135 | | Publication date | 2021-04-02 | | Open Access | No | | Type | ARTICLE | | Venue | The Social Science Journal (JOURNAL) | | Journal identifiers | ISSN: 0362-3319 • E-ISSN: 1873-5…"
+        },
+        {
+          "url": "https://doi.org/10.17632/69rk58gd29",
+          "title": "Data for Partisanship and Generalized Trust in Response to the 2016 Election",
+          "snippet": "# Data for Partisanship and Generalized Trust in Response to the 2016 Election Data Archiving and Networked Services (DANS). Published: 2020-03-28. Dataset. 0 citations. ## Abstract This paper investigates the claim that the election of Donald Trump in 2016 prompted a decline in trust among Democrats and an increase in trust among Republicans. I test these hypotheses with four-wave panel data fr…"
+        },
+        {
+          "url": "https://www.timeanddate.com/holidays/us/election-day",
+          "title": "Election Day 2026 in the United States",
+          "snippet": "Election Day 2026 in the United States # Election Day 2026 in the United States ### When Is Election Day 2026? ### Quick Facts | This year: | Tue, Nov 3, 2026 | | --- | --- | | Next year: | Tue, Nov 2, 2027 | | Last year: | Tue, Nov 4, 2025 Tue, Nov 4, 2025 New York | | Type: | Observance State Holiday 12 states See table | Election Day in the United States is held on the Tuesday after the first…"
+        },
+        {
+          "url": "https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/",
+          "title": "FEC | Election and voting information",
+          "snippet": "# Election results and voting information The Federal Election Commission (FEC) has compiled the following information about elections and voting. The FEC administers federal campaign finance laws; however, it has no jurisdiction over the laws relating to voting, voter fraud and intimidation, election results or the Electoral College. Elections are primarily governed by state law and administere…"
+        },
+        {
+          "url": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+          "title": "Congressional Primary Dates and Candidate Filing Deadlines for Ballot Access",
+          "snippet": "# 2026 CONGRESSIONAL PRIMARY DATES AND CANDIDATE FILING DEADLINES FOR BALLOT ACCESS Note: Dates Subject to Change / **S** Indicates Senate Election / General Election Date 11/03/2026 Sources: State Election Offices, Statutes and State Parties (Data as of 5/18/2026) | STATE | | CONGRESSIONAL PRIMARY DATE | CONGRESSIONAL RUNOFF DATE (IF NECESSARY) | FILING DEADLINE FOR PRIMARY BALLOT ACCESS | INDE…"
+        },
+        {
+          "url": "https://www.fec.gov/help-candidates-and-committees/dates-and-deadlines/2026-reporting-dates/electioneering-communications-periods-general-election-2026/",
+          "title": "FEC | Electioneering communications periods for general election 2026",
+          "snippet": "# Electioneering communications periods: general election (2026) ... The following chart provides the electioneering communications period for the general election. During this EC period, 24-hour disclosure of electioneering communications is required. (Use Form 9.) ## Electioneering communications period for the general election | | Election date | EC 24-Hour Notice period | | --- | --- | --- |…"
+        },
+        {
+          "url": "https://govgalaxy.com/calendar/events/us-2026-general-election",
+          "title": "2026 United States General Election | GovGalaxy",
+          "snippet": "# 2026 United States General Election Tuesday, November 3, 2026 in United States. Source: Federal Election Commission · checked October 6, 2026› 2026 federal general election date (opens in a new tab) · fec.gov 39 days ago · Completed ## Date and details The regularly scheduled federal general election for the U.S. House and Senate. State and local offices may also appear; use the linked officia…"
+        },
+        {
+          "url": "https://www.fec.gov/help-candidates-and-committees/filing-reports/election-cycle-aggregation/",
+          "title": "Election cycle and aggregation",
+          "snippet": "An election cycle begins the day after the previous general election for a given federal office and ends on the date of the general election for that office. The number of years in an election cycle differs according to the federal office sought. The election cycle spans two years for House of Representatives candidates, four years for presidential candidates, and six years for Senate candidates…"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.electstud.2026.103082",
+          "title": "Election outcomes and social trust in polarized times",
+          "snippet": "# Election outcomes and social trust in polarized times Electoral Studies. Published: 2026-05-12. 0 citations. ## Identifiers - DOI: https://doi.org/10.1016/j.electstud.2026.103082 ## Abstract Prior research shows that after an election, voters who supported the winning party express greater trust in political institutions and the democratic process than those who supported losing parties. In th…"
+        },
+        {
+          "url": "https://sda.berkeley.edu/sdaweb/docs/gss24rel1/DOC/hcbk0640.htm",
+          "title": "GSS 1972-2024 Cumulative Datafile - Release 1",
+          "snippet": "### Trust trust1 Can people be trusted (see Codebook) Text of this Question or Item ``` C. Generally speaking, would you say that most people can be trusted or that you need to be very careful in dealing with people? ``` | Cells contain: -Valid row pct. -N of cases | | trust1 | | | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | | | 1 can trust | 2 need to be very careful | .d…"
+        },
+        {
+          "url": "https://www.fec.gov/help-candidates-and-committees/dates-and-deadlines/2026-reporting-dates/coordinated-communications-periods-congressional-general-election-2026/",
+          "title": "FEC | Dates and deadlines | Coordinated communications periods for 2026 congressional general election",
+          "snippet": "The following chart provides the 90-day coordinated communications (CC) period for the 2026 congressional general election. ... ## Coordinated communications period for congressional general election | | Election date | CC period (90-days prior through date of general election) | | --- | --- | --- | | General election | 11/03/2026 | 08/05/2026 - 11/03/2026 |"
+        },
+        {
+          "url": "https://jasonjones.ninja/misc/slides-Jones-AI-Daily-SocSci-2025.pdf",
+          "title": "Americans' Support for AI Development - Nowcasted Daily with Open Data and Methods",
+          "snippet": "### AI Daily Methods (Specific) • Primary Item: How much do you agree with the following statement: I support further development of artificial intelligence. • Seven-point Likert scale. • Additional items: • Rationale • Generalized Trust • Risk Willingness • Political Party Affiliation • 11 new Rs per day. Total N over 5,000."
+        },
+        {
+          "url": "https://www.fec.gov/calendar/",
+          "title": "Calendar | FEC",
+          "snippet": "## Your web browser is not supported ... [Federal Election Commission | United States of America](/) * [Calendar](/calendar/) ... Edit filters Elections, deadlines and compliance Election dates * All elections Includes primary, general and special elections as well as caucuses and conventions"
+        },
+        {
+          "url": "https://zenodo.org/records/20615234/export/json",
+          "title": "",
+          "snippet": "custom_fields.code:codeRepository: https://github.com/jasonjeffreyjones/Jason-Jeffrey-Jones-Productions-AI-Daily-Dashboard ... J. (2026). Support for AI Development: Automated Daily Measurement with Open Data and Code. In R. ... Mo ... 16997, pp. 64–74)."
+        },
+        {
+          "url": "https://www.healthdata.org/research-analysis/library/social-trust-us-life-expectancy-and-causes-us-working-age-mortality",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | Institute for Health Metrics and Evaluation",
+          "snippet": "Greater trust was also associated with fewer disability-adjusted life-years ... However, there was no statistically significant association between the causes of US working-age mortality and trust in the press, science, the executive branch, or medicine."
+        },
+        {
+          "url": "https://www.cfr.org/articles/americans-trust-each-other-less-and-its-making-them-sick",
+          "title": "Americans Trust Each Other Less and It’s Making Them Sick | Council on Foreign Relations",
+          "snippet": "adults, U.S. social trust has roughly halved, from ... age cohort; by 2024, the level of social trust among Americans aged eighteen to twenty-nine dropped to just 11.9 percent, a whopping fourteen percentage points lower than the next-lowest age cohort."
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | Health Policy | JAMA Health Forum | JAMA Network",
+          "snippet": "In 1984, 49.2% (95% UI, 45.8%-52.5%) of the US population said that they “trust most people,” while this quantity shrunk to 25.4% (95% UI, 22.5%-28.3%) in 2024. ... The ... % UI, 6.0%-17.8%), 14 percentage points lower than the next lowest age-cohort."
+        },
+        {
+          "url": "https://www.fec.gov/introduction-campaign-finance/how-to-research-public-records/election-dates/",
+          "title": "FEC | Election Dates",
+          "snippet": "F ... # Election Dates A list of primary dates as well as ballot access dates for those running for President, Senate, and House. - 2026 Congressional Primary Dates - 2024 Presidential and Congressional Primary Dates - 2022 Congressional Primary Dates"
+        },
+        {
+          "url": "https://peerquantis.org/articles/774445",
+          "title": "Social Trust, US Life Expectancy, and the | Peer Quantis",
+          "snippet": "Greater trust was also associated with fewer disability-adjusted life-years per 10 000 population for 18 of the 25 tested health conditions explored, including many cardiometabolic diseases and opioid use disorder. However, there was no statistically"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-032-40581-4_6",
+          "title": "Support for AI Development -- Automated Daily Measurement with Open Data and Code",
+          "snippet": "Figure 3 displays AI Support as a function of time ... While AI Support was generally higher for those who endorsed the idea most people can be trusted (p = 0.020), support increased for both Careful (p = 0.004) and Trusting (p = 0.015) respondents."
+        },
+        {
+          "url": "https://media.jamanetwork.com/media-releases/10.1001/jamahealthforum.2026.4471",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "### November 25, 2026 at 11:00 AM EST This cross-sectional study examines the role of social trust in the recent decline of US longevity and assesses the association between levels of trust and state-level differences in the causes of working-age"
+        },
+        {
+          "url": "https://electionstudies.org/wp-content/plugins/anes-bib-dev/data/ANES_Bib.txt",
+          "title": "",
+          "snippet": "Adorf, Philipp 2026 Violence as a Tool of ... Spina, Nicholas 2020 Partisanship and generalized trust in response to the 2016 U.S. presidential election The Social Science Journal https://doi.org/10.1080/03623319.2021.1899361 Journal Article 1996"
+        },
+        {
+          "url": "https://exa.ai/library/publication/20bzpzpbb4l",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "Since 1984, social trust for the US has generally declined, with a few temporary ... In 1984, 49.2% (95% UI, 45.8%-52.5%) of the US population said that they “trust most people,” while this quantity shrunk to 25.4% (95% UI, 22.5%-28.3%) in 2024."
+        },
+        {
+          "url": "https://exa.ai/library/publication/ppjlk0prn4f",
+          "title": "Election outcomes and social trust in polarized times",
+          "snippet": "# Election outcomes and social trust in polarized times Electoral Studies. Published: 2026-05-12. 0 citations. ... - DOI: https://doi.org/10.1016/j.electstud.2026.103082 ... Using survey data from six national and eleven subnational elections in"
+        },
+        {
+          "url": "https://github.com/jasonjeffreyjones/Jason-Jeffrey-Jones-Productions-AI-Daily-Dashboard",
+          "title": "jasonjeffreyjones/Jason-Jeffrey-Jones-Productions-AI-Daily-Dashboard",
+          "snippet": "The **Jason Jeffrey Jones Productions AI Daily Dashboard** is an online dashboard presenting the American public's current and ... The results come from *daily* repeating surveys. For methodological details read https://arxiv.org/pdf/2412.05163"
+        },
+        {
+          "url": "https://zenodo.org/records/20615234",
+          "title": "Support for AI Development: Automated Daily Measurement with Open Data and Code | Zenodo",
+          "snippet": "J. ... Support for AI Development: Automated Daily ... In R. Thomson, D. Mortimore, & N. Agarwal (Eds.), Social, Cultural, and Behavioral Modeling (Vol. 16997, pp. 64–74). Springer Nature Switzerland. https://doi.org/10.1007/978-3-032-40581-4_6"
+        },
+        {
+          "url": "https://www.booksci.cn/literature/91327137.htm",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential - Book学术",
+          "snippet": "# Partisanship and ... IF 2.3 4区 社会学 Q2 SOCIAL SCIENCES, INTERDISCIPLINARY Social Science Journal Pub Date : 2021-04-02 DOI:10.1080/03623319.2021.1899361 Nicholas Spina {\"title\":\"Partisanship and generalized trust in response to the 2016 U.S."
+        }
+      ],
+      "prior_art": [
+        {
+          "url": "https://doi.org/10.1007/978-3-032-40581-4_6",
+          "title": "Support for AI Development -- Automated Daily Measurement with Open Data and Code",
+          "relation": "Uses trust to stratify AI-support trajectories rather than modeling trust itself as the outcome in Results."
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election",
+          "relation": "Provides the election-response precedent for Proposition 4."
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "relation": "Provides the long-run national trend benchmark cited in the Introduction."
+        },
+        {
+          "url": "https://law.marquette.edu/poll/2026/07/07/marquette-law-school-poll-finds-a-steady-decline-by-age-in-trust-in-other-people/",
+          "title": "Marquette Law School Poll finds a steady decline, by age, in trust in other people",
+          "relation": "Reports a similar age ordering in 2026, limiting the novelty of Proposition 2’s pooled gradient."
+        }
+      ],
+      "questions": [
+        "For Results Proposition 2, how much widening or narrowing of the oldest–youngest probability gap can the data rule out?",
+        "For Methods and Results Proposition 4, what motivated the predicted Democratic increase before examining the data, and how does the contrast change when Democratic identifiers and leaners are analyzed separately?",
+        "For Declarations, can readers obtain a frozen data-and-code bundle with dependency versions and a single command that regenerates all results?"
+      ],
+      "strengths": [
+        "Methods specifies the item coding, demographic exclusions, and calendar windows clearly enough to reconstruct the primary contrasts from the stated snapshot.",
+        "Results Proposition 4 and its Discussion distinguish the period-average contrast from the fitted discontinuity and correctly treat both as inconclusive rather than as evidence of no increase.",
+        "Discussion Limitations explicitly distinguishes changes across successive opt-in samples from national trends and within-person change."
+      ],
+      "confidence": 4,
+      "weaknesses": [
+        "Discussion’s “What daily measurement contributed” does not quantify any gain over coarser aggregation or benchmark the overlapping age pattern against the 2026 Marquette polls, leaving the significance of the high-frequency contribution unestablished.",
+        "Methods and Results Proposition 1 compare a baseline that mixes weekly batches with daily recruitment against a daily-only endpoint, without showing daily-phase-only, equal-date-weighted, or composition-standardized estimates.",
+        "Results Propositions 1–4 use date-clustered intervals that do not address dependence across nearby dates, and Proposition 1’s claim of a sharper decline in 2026 is not tested for sensitivity to spline flexibility or window choice.",
+        "Discussion Proposition 2 endorses stability based on persistent rank ordering and a non-significant log-odds interaction, neither of which bounds changes in probability-point gaps by a practically meaningful margin.",
+        "Methods and Results Proposition 4 do not show whether the six unobserved post-election dates, the pooling of identifiers with leaners, or alternative local windows materially change the estimates.",
+        "Declarations identifies a repository commit, but the supplied evidence shows only the rolling archive and does not establish that the pinned snapshot and workflow reproduce the reported results or that the endpoint windows were prespecified."
+      ],
+      "fact_checks": [
+        {
+          "claim": "The Introduction reports that the national share saying most people can be trusted fell from about 49% in 1984 to 25% in 2024.",
+          "quote": "while this quantity shrunk to 25.4% (95% UI, 22.5%-28.3%) in 2024.",
+          "verdict": "supported",
+          "source_url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251"
+        },
+        {
+          "claim": "Methods gives November 3, 2026 as the general election date.",
+          "quote": "General Election Date 11/03/2026",
+          "verdict": "supported",
+          "source_url": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
+        },
+        {
+          "claim": "Methods says AI Daily asked respondents to choose between trusting most people and saying one cannot be too careful.",
+          "quote": "Generally speaking, would you say that most people can be trusted or that you can’t be too careful in dealing with people?",
+          "verdict": "supported",
+          "source_url": "https://arxiv.org/html/2412.05163v5"
+        },
+        {
+          "claim": "Results Proposition 1 reports a 6.5-point decline between the two 90-day windows.",
+          "quote": null,
+          "verdict": "not_enough_evidence",
+          "source_url": null
+        },
+        {
+          "claim": "Discussion Proposition 2 concludes that age differences were broadly stable over the observation period.",
+          "quote": null,
+          "verdict": "not_enough_evidence",
+          "source_url": null
+        },
+        {
+          "claim": "Results Proposition 4 reports a 3.8-point lower trust rate among Democrats after the election than before it.",
+          "quote": null,
+          "verdict": "not_enough_evidence",
+          "source_url": null
+        }
+      ],
+      "evidence_round": 1,
+      "recommendation": "major_revision",
+      "novelty_assessment": "The closest prior work to Methods and Results is the AI Daily platform paper (https://doi.org/10.1007/978-3-032-40581-4_6), which already used the same survey and trust item to explain AI support, while the 2016 election study (https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361) establishes a precedent for the partisan election question. The trust-as-outcome trajectories and November 2026 contrast in Results are not shown in these sources, but the novelty is a new descriptive use of an existing series, and the paper does not establish what its daily resolution reveals that coarser summaries would miss."
+    },
+    "error": null
+  },
+  {
+    "round": 1,
+    "role": "reviewer",
+    "model": "~google/gemini-flash-latest",
+    "resolved_model": "google/gemini-4-hydrogen",
+    "content": {
+      "score": 6,
+      "summary": "This paper analyzes 11,291 valid responses from the AI Daily repeated cross-sectional survey of U.S. adults on Prolific (February 2024–December 2026) to evaluate four propositions about generalized trust. It recommends Believe for an overall decline (−6.5 percentage points) and broadly stable age differences, Disbelieve for a female trust advantage (finding −5.4 percentage points for female vs. male), and Withhold Judgement for a post-election Democratic increase after November 3, 2026.",
+      "evidence": [
+        {
+          "url": "https://jasonjones.ninja/thinking-machines-pondering-humans/ai-trust.html",
+          "title": "8  Did Americans trust artificial intelligence? – Thinking Machines, Pondering Humans: Public Perception of Artificial Intelligence",
+          "snippet": "On average, Americans neither agreed nor disagreed that they trusted `the average American` to do the right thing. On average, they trusted ... #### 8.1.1.2 Model 2: General personal dispositions Individuals differ in how trusting they are and how much they prefer safety to risk. These are our next candidates for predictors: generalized trust and general willingness to take risks. I borrow existing survey items to…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/overall-predict-trust.html",
+          "title": "Americans' AI Support predicted by Generalized Trust | Jason Jeffrey Jones Productions' AI Daily Dashboard | 2026-12-16",
+          "snippet": "How well does Generalized Trust predict Americans' AI Support? The current data support the following: - Generalized Trust is a statistically significant predictor of AI Support. - Higher Generalized Trust is associated with greater AI Support. - Over time, AI Support decreased. Good to know: - Results update daily. - Based on responses from daily samples of American adults. - Aggregated over the entire data. - D…"
+        },
+        {
+          "url": "https://jasonjones.ninja/thinking-machines-pondering-humans/ai-surveys-golden-age.html",
+          "title": "10  Leading a Golden Age of Surveys – Thinking Machines, Pondering Humans: Public Perception of Artificial Intelligence",
+          "snippet": "The idea was to do the opposite of one-shot, massed survey snapshots. Instead, I wanted to capture many frames in the movie of public opinion on AI. ... So I decided to build my own daily survey system. The Social Science Dashboard Inator was the result. I wrote code to combine all the necessary parts: online surveys, respondent recruitment, and data distribution. I named the first dashboard AI Daily by Jason Jef…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/overall-predict-risk.html",
+          "title": "Americans' AI Support predicted by Risk Preference | Jason Jeffrey Jones Productions' AI Daily Dashboard | 2026-12-16",
+          "snippet": "How well does Stated Risk Preference predict Americans' AI Support? The current data support the following: - Stated Risk Preference is a statistically significant predictor of AI Support. - Higher Stated Risk Preference is associated with greater AI Support. Good to know: - Results update daily. - Based on responses from daily samples of American adults. - Aggregated over the entire data. - Data collection began…"
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | Health Policy | JAMA Health Forum | JAMA Network",
+          "snippet": "Anya Hirschfeld, MSc<sup>1</sup>; Heidi J. Larson, PhD<sup>2</sup>; Joseph L. Dieleman, PhD<sup>2</sup> ... <sup>2</sup><sup>, 4</sup> During this same time period, the share of US adults who say “most people can be trusted”—referred to as social trust—has also fallen, from 49% in 1984 to 25% in 2024.<sup>5</sup> Here, too, the US is anomalous. ... We extracted data from the GSS, a nationally representative, mult…"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810249/",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "## Abstract Is eroding US social trust associated with declining US life expectancy and rising working-age mortality and, if so, through which mechanisms? In this cross-sectional study using survey data among US individuals from 1972 to 2024, state-level differences in social trust were associated with reduced adult mortality, higher life expectancy, and fewer disability-adjusted life-years for 18 of the 25 healt…"
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election: The Social Science Journal: Vol 62, No 1",
+          "snippet": "Partisanship and generalized trust in response to the 2016 U.S. presidential election: The Social Science Journal: Vol 62, No 1 ## ABSTRACT Election outcomes often produce winner-loser gaps in political attitudes. However, existing research has largely overlooked the relationship between election outcomes and generalized trust. This article explores the impact of electoral loss on how partisan losers view the tru…"
+        },
+        {
+          "url": "https://arxiv.org/html/2412.05163v5",
+          "title": "Support for AI Development:Automated Daily Measurement with Open Data and Code",
+          "snippet": "This manuscript presents and advocates for a new form of scientific communication: free and open nowcasting of public opinion via web dashboard. I present an open-source automated system that gathers new human responses to survey items daily, anonymizes and publicly distributes microdata, and presents analyses through a publicly viewable Web dashboard. A demonstration implementation tracked support for further de…"
+        },
+        {
+          "url": "https://journals.sagepub.com/doi/10.1177/00491241241234871",
+          "title": "How Valid Are Trust Survey Measures? New Insights From Open-Ended Probing Data and Supervised Machine Learning - Camille Landesvatter, Paul C. Bauer, 2025",
+          "snippet": "## Abstract Trust is a foundational concept of contemporary sociological theory. Still, empirical research on trust relies on a relatively small set of measures. These are increasingly debated, potentially undermining large swathes of empirical evidence. Drawing on a combination of open-ended probing data, supervised machine learning, and a U.S. representative quota sample, our study compares the validity of stan…"
+        },
+        {
+          "url": "https://arxiv.org/html/2412.05163",
+          "title": "Support for AI Development:Automated Daily Measurement with Open Data and Code",
+          "snippet": "To pilot the Social Science Dashboard Inator, the author fielded a survey to American adults. The automated loop (Table 1) delivered the survey to a random selection of 11 respondents from the approximately 90,000 eligible Prolific users every day. The survey began running on April 18, 2024 and has run continuously since. More than 8000 respondents have provided data. ... Measures of Generalized Trust (Uslaner, 2…"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/self-reported-trust-attitudes?tab=table",
+          "title": "Share of people agreeing with the statement \"most people can be trusted\", 1984 to 2022",
+          "snippet": "# Share of people agreeing with the statement \"most people can be trusted\" 1984 to 2022 Trust in others (percent) | Country or region | 1984 | 2022 | Trend | Absolute Change | Relative Change | | --- | --- | --- | --- | --- | --- | ... | United States | 39% | 37% | | -2 pp | -6% | ... ## Share of people agreeing with the statement \"most people can be trusted\" Description % of respondents replying \"Most people can…"
+        },
+        {
+          "url": "https://usstats.io/s/peopleCanBeTrusted/",
+          "title": "Most People Can Be Trusted — U.S. Stats",
+          "snippet": "# MOST PEOPLE CAN BE TRUSTED percent saying most people can be trusted · 1972–2024 · higher is better · NORC General Social Survey (cumulative file 1972–2024) 24.8% 2024 (latest) 46.6% 1972 49.2% high · 1984 24.8% low · 2024 −22 pts since 1972 50 Years Since 2000 10 Years 5 Years 1 Year ... Method & caveats. Generally speaking, would you say that most people can be trusted or that you can't be too careful in deal…"
+        },
+        {
+          "url": "https://happy.t3.tigrisfiles.io/long-retreat-of-trust.html",
+          "title": "The Long Retreat of Trust — and What It Costs in Happiness",
+          "snippet": "Data essay · GSS cumulative file, weighted Since 1972, the General Social Survey has put the same blunt question to Americans: generally speaking, would you say that most people can be trusted, or that you can't be too careful in dealing with people? In that first year, 46.6 percent — very nearly half — chose trust. In 2024, 24.8 percent did. ... ## Fifty years, one direction The chart’s honesty requires admittin…"
+        },
+        {
+          "url": "https://jasonjones.ninja/papers/Giorgi-et-al-2024-Quantifying-generalized-trust-in-individuals-and-counties-using-language.pdf",
+          "title": "Quantifying generalized trust in individuals and counties using language",
+          "snippet": "TYPE Original Research PUBLISHED 07 June 2024 DOI 10.3389/frsps.2024.1384262 ... Trust is predictive of civic cooperation and economic growth. Recently, the U.S. public has demonstrated increased partisan division and a surveyed decline in trust in institutions. There is a need to quantify individual and community levels of trust unobtrusively and at scale. Using observations of language across more than 16,000 F…"
+        },
+        {
+          "url": "https://jasonjones.ninja/thinking-machines-pondering-humans/agi-subsets.html",
+          "title": "3  AGI Results by Subpopulation – Thinking Machines, Pondering Humans: Public Perception of Artificial Intelligence",
+          "snippet": "## 3.3 Trust Some people are more trusting than others. As social scientists, we call this trait generalized trust. It has been measured many ways, but my favorite is very simple; it is one item with two possible responses: > Generally speaking, would you say that most people can be trusted or that you can’t be too careful in dealing with people? > > - Most people can be trusted > - You can’t be too careful in de…"
+        },
+        {
+          "url": "https://www.hks.harvard.edu/publications/who-trusts-others",
+          "title": "Who Trusts Others? | Harvard Kennedy School",
+          "snippet": "# Who Trusts Others? Journal of Public Economics Vol. 85, Issue 2, Pages 207-234 August 2002 ### HKS Authors See citation below for complete author information. Eliana La Ferrara Professor of Public Policy ### Abstract Both individual experiences and community characteristics influence how much people trust each other. Using individual level data drawn from US localities we find that the strongest factors associa…"
+        },
+        {
+          "url": "https://cepr.org/publications/dp2646",
+          "title": "DP2646 Who Trusts Others? | CEPR",
+          "snippet": "# DP2646 Who Trusts Others? - Alberto Alesina Eliana La Ferrara - Published: 19 Dec 2000 Revised: 8 May 2019 Both individual experiences and community characteristics influence how much people trust each other. Using individual level data drawn from US localities we find that the strongest factors associated with low trust are: i) a recent history of traumatic experiences; ii) belonging to a group that historical…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/about.html",
+          "title": "About Jason Jeffrey Jones Productions' AI Daily Dashboard",
+          "snippet": "The Jason Jeffrey Jones Productions' AI Daily Dashboard (this website) is one instantiation of a social science dashboard inator. It provides daily-compounding data that is free for anyone to use under a Creative Commons Attribution license. All funding provided by Jason Jeffrey Jones Productions. ... You may download the full, raw microdata. I host cumulative backups on the Open Science Framework at https://osf…"
+        },
+        {
+          "url": "https://jasonjones.ninja/misc/slides-Jones-AI-Daily-SocSci-2025.pdf",
+          "title": "Americans' Support for AI Development - Nowcasted Daily with Open Data and Methods",
+          "snippet": "### AI Daily Methods (Specific) • Primary Item: How much do you agree with the following statement: I support further development of artificial intelligence. • Seven-point Likert scale. • Additional items: • Rationale • Generalized Trust • Risk Willingness • Political Party Affiliation • 11 new Rs per day. Total N over 5,000. Chart shows that Americans' support for AI has increased over time. Chart shows that Re…"
+        },
+        {
+          "url": "https://doi.org/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election",
+          "snippet": "# Partisanship and generalized trust in response to the 2016 U.S. presidential election The Social Science Journal. Published: 2021-04-02. 7 citations. ## Abstract Election outcomes often produce winner-loser gaps in political attitudes. However, existing research has largely overlooked the relationship between election outcomes and generalized trust. This article explores the impact of electoral loss on how par…"
+        },
+        {
+          "url": "https://api.osf.io/v2/nodes/zk9q4",
+          "title": "Partisanship and Generalized Trust in Response to the 2016 Election",
+          "snippet": "OSF Preprints (OSF Preprints). Published: 2020-09-19. Preprint. 0 citations. ## Abstract Research on the winner-loser gap shows a link between election outcomes and partisan attitudes toward political institutions and democracy. However, the literature has largely overlooked whether this relationship holds for general feelings of trust. This article explores how the strength of partisan attachment shapes changes…"
+        },
+        {
+          "url": "https://www.sru.edu/news/good-news-040621a",
+          "title": "Spina’s research published in journal article and textbook chapter | Slippery Rock University",
+          "snippet": "April 6, 2021 Nicholas Spina, a Slippery Rock University assistant professor of political science, wrote an article that was published in The Social Science Journal, the official journal of the Western Social Science Association that publishes research on social sciences, including theoretical, speculative model, statistical and mathematical contributions. Spina’s article, titled “Partisanship and generalized tr…"
+        },
+        {
+          "url": "https://doi.org/10.17605/osf.io/zk9q4",
+          "title": "Partisanship and Generalized Trust in Response to the 2016 Election",
+          "snippet": "Open MIND. Published: 2020-01-01. Preprint. 0 citations. ## Abstract Research on the winner-loser gap shows a link between election outcomes and partisan attitudes toward political institutions and democracy. However, the literature has largely overlooked whether this relationship holds for general feelings of trust. This article explores how the strength of partisan attachment shapes changes in trust in respons…"
+        },
+        {
+          "url": "https://ethnos.app/works/12007974",
+          "title": "Partisanship and generalized trust in response to the 2016… (2021)",
+          "snippet": "## Bibliographic Data | ID | 12007974 | | --- | --- | | Authors | Nicholas Spina (0000-0003-3816-1267, Slippery Rock University, corresponding author) | | Year | 2021 | | Volume | 62 | | Issue | 1 | | Pages | 123-135 | | Publication date | 2021-04-02 | | Open Access | No | | Type | ARTICLE | | Venue | The Social Science Journal (JOURNAL) | | Journal identifiers | ISSN: 0362-3319 • E-ISSN: 1873-5355 | | Publisher…"
+        },
+        {
+          "url": "https://doi.org/10.17632/69rk58gd29.1",
+          "title": "Data for Partisanship and Generalized Trust in Response to the 2016 Election",
+          "snippet": "# Data for Partisanship and Generalized Trust in Response to the 2016 Election Data Archiving and Networked Services (DANS). Published: 2020-03-28. Dataset. 0 citations. ## Abstract This paper investigates the claim that the election of Donald Trump in 2016 prompted a decline in trust among Democrats and an increase in trust among Republicans. I test these hypotheses with four-wave panel data from Pew Research's…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/ryerson-project/item-results/3-believe-most-people.html",
+          "title": "Ryerson Project Item 3 Report",
+          "snippet": "# I believe most people can be trusted. American adults' average (mean) response was 4.90 on a scale of 0 (Disagree) to 10 (Agree). 1,674 responses have been collected (so far) from 2026-05-01 to 2026-11-21. ## Descriptive Statistics | Mean | 4.90 | | --- | --- | | Median | 5.00 | | Standard deviation | 2.42 | | N | 1,674 | | Standard error | 0.059 | ## Comparison to Other Items Based on all-time mean agreement,…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/research-questions.html",
+          "title": "Research Questions addressed by Jason Jeffrey Jones Productions' AI Daily Dashboard",
+          "snippet": "#### Research Questions: - Over time, has support for AI development changed? - Are Democrats and Republicans polarizing on AI Support? - Which of the following is the best predictor of Americans' AI Support? - Risk Preference - Generalized Trust - Sex - Age - In their own words, what do Americans say about artificial intelligence? Yes, you may see and use the raw survey data. As of 2026-12-05, a total of 11182…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/ai-support-trend.html",
+          "title": "Over time, has support for AI development changed? | Jason Jeffrey Jones Productions' AI Daily Dashboard | 2026-12-16",
+          "snippet": "Yes, AI Support decreased over time. - Results update daily. - Based on responses from daily samples of American adults. - Aggregated to monthly estimates of AI Support. - The data suggest an annual rate of change of -0.247. - Data collection began: 2024-02-16. - Most recent data collected on: 2026-12-15. - Total Observations: 11291."
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/self-reported-trust-attitudes?time=1984..2022",
+          "title": "Share of people agreeing with the statement \"most people can be trusted\", 1984 vs. 2022",
+          "snippet": "% of respondents replying \"Most people can be trusted\" when asked \"Generally speaking, would you say that most people can be trusted or that you need to be very careful in dealing with people?\" Possible answers include \"Most people can be trusted\", \"Do not know\" and \"Need to be very careful\"."
+        },
+        {
+          "url": "https://doi.org/10.31234/osf.io/wp4d2_v3",
+          "title": "Relational Mobility Is Associated with Generalized Trust but not Intimacy: A Survey of Individuals from the U.S. and Japan",
+          "snippet": "We conducted a cross-cultural survey ... The data were collected online in August 2023. We recruited participants from the U.S. and Japan using Prolific (an online platform for recruiting research participants) and CrowdWorks (a crowdsourcing service in Japan), respectively. The U.S."
+        },
+        {
+          "url": "https://www.researchgate.net/publication/394888051_Beliefs_versus_Reality_People_Overestimate_the_Actual_Dishonesty_of_Others",
+          "title": "Beliefs versus Reality: People Overestimate the Actual Dishonesty of Others | Request PDF",
+          "snippet": "We examine key aspects of data quality for online behavioral research between selected platforms (Amazon Mechanical Turk, CloudResearch, and Prolific) and panels (Qualtrics and Dynata). ... We found considerable differences between the sites, especially in"
+        },
+        {
+          "url": "https://doi.org/10.1001/jamahealthforum.2026.4471",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "Higher social trust was also associated with key healthy behaviors, including physical activity, the proportion ... A 10% increase in social trust was associated with a 0.3% (95% UI, −0.03% to –0.6%) decrease in the prevalence of smoking. ... 0 ... was"
+        },
+        {
+          "url": "https://www.ifo.de/sites/default/files/docbase/docs/cesifo1_wp11954.pdf",
+          "title": "CESifo Working Paper No. 11954",
+          "snippet": "2,928 participants through Prolific Academic in the summer of 2024 from Australia, Canada, Chile, India, Kenya, Mexico, New Zealand, South Africa, Spain, the United Kingdom, and the United States. The study was administered in Spanish in Chile, Mexico,"
+        },
+        {
+          "url": "https://usstats.io/trust-institutions/",
+          "title": "Trust & Institutions — U.S. Stats",
+          "snippet": "Most People Can Be Trusted percent saying most people can be trusted · 1976–2024 · NORC General Social Survey (cumulative file 1972–2024) 24.8% 2024 −18 pts since 1976 43% ... | 1984 | 44 | | 49.2 | 29 | | 51 | | 58 | 48 | 29 | 49.9 | | 29 | 51 | 64 |"
+        },
+        {
+          "url": "https://www.lifescience.net/publications/2322567/social-trust-us-life-expectancy-and-the-causes-of-/",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality.",
+          "snippet": "The US has experienced a reduction in social trust and a stagnation in its average life expectancy, associated, in part, with rising working-age mortality in those aged 25 to 64 years. ... Social trust was associated with healthy behaviors, including"
+        },
+        {
+          "url": "https://www.understandinghouston.com/topic/civic-engagement/social-connectedness/",
+          "title": "Social Connectedness | Understanding Houston",
+          "snippet": "For a more consistent and complete picture of trust at the national level, the General Social Survey (GSS), a ... In 2024, only 25% of Americans said that most people can be trusted—a 50-year low and significant decline from the peak of 49% in 1984."
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/interactives/ai-support-guess/index.html",
+          "title": "Guess Americans' AI Support | AI Daily by JJJ Productions",
+          "snippet": "# How much AI Support was there on average—calculating the mean of all 10,841 responses? Your second guess The survey started in February 2024, and this data ends in October 2026. ... J. ... In R. ... Mortimore, & N. Agarwal ... 16997, pp. 64–74)."
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/issue/7/11",
+          "title": "November 6, 2026 Issue of JAMA Health Forum | JAMA Network",
+          "snippet": "### Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality Thomas J. Bollyky, JD; Nishali Patel, MSc; Chloe Searchinger, BA; et al. Abstract Full Text JAMA Health Forum. 2026;7(11):e2 ... doi:10.1001/jamahealthforum.2026.4471"
+        },
+        {
+          "url": "https://doi.org/10.2139/ssrn.5327285",
+          "title": "Understanding Trust in AI as an Information Source: Cross-Country Evidence",
+          "snippet": "Partici pants are asked: “Generally speaking, would you say that most people can be trusted or that you need to be very careful in dealing with people?”, with two answer options: “Most people can be trusted” or “Need to be very careful.” We code a"
+        },
+        {
+          "url": "https://www.frontiersin.org/journals/social-psychology/articles/10.3389/frsps.2024.1384262/full",
+          "title": "Frontiers | Quantifying generalized trust in individuals and counties using language",
+          "snippet": "There is a need to quantify individual and ... Using observations of language across more than 16,000 Facebook users, along with their self-reported generalized trust score, we develop and evaluate a language-based assessment of generalized trust."
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/data/jjjp-ai-support-daily.csv",
+          "title": "",
+          "snippet": "Obs_Date,Support,Risk_Preference,Generalized_Trust,Party_1,Party_2,Age,Sex,Ethnicity,BirthCountry,ResidenceCountry,Nationality,Language,Student,Employment,Text_Response 2024-02-16,1,7,Most people can be trusted.,Democrat,NA,23,Female,White,United"
+        },
+        {
+          "url": "https://www.healthdata.org/research-analysis/library/social-trust-us-life-expectancy-and-causes-us-working-age-mortality",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | Institute for Health Metrics and Evaluation",
+          "snippet": "Greater trust was also associated with fewer disability-adjusted ... Social trust was associated with healthy behaviors, including physical activity and lower prevalence of smoking and obesity, and the proportion of people with health insurance."
+        },
+        {
+          "url": "https://visualize.jove.com/43084332-social-trust-us-life-expectancy-and-the-causes-of-us-working-age-mortality",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | JoVE Visualize",
+          "snippet": "Greater trust was also associated with fewer disability-adjusted ... Social trust was associated with healthy behaviors, including physical activity and lower prevalence of smoking and obesity, and the proportion of people with health insurance."
+        },
+        {
+          "url": "https://github.com/jasonjeffreyjones/Jason-Jeffrey-Jones-Productions-AI-Daily-Dashboard",
+          "title": "jasonjeffreyjones/Jason-Jeffrey-Jones-Productions-AI-Daily-Dashboard",
+          "snippet": "The **Jason Jeffrey Jones Productions AI Daily Dashboard** is an online dashboard presenting the American public's current and ... The results come from *daily* repeating surveys. For methodological details read https://arxiv.org/pdf/2412.05163"
+        },
+        {
+          "url": "https://media.jamanetwork.com/media-releases/10.1001/jamahealthforum.2026.4471",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "### November 25, 2026 at 11:00 AM EST This cross-sectional study examines the role of social trust in the recent decline of US longevity and assesses the association between levels of trust and state-level ... Corresponding Author: Thomas J."
+        },
+        {
+          "url": "https://discovery.researcher.life/article/partisanship-and-generalized-trust-in-response-to-the-2016-u-s-presidential-election/0c2c5298901c3a688b314ced030a46ab",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election - R Discovery",
+          "snippet": "- Mar 15, 2021 - The Social Science Journal - Nicholas Spina ABSTRACT Election outcomes often produce winner-loser gaps in political attitudes. However, existing research has largely overlooked the relationship between election outcomes and"
+        }
+      ],
+      "prior_art": [
+        {
+          "url": "https://arxiv.org/html/2412.05163v5",
+          "title": "Support for AI Development: Automated Daily Measurement with Open Data and Code",
+          "relation": "Introduces the AI Daily automated Prolific survey system and open microdata pipeline used in this paper."
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "relation": "Documents the long-term U.S. decline in generalized trust from 1984 to 2024 using nationally representative GSS data."
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election",
+          "relation": "Examines election-linked partisan shifts in generalized trust using panel data around the 2016 U.S. election."
+        },
+        {
+          "url": "https://www.hks.harvard.edu/publications/who-trusts-others",
+          "title": "Who Trusts Others?",
+          "relation": "Analyzes individual and community determinants of generalized trust in U.S. survey data, including sex differences."
+        }
+      ],
+      "questions": [
+        "In the Limitations section, have you conducted sensitivity analyses on Prolific sample composition over time (e.g., shifts in age, sex, or partisanship across 2024–2026) to assess whether demographic drift explains the −6.5 percentage-point decline in Proposition 1?",
+        "In the Analytic strategy section, do the conclusions for Propositions 1 and 4 remain robust to alternative window lengths or spline degrees of freedom?",
+        "In the Measures section, how might the exclusion of respondents with DATA_EXPIRED or CONSENT_REVOKED demographic labels affect the age and sex comparisons if those labels are concentrated in earlier collection dates?"
+      ],
+      "strengths": [
+        "The Methods section clearly specifies the operationalization of all four propositions, including exact date windows, date-clustered standard errors, and natural cubic spline models.",
+        "The Discussion and Limitations sections honestly restrict conclusions to the sampled Prolific respondents rather than claiming nationally representative U.S. population estimates.",
+        "The Declarations section provides public deidentified data, complete R analysis code, and a specific Git commit hash for full reproducibility."
+      ],
+      "confidence": 4,
+      "weaknesses": [
+        "In the Introduction and Methods, reliance on an unweighted, nonprobability Prolific convenience sample without demographic quotas prevents inference about national U.S. trust trends and leaves temporal changes vulnerable to platform composition drift.",
+        "In the Analytic strategy section, key specification choices—90-day endpoint windows, 4-df natural splines, and a 42-day election window—are presented without sensitivity analyses.",
+        "In the Results section for Proposition 4, the local election analysis includes only 500 off-election-day Democratic responses (282 before, 218 after), leaving it severely underpowered to detect realistic short-term shifts.",
+        "In the Measures section, excluding records with DATA_EXPIRED or CONSENT_REVOKED demographic labels without an attrition check may introduce bias if those labels cluster in earlier dates.",
+        "In the Introduction, the contribution is incremental because the AI Daily system, data collection, and generalized-trust item were already published in Jones (2024, 2027)."
+      ],
+      "fact_checks": [
+        {
+          "claim": "In the Introduction, the paper states that the share of American adults choosing 'most people can be trusted' fell from 49% in 1984 to 25% in 2024 (Bollyky et al., 2026).",
+          "quote": "the share of US adults who say “most people can be trusted”—referred to as social trust—has also fallen, from 49% in 1984 to 25% in 2024.",
+          "verdict": "supported",
+          "source_url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251"
+        },
+        {
+          "claim": "In the Methods section, the paper states that daily operation began on April 18, 2024, with a target of 11 new respondents per day.",
+          "quote": "delivered the survey to a random selection of 11 respondents from the approximately 90,000 eligible Prolific users every day. The survey began running on April 18, 2024",
+          "verdict": "supported",
+          "source_url": "https://arxiv.org/html/2412.05163"
+        },
+        {
+          "claim": "In the Methods section, the paper states that analyses of generalized trust begin with 11,291 valid respondents collected from February 16, 2024, through December 15, 2026.",
+          "quote": "Data collection began: 2024-02-16. - Most recent data collected on: 2026-12-15. - Total Observations: 11291.",
+          "verdict": "supported",
+          "source_url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/ai-support-trend.html"
+        },
+        {
+          "claim": "In the Introduction, the paper states that the generalized-trust item was introduced in earlier work on public perceptions of artificial intelligence (Jones, 2024).",
+          "quote": "Generally speaking, would you say that most people can be trusted or that you can’t be too careful in dealing with people?",
+          "verdict": "supported",
+          "source_url": "https://jasonjones.ninja/thinking-machines-pondering-humans/agi-subsets.html"
+        },
+        {
+          "claim": "In the Results section, the paper reports that generalized trust was 38.2% in the beginning 90-day window (n = 948) and 31.6% in the ending 90-day window (n = 923).",
+          "quote": null,
+          "verdict": "not_enough_evidence",
+          "source_url": null
+        }
+      ],
+      "evidence_round": 1,
+      "recommendation": "major_revision",
+      "novelty_assessment": "The AI Daily data collection system, Prolific recruitment workflow, and generalized-trust item were already published by the same author in Jones (2024, 2027). What is new here is repurposing the accumulated 2024–2026 microdata to evaluate four specific temporal, demographic, and election-linked propositions about generalized trust itself."
+    },
+    "error": null
+  },
+  {
+    "round": 1,
+    "role": "reviewer",
+    "model": "~moonshotai/kimi-latest",
+    "resolved_model": "moonshotai/kimi-k3",
+    "content": {
+      "score": 5,
+      "summary": "The paper analyzes 11,291 responses from AI Daily, the author's own Prolific-based daily survey (Feb 2024–Dec 2026), to test four propositions about generalized trust, concluding trust declined ~6.5 points across 90-day endpoint windows, age gradients were large and stable, women trusted less than men, and post-election Democratic trust change was unresolved.",
+      "evidence": [
+        {
+          "url": "https://sda.berkeley.edu/sdaweb/docs/gss24rel1/DOC/hcbk0640.htm",
+          "title": "GSS 1972-2024 Cumulative Datafile - Release 1",
+          "snippet": "# GSS 1972-2024 Cumulative Datafile - Release 1 ### Trust trust1 Can people be trusted (see Codebook) Text of this Question or Item ``` C. Generally speaking, would you say that most people can be trusted or that you need to be very careful in dealing with people? ``` | Cells contain: -Valid row pct. -N of cases | | trust1 | | | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | | | 1 can trust | 2 need to be very careful | .d don't know | .i iap | .n no answer | .y not available in this year | ROW TOTAL | | year | 1972 | - 0 | - 0 | - 0 | - 1,613 | - 0 | - 0 | - 1,613 | | | 1973 | - 0 | - 0 | - 0 | - 1,504 | - 0 | - 0 | - 1,504 | | | 1974 | - 0 | - 0 | - 0 | - 1,484 | - 0 | - 0 | - 1,484 | ... | | 1982 | - 0 | - 0 | - 0 | - 1,860 | - 0 | - 0 | - 1,860 | | | 1983 | - 0 | - 0 | - 0 | - 1,599 | - 0 | - 0 | - 1,599 | | | 1984 | - 0 | - 0 | - 0 | - 1,473 | - 0 | - 0 | - 1,473 | | | 1985 | - 0 | - 0 | - 0 | - 1,534 | - 0 | - 0 | - 1,534 | | | 1986 | - 0 | - 0 | - 0 | - 1,470 | - 0 | - 0 | - 1,470 | | | 1987 | - 0 | - 0 | - 0 | - 1,819 | - 0 | - 0 | - 1,8…"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810249/",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "## Abstract Is eroding US social trust associated with declining US life expectancy and rising working-age mortality and, if so, through which mechanisms? In this cross-sectional study using survey data among US individuals from 1972 to 2024, state-level differences in social trust were associated with reduced adult mortality, higher life expectancy, and fewer disability-adjusted life-years for 18 of the 25 health conditions tested. Evidence suggests that the mechanism linking social trust and working-age mortality may be the adoption of healthy behaviors, including physical activity and lower prevalence of smoking and obesity. Policymakers, communities, and health care professionals concerned with the US longevity crisis should also be concerned with eroding US social trust. The US has experienced a reduction in social trust and a stagnation in its average life expectancy, associated, in part, with rising working-age mortality in those aged 25 to 64 years. While researchers have long theorized a link between better health and various types of trust, including so…"
+        },
+        {
+          "url": "https://doi.org/10.1001/jamahealthforum.2026.4471",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "**OBJECTIVE:** To examine the role of social trust in the recent decline of US longevity and to assess the association between levels of trust and state-level differences in the causes of working-age mortality. **DESIGN, SETTING, AND PARTICIPANTS:** This cross-sectional study used survey data from the General Social Survey from years 1972 to 2024 to estimate the fraction of the US population who reported that they \"trust most people.\" Social trust estimates for each US state in 2024 were also estimated from the Pew Research Center's Americans' Trust in One Another essay, and life expectancy at birth and 15 years, cause-specific mortality and morbidity, and lag-distributed income for adults measured at the state level were extracted from the 2023 Global Burden of Disease study for all years with General Social Survey data between 1990 and 2023. Data were analyzed from October 2024 to August 2026. ... A 10% increase in social trust was associated with a 1.0% (95% uncertainty interval, 0.5%-1.5%) increase in life expectancy at age 15 years. If these results are caus…"
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election: The Social Science Journal: Vol 62, No 1",
+          "snippet": "Partisanship and generalized trust in response to the 2016 U.S. presidential election: The Social Science Journal: Vol 62, No 1 ## ABSTRACT Election outcomes often produce winner-loser gaps in political attitudes. However, existing research has largely overlooked the relationship between election outcomes and generalized trust. This article explores the impact of electoral loss on how partisan losers view the trustworthiness of the general public. I test this question with panel data collected before and after the 2016 U.S. presidential election. The results indicate that the only group of voters with a meaningful decline in trust following the election were those who voted for the losing candidate and had strong attachments to the Democratic Party. Those with weak attachments to the Democratic Party, as well as election winners, experienced no substantial change in trust following the election. The evidence suggests that in times of partisan polarization, election outcomes may weaken some people’s willingness to trust others. KEYWORDS: ## Data availability state…"
+        },
+        {
+          "url": "https://arxiv.org/html/2412.05163v5",
+          "title": "Support for AI Development:Automated Daily Measurement with Open Data and Code",
+          "snippet": "Jason Jeffrey Jones <sup>†</sup><sup>†</sup>thanks: https://jasonjones.ninja Affiliation: Department of Sociology and Institute for Advanced Computational Science Affiliation: Stony Brook University Affiliation: Stony Brook, New York, USA Email: jason.j.jones@stonybrook.edu ###### Abstract This manuscript presents and advocates for a new form of scientific communication: free and open nowcasting of public opinion via web dashboard. I present an open-source automated system that gathers new human responses to survey items daily, anonymizes and publicly distributes microdata, and presents analyses through a publicly viewable Web dashboard. A demonstration implementation tracked support for further development of artificial intelligence among American adults. As of 2026-05-31, the system had autonomously produced 766 daily estimates of support from ($N~=~8551$) respondents. The findings underscore the need for continuous, high-frequency surveys to accurately track shifts in public opinion on transformative technologies like AI. I argue that more scientists should ad…"
+        },
+        {
+          "url": "https://www.cfr.org/articles/americans-trust-each-other-less-and-its-making-them-sick",
+          "title": "Americans Trust Each Other Less and It’s Making Them Sick | Council on Foreign Relations",
+          "snippet": "## By experts and staff Published November 25, 2026 11:00 a.m. - Thomas J. Bollyky CFR Expert Bloomberg Chair in Global Health; Senior Fellow for International Economics, Law, and Development; and Director of the Global Health Program ... Alongside its longevity crisis, the United States has been anomalous among liberal democracies in another way: it has been experiencing a steep and alarming decline in social trust, or the share of people who say that “most people can be trusted.” According to the General Social Survey, a long-running, nationally representative study of the attitudes and behaviors of U.S. adults, U.S. social trust has roughly halved, from 49.4 percent in 2002 to 25.4 percent in 2024. In other liberal democracies, social trust has been rising or stagnant over that time. ... Two other findings also stand out. Populations most affected by rising U.S. working-age mortality match the changing demography of U.S. social trust. Historically, groups that felt disadvantaged—Americans who are female, Black, low-income, or without a high school degree—often…"
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | Health Policy | JAMA Health Forum | JAMA Network",
+          "snippet": "Anya Hirschfeld, MSc<sup>1</sup>; Heidi J. Larson, PhD<sup>2</sup>; Joseph L. Dieleman, PhD<sup>2</sup> - <sup>1</sup>Council on Foreign Relations, Washington, DC - <sup>2</sup>Institute for Health Metrics and Evaluation, University of Washington, Seattle ... Design, Setting, and Participants This cross-sectional study used survey data from the General Social Survey from years 1972 to 2024 to estimate the fraction of the US population who reported that they “trust most people.” ... </sup> During this same time period, the share of US adults who say “most people can be trusted”—referred to as social trust—has also fallen, from 49% in 1984 to 25% in 2024.<sup>5</sup> Here, too, the US is anomalous. ... We extracted data from the GSS, a nationally representative, multistage area probability sample survey of adults 18 years and older conducted every 2 years (with some exceptions) in the US.<sup>5</sup> Detailed information about the sampling methods is available elsewhere.<sup>31</sup> The GSS was fielded and had the necessary information about social trust in 31 of…"
+        },
+        {
+          "url": "https://usstats.io/s/peopleCanBeTrusted/",
+          "title": "Most People Can Be Trusted — U.S. Stats",
+          "snippet": "# MOST PEOPLE CAN BE TRUSTED percent saying most people can be trusted · 1972–2024 · higher is better · NORC General Social Survey (cumulative file 1972–2024) 24.8% 2024 (latest) 46.6% 1972 49.2% high · 1984 24.8% low · 2024 −22 pts since 1972 ... Method & caveats. Generally speaking, would you say that most people can be trusted or that you can't be too careful in dealing with people? NORC General Social Survey cumulative file, computed here from the public microdata: weighted (WTSSPS, NORC's post-stratification weight available for every year 1972–2024) share of valid responses. 2021 moved to a push-to-web design during the pandemic and 2022/2024 are mixed-mode; NORC advises caution comparing 2021+ with the in-person years, so treat 2021 as a seam. Years with fewer than 200 weighted responses are dropped. Sources Every value on this page is read from the publisher below. Current and historical source documents: - https://gss.norc.org/get-the-data/stata.html - https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/GSS_stata.zip ... Data | Year | Most…"
+        },
+        {
+          "url": "https://happy.t3.tigrisfiles.io/long-retreat-of-trust.html",
+          "title": "The Long Retreat of Trust — and What It Costs in Happiness",
+          "snippet": "In 2024, 24.8 percent did. ... The chart’s honesty requires admitting its gaps. The GSS did not ask the trust question every year — there is no reading for 1974, 1982, or most strikingly 2020, when the pandemic scrapped in-person fieldwork entirely. The dashed segments on the chart span its two longest silences — 1980–83 and the pandemic gap of 2018–22 — connecting real observations while asserting nothing about what happened in between. And the two most recent points, 2022 and 2024, come after the survey’s shift toward web-based interviewing — a mode change that can move answers on its own, independent of any real change in the public mood. The 2022 reading of 26 percent and the 2024 reading of 25 percent are the lowest in the series, but some unknown slice of that final step down may belong to the questionnaire rather than the country. ... If the trusting are the happier group, it matters enormously who gets to be in it — and here the GSS delivers its sharpest verdict. Pooling the full 1972–2024 file, 23 percent of Americans without a high-school diploma say m…"
+        },
+        {
+          "url": "https://doi.org/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election",
+          "snippet": "# Partisanship and generalized trust in response to the 2016 U.S. presidential election The Social Science Journal. Published: 2021-04-02. 7 citations. ## Abstract Election outcomes often produce winner-loser gaps in political attitudes. However, existing research has largely overlooked the relationship between election outcomes and generalized trust. This article explores the impact of electoral loss on how partisan losers view the trustworthiness of the general public. I test this question with panel data collected before and after the 2016 U.S. presidential election. The results indicate that the only group of voters with a meaningful decline in trust following the election were those who voted for the losing candidate and had strong attachments to the Democratic Party. Those with weak attachments to the Democratic Party, as well as election winners, experienced no substantial change in trust following the election. The evidence suggests that in times of partisan polarization, election outcomes may weaken some people’s willingness to trust others. ## Authors…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/about.html",
+          "title": "About Jason Jeffrey Jones Productions' AI Daily Dashboard",
+          "snippet": "I am curious about Americans' attitudes toward artificial intelligence. I built this website to provide free and open frequently-updating data to address several of my research questions. My name is Dr. Jason Jeffrey Jones, and I am writing a book about public perception of AI titled Thinking Machines, Pondering Humans. I also am developing an open-source toolchain with the name Social Science Dashboard Inator. My Inator is based on the following principles: - Social science should be built on persistent, consistent measurement. - Data collection and analysis should be transparent processes. The Social Science Dashboard Inator integrates these principles, with the added benefits of standardization and automation. The Jason Jeffrey Jones Productions' AI Daily Dashboard (this website) is one instantiation of a social science dashboard inator. It provides daily-compounding data that is free for anyone to use under a Creative Commons Attribution license. All funding provided by Jason Jeffrey Jones Productions. For daily-updating data on Americans' self-perceptions,…"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/ai-support-trend.html",
+          "title": "Over time, has support for AI development changed? | Jason Jeffrey Jones Productions' AI Daily Dashboard | 2026-12-16",
+          "snippet": "Yes, AI Support decreased over time. - Results update daily. - Based on responses from daily samples of American adults. - Aggregated to monthly estimates of AI Support. - The data suggest an annual rate of change of -0.247. - Data collection began: 2024-02-16. - Most recent data collected on: 2026-12-15. - Total Observations: 11291. #### Methods, briefly On a seven-point agreement scale, randomly selected American adults responded to the item: I support further development of artificial intelligence. From 2024-02-16 forward, I have collected 11291 responses. I have presented detailed methods in Americans' Support for AI Development - Measured Daily with Open Data and Methods. The results in this PDF research article are, of course, out-of-date as compared to this autonomous, daily-updating, social science dashboard inator you are currently viewing. Last updated on 2026-12-16."
+        },
+        {
+          "url": "https://gss.norc.org/content/dam/gss/get-documentation/pdf/codebook/GSS%202024%20Codebook%20R3.pdf",
+          "title": "DOCUMENTATION AND PUBLIC USE FILE CODEBOOK (Release 3)",
+          "snippet": "Variable: TRUST Type: Numeric Label: Generally speaking, would you say that most people can be trusted or that you can't be too careful in dealing with people? Notes: Please see the most recent GSS codebook about this variable experiment. This variable shows sensitivity to mode of administration. Research and interpretation done using the data should take extra care during analyses. LABEL VALUE COUNT PCT PCT Excl. Reserve Codes MOST PEOPLE CAN BE TRUSTED 1 236 7.1% 24.9% CAN'T BE TOO CAREFUL 2 603 18.2% 63.7% DEPENDS 3 107 3.2% 11.3% SUBTOTALS: 946 28.6% 100.0% RESERVED CODES: DON'T KNOW D 7 0.2% n/a IAP I 2355 71.2% n/a NO ANSWER N 1 0.0% n/a TOTALS: 3309 100.0% 100.0%"
+        },
+        {
+          "url": "https://www.sru.edu/news/good-news-040621a",
+          "title": "Spina’s research published in journal article and textbook chapter | Slippery Rock University",
+          "snippet": "# Spina’s research published in journal article and textbook chapter April 6, 2021 Nicholas Spina, a Slippery Rock University assistant professor of political science, wrote an article that was published in The Social Science Journal, the official journal of the Western Social Science Association that publishes research on social sciences, including theoretical, speculative model, statistical and mathematical contributions. Spina’s article, titled “Partisanship and generalized trust in response to the 2016 U.S. presidential election,” explores the impact of electoral loss on how Americans view the trustworthiness of the general public."
+        },
+        {
+          "url": "https://www.booksci.cn/literature/91327137.htm",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential - Book学术",
+          "snippet": "# Partisanship and generalized trust in response to the 2016 U.S. presidential election IF 2.3 4区 社会学 Q2 SOCIAL SCIENCES, INTERDISCIPLINARY Social Science Journal Pub Date : 2021-04-02 DOI:10.1080/03623319.2021.1899361 Nicholas Spina {\"title\":\"Partisanship and generalized trust in response to the 2016 U.S. presidential election\",\"authors\":\"Nicholas Spina\",\"doi\":\"10.1080/03623319.2021.1899361\",\"DOIUrl\":null,\"url\":null,\"abstract\":\"\",\"PeriodicalId\":51477,\"journal\":{\"name\":\"Social Science Journal\",\"volume\":\"52 1\",\"pages\":\"1-13\"},\"PeriodicalIF\":2.3000,\"publicationDate\":\"2021-04-02"
+        },
+        {
+          "url": "https://visualize.jove.com/43084332-social-trust-us-life-expectancy-and-the-causes-of-us-working-age-mortality",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | JoVE Visualize",
+          "snippet": "A 10% increase in social trust was associated with a 1.0% (95% uncertainty ... Social trust was associated with healthy behaviors, including physical activity and lower prevalence of smoking and obesity, and the proportion of people with health insurance."
+        },
+        {
+          "url": "https://electionstudies.org/wp-content/plugins/anes-bib-dev/data/ANES_Bib.txt",
+          "title": "",
+          "snippet": "Ad ... New York: Routledge Book Section ANES Data ... Spina, Nicholas 2020 Partisanship and generalized trust in response to the 2016 U.S. presidential election The Social Science Journal https://doi.org/10.1080/03623319.2021.1899361 Journal Article 1996"
+        },
+        {
+          "url": "https://www.healthdata.org/research-analysis/library/social-trust-us-life-expectancy-and-causes-us-working-age-mortality",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality | Institute for Health Metrics and Evaluation",
+          "snippet": "A 10% increase in social trust was ... Greater trust was also associated with fewer disability-adjusted life-years per 10 000 population for 18 of the 25 tested health conditions explored, including many cardiometabolic diseases and opioid use disorder."
+        },
+        {
+          "url": "https://www.lifescience.net/publications/2322567/social-trust-us-life-expectancy-and-the-causes-of-/",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality.",
+          "snippet": "JAMA health forum. Volume 7. ... Pages e264471. ... Epub Nov ... This cross-sectional study used survey data from the General Social Survey from years 1972 to 2024 to estimate the fraction of the US population who reported that they \"trust most people.\""
+        },
+        {
+          "url": "https://jasonjones.ninja/thinking-machines-pondering-humans/ai-surveys-golden-age.html",
+          "title": "10  Leading a Golden Age of Surveys – Thinking Machines, Pondering Humans: Public Perception of Artificial Intelligence",
+          "snippet": "As of October 1st, 2026, the same survey has run 888 times. 9,883 American ... The primary item measured `AI Support`. On a seven-point scale, respondents were asked how much they agreed with: - I support further development of artificial intelligence."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/jason-jeffrey-jones-productions-announces-a-daily-dashboard-that-tracks-americans-support-for-ai-302243620.html",
+          "title": "Jason Jeffrey Jones Productions Announces a Daily Dashboard that Tracks Americans' Support for AI",
+          "snippet": "Every day, a random sample of American adults are asked how much they agree with the statement: I support further development of artificial intelligence using a seven-point scale from Strongly Disagree to Strongly Agree. This approach provides dynamic,"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/research-questions.html",
+          "title": "Research Questions addressed by Jason Jeffrey Jones Productions' AI Daily Dashboard",
+          "snippet": "Yes, you may see and use the raw survey data. As of 2026-12-05, a total of 11182 responses are available! I started collecting data weekly on 2024-02-16. Daily observations began on 2024-04-18. This research-questions.html page was last automatically"
+        },
+        {
+          "url": "https://www.cfnova.org/images/pdf/CFNV_InsightRegion_Social_Trust_Handout_v7.pdf",
+          "title": "a national measure of social trust: the general social survey",
+          "snippet": "• Trust: Belief that most people can be trusted has historically been lower than the measures of fairness and helpfulness; ... After a peak at 48 percent in 1984, belief that most people can be trusted fell 23 percentage points to 25 percent in 2022."
+        },
+        {
+          "url": "https://discovery.researcher.life/article/partisanship-and-generalized-trust-in-response-to-the-2016-u-s-presidential-election/0c2c5298901c3a688b314ced030a46ab",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election - R Discovery",
+          "snippet": "# Partisanship and generalized trust in response to the 2016 U.S. presidential election - Mar 15, 2021 - The Social Science Journal - Nicholas Spina ABSTRACT Election outcomes often produce winner-loser gaps in political attitudes. However, existing"
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/issue/7/11",
+          "title": "November 6, 2026 Issue of JAMA Health Forum | JAMA Network",
+          "snippet": "### Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality Thomas J. Bollyky, JD; Nishali Patel, MSc; Chloe Searchinger, BA; et al. Abstract Full Text JAMA Health Forum. 2026;7(11):e264471. doi:10.1001/jamahealthforum.2026.44"
+        },
+        {
+          "url": "https://media.jamanetwork.com/media-releases/10.1001/jamahealthforum.2026.4471",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality",
+          "snippet": "### November 25, 2026 at 11:00 AM EST This cross-sectional study examines the role of social trust in the recent ... Corresponding Author: Thomas J. Bollyky, JD, Council on Foreign Relations, 1777 F St NW, Washington, DC 20003 (tbollyky@cfr.org)."
+        },
+        {
+          "url": "https://jasonjones.ninja/misc/slides-Jones-AI-Daily-SocSci-2025.pdf",
+          "title": "Americans' Support for AI Development - Nowcasted Daily with Open Data and Methods",
+          "snippet": "### AI Daily Methods (Specific) • Primary Item: How much do you agree with the following statement: I support further development of artificial intelligence. • Seven-point Likert scale. ... • Generalized Trust • Risk Willingness • Political Party"
+        },
+        {
+          "url": "https://jasonjeffreyjones.substack.com/p/what-happened-on-april-18-2025",
+          "title": "What happened on April 18, 2025?",
+          "snippet": "AI Support hit an inflection point on April 18, 2025 (plus or minus 19 days) 1. That is the day the slope changed from positive (growing AI Support) to negative (declining AI Support). ... I use the Prolific Academic API to survey eleven American"
+        },
+        {
+          "url": "https://doi.org/10.17605/osf.io/32tep",
+          "title": "REVISION - Partisanship and Generalized Trust in Response to the 2016 U.S. Presidential Election",
+          "snippet": "# REVISION - Partisanship and Generalized Trust in Response to the 2016 U.S. Presidential Election Published: 2020-12-20. Preprint. 0 citations. ## Authors - NJS: corresponding author ... - Robotic Process Automation Applications - Intelligent"
+        },
+        {
+          "url": "https://orcid.org/0000-0003-3816-1267",
+          "title": "Nicholas Spina (0000-0003-3816-1267) - ORCID",
+          "snippet": "### Works (11) Sort #### Partisanship and generalized trust in response to the 2016 U.S. presidential election The Social Science Journal 2025-01-02 | Journal article Contributors: Nicholas Spina Show more detail Source: check_circle Crossref"
+        },
+        {
+          "url": "https://www.law.georgetown.edu/denny-center/wp-content/uploads/sites/54/2026/12/GEOR-LAW_2026DennyCenterReport_FINAL.pdf",
+          "title": "Assessing the American Experiment at 250: Denny Center Annual Report on the Health of Democratic Capitalism 2026",
+          "snippet": "| Category | 1972 (percent of respondents) | 2024 (percent of respondents) | ... | MOST PEOPLE CAN BE TRUSTED | 46% | 25% | | CAN’T BE TOO CAREFUL | 50% | 63% | ... Source: NORC at the University of Chicago Survey,"
+        }
+      ],
+      "prior_art": [
+        {
+          "url": "https://arxiv.org/html/2412.05163v5",
+          "title": "Support for AI Development: Automated Daily Measurement with Open Data and Code (Jones)",
+          "relation": "Introduces the identical AI Daily system, recruitment, and open data; this paper reuses that infrastructure with a trust outcome"
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251",
+          "title": "Social Trust, US Life Expectancy, and the Causes of US Working-Age Mortality (Bollyky et al.)",
+          "relation": "Documents the long-run GSS trust decline (49% in 1984 to 25% in 2024) that Proposition 1 echoes in a convenience sample"
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361",
+          "title": "Partisanship and generalized trust in response to the 2016 U.S. presidential election (Spina)",
+          "relation": "Panel evidence of post-election trust decline among strong Democrats; this paper's Proposition 4 is an underpowered cross-sectional analogue"
+        },
+        {
+          "url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/ai-support-trend.html",
+          "title": "AI Daily Dashboard trend page",
+          "relation": "The same instrument's public dashboard already publishes daily trend estimates, narrowing the incremental contribution"
+        }
+      ],
+      "questions": [
+        "Section 'Analytic strategy': why were no sensitivity analyses with demographic weights or sample-composition controls performed for Proposition 1, given that drift in the Prolific pool is the most plausible alternative explanation for the decline?",
+        "Results Proposition 1: how do you reconcile the ~38% early-2024 trust level with the GSS's 24.8–25% 2024 estimate, and does the discrepancy alter the interpretation of within-series change?",
+        "Methods: is there a public timestamped preregistration or prior commit establishing that the cutoff and window choices were prespecified before the data were inspected?"
+      ],
+      "strengths": [
+        "Methods section is unusually transparent: exact windows, spline degrees of freedom, clustering by date, and complete case counts (948/923; 282/218) make the analyses auditable.",
+        "Discussion calibrates conclusions to evidence well — distinguishing 'not demonstrated' from 'disproved' for Proposition 4 and refusing causal or population claims the nonprobability design cannot support.",
+        "Public data, code, and pinned Git commit (Declarations) give genuinely complete reproducibility of the analysis pipeline.",
+        "Fact-checked literature claims that could be verified (Bollyky trend, Spina 2016 panel) are accurately reported."
+      ],
+      "confidence": 4,
+      "weaknesses": [
+        "The core trend finding (Proposition 1) is confounded by sample-composition drift in an unweighted opt-in Prolific panel, as the Limitations concede but no sensitivity analysis (e.g., demographic post-stratification or reweighting over time) addresses; the −6.5-point decline could partly be recruitment change rather than attitude change.",
+        "Novelty is thin relative to the author's own prior publication of the AI Daily system (Jones 2027); this is essentially a secondary analysis of the author's own dataset, and no independent verification of the data collection is possible.",
+        "The paper's trust levels (38.2% in early 2024) diverge sharply from GSS's ~25% in 2024 (usstats.io, Bollyky et al.), yet this large level discrepancy with the benchmark survey is never discussed — only the trend direction is compared.",
+        "The 'prespecified' December 15, 2026 cutoff and 90-day/42-day windows (Abstract/Methods) cite no preregistration or prior analysis plan, so the claim of prespecification is unverifiable.",
+        "Proposition 4 has 500 respondents and admits to being uninformative; devoting a full proposition and prediction section to an analysis the paper itself shows cannot resolve the question adds length without evidentiary value.",
+        "The reference list cites Spina (2025) with a DOI registered as published 2021 (per EVIDENCE doi:10.1080/03623319.2021.1899361 and the ORCID 2025-01-02 listing), a minor citation-year inconsistency worth correcting."
+      ],
+      "fact_checks": [
+        {
+          "claim": "GSS-based analysis found trust fell from 49% in 1984 to 25% in 2024 (Introduction, Bollyky et al.).",
+          "quote": "the share of US adults who say “most people can be trusted”—referred to as social trust—has also fallen, from 49% in 1984 to 25% in 2024",
+          "verdict": "supported",
+          "source_url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2857251"
+        },
+        {
+          "claim": "Spina's panel showed meaningful trust decline only among losing-candidate voters strongly attached to the Democratic Party after 2016 (Introduction).",
+          "quote": "the only group of voters with a meaningful decline in trust following the election were those who voted for the losing candidate and had strong attachments to the Democratic Party",
+          "verdict": "supported",
+          "source_url": "https://www.tandfonline.com/doi/abs/10.1080/03623319.2021.1899361"
+        },
+        {
+          "claim": "Alesina & La Ferrara (2002) found women expressed less trust than men in U.S. GSS data (Introduction).",
+          "quote": null,
+          "verdict": "not_enough_evidence",
+          "source_url": null
+        },
+        {
+          "claim": "The AI Daily archive contains 11,291 usable responses from Feb 16, 2024 through Dec 15, 2026 (Methods/Abstract).",
+          "quote": "Total Observations: 11291",
+          "verdict": "supported",
+          "source_url": "https://jasonjones.ninja/social-science-dashboard-inator/jjjp-ai-daily-dashboard/ai-support-trend.html"
+        },
+        {
+          "claim": "A U.S. election occurred on November 3, 2026, motivating Proposition 4 (Methods/Results).",
+          "quote": null,
+          "verdict": "not_enough_evidence",
+          "source_url": null
+        },
+        {
+          "claim": "The trust item wording matches the standard GSS binary question (Measures).",
+          "quote": "This variable shows sensitivity to mode of administration. Research and interpretation done using the data should take extra care during analyses.",
+          "verdict": "conflicting",
+          "source_url": "https://gss.norc.org/content/dam/gss/get-documentation/pdf/codebook/GSS%202024%20Codebook%20R3.pdf"
+        }
+      ],
+      "evidence_round": 1,
+      "recommendation": "major_revision",
+      "novelty_assessment": "The dataset and daily-measurement infrastructure were already published as Jones (2027, arXiv/html/2412.05163v5), and the headline decline merely reproduces the well-documented GSS trend (Bollyky et al., 2026, doi:10.1001/jamahealthforum.2026.4471); what is new is the within-series daily resolution, the stability tests of age/sex gradients, and the 42-day election window for Democrats — a modest but genuine descriptive increment, all resting on the same author's unverifiable convenience sample."
+    },
+    "error": null
+  }
+]

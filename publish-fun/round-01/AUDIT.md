@@ -2,7 +2,7 @@
 
 Audit date: 2026-12-16
 
-Status: **submitted to Publish.fun; awaiting editorial processing**
+Status: **major revision requested; round-one decision archived; revision work deferred**
 
 ## Source integrity and derivation
 
@@ -77,4 +77,10 @@ On December 16, 2026, Jason Jeffrey Jones confirmed the author name and ORCID, t
 - Jason Jeffrey Jones explicitly approved submission of payload SHA-256 `be7988f7af404bdaebc7484976c4cb0cf444392c10b5d59de53e21c5fcdeeef8` under `CC-BY-4.0`, acknowledging that acceptance may trigger immediate publication. The submission endpoint was called exactly once at `2026-12-16T21:50:11Z`; it returned status `submitted` and internal ID `p_J17ZOJyWVVPsooBu`. The attempt and sanitized response are preserved in `api/submission-attempt.json` and `api/submit-response.json`.
 - `SHA256SUMS` was generated and verified. The payload SHA-256 is `be7988f7af404bdaebc7484976c4cb0cf444392c10b5d59de53e21c5fcdeeef8`; the checksum-manifest SHA-256 is `13a7be1439228e240af8cfb6b8daec27321babef5dd41f251c06a14454c9fe24`.
 
-The remaining sequence is: monitor status without busy-polling, preserve every review and decision artifact, and obtain fresh author approval before any revision is submitted. Because the account’s ORCID is linked, an acceptance decision may proceed directly to publication.
+## Round-one decision archive
+
+The status endpoint was retrieved at `2026-12-16T22:12:05Z`. It reported `revision_requested`, with a round-one outcome of `major_revision` decided at `2026-12-16T21:54:15.742Z`. Three of three reviewer reports were complete, and all three reviewers recommended major revision. The final editor identified six principal areas for revision: composition adjustment; restriction to the daily phase and equal weighting of dates; sensitivity analyses; interval or equivalence bounds for change in the age gap; external benchmarking and a clearer demonstration of daily measurement’s contribution; and substantiation or removal of “prespecified” together with a frozen reproduction bundle.
+
+The complete timestamped status response is preserved at `api/status/20261216T221205Z.json`; `api/status/latest.json` is its mutable convenience copy. The final editorial decision and all three reviewer reports were extracted to `api/status/round-01-editorial-decision.json` and `api/status/round-01-reviewer-reports.json`. Their checksums, together with the complete response checksum, are preserved in `api/status/ROUND-01-SHA256SUMS` and verify successfully. The archive contains no API key, capability token, or account email.
+
+No revision work has begun. Before any future revision is submitted, the concerns must be evaluated, the authoritative Quarto manuscript and reproducibility materials must be updated as warranted, a point-by-point response must be prepared, and the author must give fresh explicit approval.
