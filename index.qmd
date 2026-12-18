@@ -3,8 +3,8 @@ title: "Generalized Trust Among U.S. Survey Respondents, 2024–2026: Evidence f
 author:
   - name: Jason Jeffrey Jones
 abstract: |
-  Generalized trust—the expectation that other people can usually be relied upon—has declined in the United States over recent decades, but conventional surveys provide limited resolution for examining recent change. We analyze 11,291 valid responses from AI Daily, a repeated cross-sectional survey of U.S. adult participants recruited through Prolific on 966 dates from February 16, 2024, through December 15, 2026. We compare equal 90-day endpoint windows, estimate flexible temporal trajectories, examine the stability of age and sex differences, and evaluate Democrats’ responses during symmetric 42-day windows around the November 3, 2026 election. Generalized trust was 31.6% in the ending window versus 38.2% in the beginning window, a difference of −6.5 percentage points (95% CI [−10.8, −2.3]). Trust increased strongly with age, from 29.4% among respondents aged 18–24 to 55.4% among those aged 65 or older, without clear evidence that age-group trajectories diverged. Female respondents reported less trust than male respondents (34.4% versus 39.9%), reversing the proposed direction by −5.4 points (95% CI [−7.2, −3.6]). Democrats’ post-election trust was 3.8 points lower than before the election, but the estimate was imprecise (95% CI [−11.6, 4.1]). We recommend Believe for an overall decrease, Believe for broadly stable age differences, Disbelieve for a stable female advantage, and Withhold Judgement for a post-election Democratic increase. These conclusions describe the sampled respondents rather than nationally representative population change.
-date: last-modified
+  Generalized trust has declined in the United States over decades, but conventional surveys provide limited temporal resolution for examining recent change. We analyze 11,313 valid responses from AI Daily, a repeated cross-sectional Prolific sample of U.S. adults observed on 968 dates from February 16, 2024, through December 17, 2026. Trust was 31.6% in the ending 90-day window versus 38.2% in the beginning window, a difference of −6.5 percentage points (95% CI [−10.8, −2.3]). The decline remained negative after restricting the analysis to the daily collection phase, weighting dates equally, varying endpoint windows and spline flexibility, allowing serial dependence, and standardizing sample composition. Census-calibrated estimates were also negative but imprecise. Trust increased from 29.3% at ages 18–24 to 55.5% at ages 65 or older, yet the 90-day change in this gap was estimated too imprecisely to establish stability (−3.0 points; 95% CI [−30.6, 24.7]). Female respondents reported less trust than male respondents (34.4% versus 39.8%), reversing the proposed direction by −5.4 points (95% CI [−7.2, −3.7]). Combined Democrats’ trust was 4.7 points lower after than before the November 3, 2026 election in symmetric 44-day windows, with substantial uncertainty (95% CI [−12.2, 2.8]); alternative windows and separate analyses of identifiers and leaners did not support a clear increase. We recommend Believe for an overall decrease, Withhold Judgement for stable age differences, Disbelieve for a stable female advantage, and Withhold Judgement for a post-election Democratic increase. These conclusions describe the sampled respondents, not nationally representative population change.
+date: "2026-12-18"
 bibliography: references.bib
 ## Downloaded from https://www.zotero.org/styles/apa to local
 csl: apa.csl
@@ -18,6 +18,8 @@ link-citations: true
 {{< include sections/results.qmd >}}
 
 {{< include sections/discussion.qmd >}}
+
+{{< include sections/declarations.qmd >}}
 
 ## References
 

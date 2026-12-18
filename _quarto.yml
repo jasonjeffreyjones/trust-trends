@@ -5,7 +5,6 @@ project:
 
 manuscript:
   article: index.qmd
-  code-links: repo
 
 format:
   html:

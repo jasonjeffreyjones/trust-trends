@@ -3,7 +3,9 @@
 ```{r}
 #| label: setup-results
 #| include: false
-source("R/results-analysis.R", encoding = "UTF-8")
+#| warning: false
+#| message: false
+source("R/results-presentation.R", encoding = "UTF-8")
 ```
 
 ### Proposition 1: Generalized trust decreased over time
@@ -12,60 +14,76 @@ source("R/results-analysis.R", encoding = "UTF-8")
 #| label: fig-overall-trust
 #| echo: false
 #| fig-width: 13
-#| fig-height: 6.8
-#| fig-cap: "Generalized trust across the complete series and in the prespecified beginning and ending windows."
-#| fig-alt: "A time-series chart shows generalized trust gradually declining from 2024 through 2026. A comparison panel shows 38.2 percent trust in the beginning window and 31.6 percent in the ending window, a difference of negative 6.5 percentage points."
+#| fig-height: 9.4
+#| fig-cap: "Overall generalized-trust trajectory, endpoint-specification sensitivity, and composition-adjusted endpoint contrasts."
+#| fig-alt: "A three-panel figure shows a decline in generalized trust, negative endpoint contrasts for all combinations of four window widths, two recruitment phases, and two weighting choices, and negative composition-adjusted estimates with wider Census-calibrated intervals."
 figure_overall
 ```
 
-The primary endpoint comparison was consistent with the first proposition. In the beginning 90-day window, `r scales::comma(window_estimates$n[window_estimates$window == "Beginning"])` respondents supplied valid trust responses, and `r pct(window_estimates$estimate[window_estimates$window == "Beginning"])` chose “Most people can be trusted” (95% CI [`r pct(window_estimates$conf_low[window_estimates$window == "Beginning"])`, `r pct(window_estimates$conf_high[window_estimates$window == "Beginning"])`]). Among the `r scales::comma(window_estimates$n[window_estimates$window == "End"])` respondents in the ending window, the corresponding proportion was `r pct(window_estimates$estimate[window_estimates$window == "End"])` (95% CI [`r pct(window_estimates$conf_low[window_estimates$window == "End"])`, `r pct(window_estimates$conf_high[window_estimates$window == "End"])`]). The end-minus-beginning contrast was therefore `r pp(window_difference$estimate)` (95% CI [`r pp(window_difference$conf_low)`, `r pp(window_difference$conf_high)`], *p* `r p_text(window_difference$p_value)`). The interval excludes zero and even its upper endpoint represents a decrease of more than two percentage points.
+The primary 90-day comparison supports the first proposition. Trust was `r pct(window_estimates$estimate[window_estimates$window == "Beginning"])` among `r comma(window_estimates$n[window_estimates$window == "Beginning"])` valid responses in the beginning window and `r pct(window_estimates$estimate[window_estimates$window == "End"])` among `r comma(window_estimates$n[window_estimates$window == "End"])` in the ending window. The end-minus-beginning contrast was `r pp(window_difference$estimate)` (95% CI [`r pp(window_difference$conf_low)`, `r pp(window_difference$conf_high)`], *p* `r p_text(window_difference$p_value)`). The four-degree-of-freedom full-series spline estimated a `r pp(tail(time_predictions$estimate, 1) - time_predictions$estimate[1])` opening-to-cutoff change; varying spline flexibility from three to six degrees of freedom produced declines from 9.4 to 10.8 points, with every interval below zero.
 
-The flexible full-series model told the same broad story without assuming constant change. Its estimated trust probability was `r pct(time_predictions$estimate[which.min(abs(time_predictions$Obs_Date - series_start))])` at the opening of the series and `r pct(tail(time_predictions$estimate, 1))` at the cutoff. Monthly observations fluctuated around the curve, but the fitted level was approximately flat through much of 2024 and 2025 before declining more sharply during 2026. The observed endpoint contrast is therefore part of a broader downward trajectory rather than the product of one unusual final collection date.
+The weekly-phase and respondent-weighting concerns do not account for the result. Within the 90-day grid, the original respondent-weighted estimate was −6.5 points, the original equal-date estimate was −7.1, the daily-phase respondent-weighted estimate was −7.4, and the daily-phase equal-date estimate was −7.5. The last comparison uses April 18–July 16, 2024, as its beginning period and gives every one of 90 beginning and 84 ending observed dates equal total weight. Across all 16 combinations of 60-, 90-, 120-, and 180-day windows, phase definition, and weighting, the estimated decrease ranged from 3.6 to 12.3 points. Every 95% interval remained below zero.
 
-### Proposition 2: Age differences were large and broadly stable
+Internal standardization attenuated but did not reverse the contrast. Holding age, sex, and party margins to a common pooled endpoint composition changed the original-series estimate from −6.5 to −5.1 points (95% CI [−9.3, −0.8]). Adding usable ethnicity, birth region, language, student, and employment fields produced −3.3 points (95% CI [−8.3, 1.7]); this expanded comparison used 634 beginning and 737 ending complete cases and therefore traded compositional breadth for precision. Nationality region was omitted from this one specification because an endpoint complete-case sample lacked a pooled category, as recorded in the audit. The daily-phase internal estimates were −6.2 points for the core adjustment and −5.6 for the expanded adjustment. Winsorizing weights at the 1st and 99th percentiles changed none of these estimates by more than 0.2 points.
+
+Census calibration answers a different question and is less precise. Aligning each endpoint to fixed 2025 ACS age-by-sex, race, and nativity margins yielded −6.6 points (95% CI [−14.8, 1.5]) for the original windows and −4.0 points (95% CI [−12.5, 4.6]) for the daily-phase windows. The point estimates remain negative, but the weights were demanding: untruncated maximum weights ranged from 9.8 to 20.2, and effective sample sizes ranged from 272 to 403. Winsorization reduced extremes and produced −6.7 and −4.4 points, respectively, without making the intervals decisive. We therefore treat Census calibration as directionally consistent sensitivity evidence, not as a more authoritative population estimate.
+
+Allowing nearby-date dependence reinforced the daily-phase result. Moving-block bootstrap intervals for the 90-day decline were [−11.3, −3.4], [−11.6, −3.1], and [−11.5, −4.5] points for 7-, 14-, and 28-day blocks. Removing the later copy of each exact duplicate source row left the primary −6.5-point estimate unchanged because none fell in the endpoint windows.
+
+### Proposition 2: Age differences were large, but stability was unresolved
 
 ```{r}
 #| label: fig-trust-age
 #| echo: false
 #| fig-width: 13
-#| fig-height: 8.5
-#| fig-cap: "Observed and model-estimated generalized trust over time within six age groups."
-#| fig-alt: "Six small-multiple time-series charts show that generalized trust is lowest among respondents aged 18 to 24 and rises across age categories, reaching its highest level among respondents aged 65 or older. The trajectories fluctuate but show no clear divergence over time."
+#| fig-height: 10.2
+#| fig-cap: "Age-specific generalized trust, pooled age levels, and probability-scale bounds on change in the oldest-minus-youngest gap."
+#| fig-alt: "Six trajectories show higher trust among older age groups. Pooled estimates rise from about 29 percent at ages 18 to 24 to 56 percent at ages 65 and older. Wide intervals around change in the oldest-minus-youngest gap do not fit within the equivalence region."
 figure_age
 ```
 
-Age differences were large and ordered. Across the complete series, the proportion choosing the trusting response rose from `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "18–24"])` among respondents aged 18–24 to `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "65+"])` among those aged 65 or older. The intermediate estimates increased from `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "25–34"])` at ages 25–34, to `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "35–44"])` at ages 35–44, `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "45–54"])` at ages 45–54, and `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "55–64"])` at ages 55–64. The oldest-minus-youngest contrast was `r pp(oldest_youngest_difference$estimate)` (95% CI [`r pp(oldest_youngest_difference$conf_low)`, `r pp(oldest_youngest_difference$conf_high)`], *p* `r p_text(oldest_youngest_difference$p_value)`).
+Age differences are clear. Across all dates, trust increased from `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "18–24"])` among respondents aged 18–24 to `r pct(age_pooled_estimates$estimate[age_pooled_estimates$age_group == "65+"])` among those aged 65 or older. The intermediate estimates were 33.5%, 35.4%, 39.7%, and 45.4% in ascending age groups. The pooled oldest-minus-youngest difference was `r pp(oldest_youngest_difference$estimate)` (95% CI [`r pp(oldest_youngest_difference$conf_low)`, `r pp(oldest_youngest_difference$conf_high)`]). This ordering resembles the external Pew and Marquette gradients even though survey levels and age definitions differ.
 
-The group-specific trajectories changed shape somewhat, as expected with smaller samples in the oldest categories, but they did not provide clear evidence that the age gradient systematically widened, narrowed, or crossed during the series. The joint date-by-age interaction test was $\chi^2(`r age_interaction_test$degrees_freedom`) = `r scales::number(age_interaction_test$statistic, accuracy = 0.01)`$, *p* `r p_text(age_interaction_test$p_value)`. At the beginning, midpoint, and end of the fitted series, the 65-or-older group remained the highest-trust group and the 18–24 group remained the lowest or nearly lowest. Failure to detect an interaction does not establish that every age difference was literally constant, but the data show a persistent age ordering with no clear coordinated departure from stability.
+The stability portion of the proposition does not receive equally strong support. In the primary 90-day endpoints, the 65+-minus-18–24 gap changed by −3.0 points, but its 95% interval ranged from −30.6 to 24.7 points and its 90% interval from −26.2 to 20.3. Thus, both narrowing and widening of substantively important size remain compatible with the data. The 90% interval does not fit inside the plan-defined ±5-point equivalence region, the stricter ±3-point region, or even the looser ±10-point region.
+
+Changing endpoint width did not solve the precision problem. Gap-change estimates were 10.1, −3.0, 2.4, and 2.5 points for 60-, 90-, 120-, and 180-day windows; all 90% intervals extended beyond ±10 points. The oldest group had only 179 relevant endpoint observations in the 60-day comparison and 577 in the 180-day comparison, explaining much of the uncertainty. Date-by-age interaction tests across spline degrees of freedom 3–6 had *p* values from .053 to .235, but those nonsignificant or borderline results do not establish stability. Moving-block intervals for the daily-phase 90-day gap change remained broad: [−25.0, 20.1], [−22.2, 20.5], and [−18.2, 18.4] points for 7-, 14-, and 28-day blocks.
+
+Removing later exact duplicate copies changed the pooled oldest-minus-youngest estimate only from 26.19 to 26.16 points. The strong age gradient is robust; the claim that it was stable is simply underpowered in these endpoint samples.
 
 ### Proposition 3: Female respondents did not report more trust
 
 ```{r}
 #| label: fig-trust-sex
 #| echo: false
-#| fig-width: 12
-#| fig-height: 9
-#| fig-cap: "Generalized trust trajectories for female and male respondents and the model-estimated female-minus-male difference."
-#| fig-alt: "The male trust trajectory lies above the female trajectory through most of the series. A difference plot shows a negative female-minus-male estimate throughout, with uncertainty bands sometimes crossing zero."
+#| fig-width: 13
+#| fig-height: 9.4
+#| fig-cap: "Sex-specific generalized-trust trajectories, pooled levels, and probability-scale bounds on change in the female-minus-male gap."
+#| fig-alt: "Male respondents have higher fitted and pooled trust than female respondents. The pooled female-minus-male difference is negative 5.4 percentage points. Intervals around changes in that gap are consistent with modest movement over time."
 figure_sex
 ```
 
-The directional part of the third proposition was contradicted by the observed data. Across all dates, `r pct(sex_pooled_estimates$estimate[sex_pooled_estimates$sex == "Female"])` of female respondents selected the trusting response (95% CI [`r pct(sex_pooled_estimates$conf_low[sex_pooled_estimates$sex == "Female"])`, `r pct(sex_pooled_estimates$conf_high[sex_pooled_estimates$sex == "Female"])`]), compared with `r pct(sex_pooled_estimates$estimate[sex_pooled_estimates$sex == "Male"])` of male respondents (95% CI [`r pct(sex_pooled_estimates$conf_low[sex_pooled_estimates$sex == "Male"])`, `r pct(sex_pooled_estimates$conf_high[sex_pooled_estimates$sex == "Male"])`]). Expressed in the proposition's female-minus-male direction, the difference was `r pp(female_male_difference$estimate)` (95% CI [`r pp(female_male_difference$conf_low)`, `r pp(female_male_difference$conf_high)`], *p* `r p_text(female_male_difference$p_value)`). Thus, the estimated difference was not merely inconsistent with a female advantage; it favored male respondents by about five percentage points.
+The directional claim is contradicted. Across all dates, `r pct(sex_pooled_estimates$estimate[sex_pooled_estimates$sex == "Female"])` of `r comma(sex_pooled_estimates$n[sex_pooled_estimates$sex == "Female"])` female respondents selected the trusting response, compared with `r pct(sex_pooled_estimates$estimate[sex_pooled_estimates$sex == "Male"])` of `r comma(sex_pooled_estimates$n[sex_pooled_estimates$sex == "Male"])` male respondents. In the proposition's female-minus-male direction, the difference was `r pp(female_male_difference$estimate)` (95% CI [`r pp(female_male_difference$conf_low)`, `r pp(female_male_difference$conf_high)`], *p* `r p_text(female_male_difference$p_value)`). The estimate closely matches Pew's five-point male advantage, although AI Daily is not population representative.
 
-There was no clear evidence that this difference followed a different temporal trajectory for the two groups. The joint date-by-sex interaction test was $\chi^2(`r sex_interaction_test$degrees_freedom`) = `r scales::number(sex_interaction_test$statistic, accuracy = 0.01)`$, *p* `r p_text(sex_interaction_test$p_value)`. The fitted female-minus-male difference varied in magnitude and its interval included zero during parts of the series, but its point estimate remained on the female-lower side throughout the weekly prediction grid. The evidence is therefore compatible with a fairly stable difference, but its direction is the reverse of the proposition.
+The stability evidence is more qualified than the direction. The primary 90-day female-minus-male gap changed by 1.9 points (95% CI [−7.2, 11.0]; 90% CI [−5.8, 9.5]). This is compatible with no change and with modest movement, but the 90% interval does not fit within ±5 points; it does fit within the deliberately loose ±10-point bound. The 60-day estimate was 5.1 points with wider uncertainty, while the 120- and 180-day estimates were −1.5 and 0.1 points and met only the ±10-point equivalence criterion. Spline interaction tests across degrees of freedom 3–6 had *p* values from .252 to .545. Daily-phase moving-block intervals likewise included zero and changes of roughly 6–9 points in either direction.
 
-### Proposition 4: Democrats' trust did not increase after the election
+The proposition joins a clear directional claim to a stability claim. Because the observed direction is reversed by 5.4 points across more than 11,000 responses, uncertainty about exact stability cannot rescue the proposed female advantage. Removing later exact duplicate copies changed the pooled difference from −5.44 to −5.40 points.
+
+### Proposition 4: Democrats' trust did not clearly increase after the election
 
 ```{r}
 #| label: fig-trust-election
 #| echo: false
 #| fig-width: 13
-#| fig-height: 6.9
-#| fig-cap: "Democrats' generalized trust during symmetric 42-day windows around the November 3, 2026 election."
-#| fig-alt: "A local time-series chart shows noisy Democratic trust proportions before and after the November 3 election, with slightly declining fitted lines on both sides. A comparison panel shows 34.0 percent before and 30.3 percent after, a difference of negative 3.8 percentage points with a confidence interval spanning zero."
+#| fig-height: 9.2
+#| fig-cap: "Democrats' generalized trust around the November 3, 2026 election and sensitivity to window length and partisan definition."
+#| fig-alt: "Daily proportions and segmented fits show no obvious post-election increase. Forest plots for 28-, 35-, 42-, and 44-day windows show negative estimates for combined Democrats and identifiers, positive but highly uncertain estimates for leaners, and confidence intervals crossing zero."
 figure_election
 ```
 
-The direct period comparison did not show the increase stated in the fourth proposition. Before the election, `r election_period_estimates$n[election_period_estimates$period == "Before"]` Democrats contributed valid responses and `r pct(election_period_estimates$estimate[election_period_estimates$period == "Before"])` chose the trusting response (95% CI [`r pct(election_period_estimates$conf_low[election_period_estimates$period == "Before"])`, `r pct(election_period_estimates$conf_high[election_period_estimates$period == "Before"])`]). After the election, `r election_period_estimates$n[election_period_estimates$period == "After"]` Democrats contributed responses and `r pct(election_period_estimates$estimate[election_period_estimates$period == "After"])` chose the trusting response (95% CI [`r pct(election_period_estimates$conf_low[election_period_estimates$period == "After"])`, `r pct(election_period_estimates$conf_high[election_period_estimates$period == "After"])`]). The after-minus-before difference was `r pp(election_period_difference$estimate)` (95% CI [`r pp(election_period_difference$conf_low)`, `r pp(election_period_difference$conf_high)`], *p* `r p_text(election_period_difference$p_value)`). Although the point estimate is negative, the interval remains compatible with either a moderate decrease or a small increase.
+In the primary symmetric 44-day comparison, `r primary_election_fit$summary$before_n` combined Democratic identifiers and leaners were observed on `r primary_election_fit$summary$before_dates` pre-election dates, and `r primary_election_fit$summary$after_n` were observed on `r primary_election_fit$summary$after_dates` post-election dates. Trust was `r pct(primary_election_fit$summary$before_estimate)` before and `r pct(primary_election_fit$summary$after_estimate)` after. The after-minus-before estimate was `r pp(primary_election_fit$summary$period_estimate)` (95% CI [`r pp(primary_election_fit$summary$period_conf_low)`, `r pp(primary_election_fit$summary$period_conf_high)`], *p* `r p_text(primary_election_fit$summary$period_p_value)`). The point estimate is opposite the proposed increase, but its interval still permits an increase of 2.8 points.
 
-The segmented model likewise supplied little evidence of an election-linked increase. At the election boundary, it estimated an immediate change of `r pp(election_jump$estimate)` (95% CI [`r pp(election_jump$conf_low)`, `r pp(election_jump$conf_high)`], *p* `r p_text(election_jump$p_value)`). The fitted trajectory declined modestly before the election and continued to decline modestly afterward; the change in slope was small and uncertain (*p* `r p_text(segmented_slope_test$p_value)`). With only 500 off-election-day Democratic responses in the local comparison and just 42 days of post-election follow-up, these estimates are imprecise. What they do show is that neither the observed period proportions nor the interrupted trajectory contains a clear post-election increase.
+Alternative windows tell the same broad story for combined Democrats. The 28-, 35-, 42-, and 44-day direct estimates were −1.1, −1.6, −3.8, and −4.7 points; every date-clustered interval crossed zero. Segmented estimates of an immediate election-day jump also crossed zero for every window and partisan definition. The 44-day segmented jump for combined Democrats was +4.6 points with a 95% interval from −12.1 to 21.2, showing that a local trajectory model cannot distinguish a jump from noise in these small daily samples.
+
+Separating partisan groups reveals heterogeneity rather than hidden support for the combined proposition. Across the four windows, Democratic identifiers' direct estimates ranged from −4.1 to −7.3 points. Leaners' estimates ranged from +5.2 to +10.0 points, but their samples were small—only 113 leaners in the 44-day comparison—and every interval was wide and crossed zero. Combining identifiers and leaners therefore averages groups whose point estimates differ, while neither subgroup yields decisive evidence.
+
+Moving-block results remain negative but depend somewhat on block length. The 44-day combined-Democrat intervals were [−8.5, 2.1], [−7.5, 1.5], and [−6.4, −0.5] points for 7-, 14-, and 28-day blocks. The longest-block interval excludes zero, but selecting that one result after comparing three blocks would overstate the evidence; all point estimates indicate a decrease, while the date-clustered and shorter-block intervals remain compatible with a small increase. Removing exact duplicate copies did not change the election estimate because no duplicates occurred in the window.

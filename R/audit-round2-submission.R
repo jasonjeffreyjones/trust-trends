@@ -1,0 +1,100 @@
+# Local, non-mutating checks for the clean round-two Publish.fun bundle.
+
+suppressPackageStartupMessages(library(jsonlite))
+
+round_dir <- "publish-fun/round-02"
+manuscript_path <- file.path(round_dir, "manuscript.md")
+abstract_path <- file.path(round_dir, "abstract.txt")
+response_path <- file.path(round_dir, "response-letter.md")
+metadata_path <- file.path(round_dir, "metadata.json")
+
+stopifnot(all(file.exists(c(manuscript_path, abstract_path, response_path, metadata_path))))
+
+manuscript <- paste(readLines(manuscript_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+abstract <- paste(readLines(abstract_path, warn = FALSE, encoding = "UTF-8"), collapse = " ")
+response <- paste(readLines(response_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+metadata <- jsonlite::fromJSON(metadata_path)
+
+stopifnot(
+  startsWith(manuscript, "# Introduction"),
+  !grepl("^---", manuscript),
+  !grepl("\\{\\{<", manuscript),
+  !grepl("```\\{r", manuscript),
+  !grepl("index_files/", manuscript, fixed = TRUE),
+  !grepl("<div", manuscript, fixed = TRUE),
+  !grepl("\\[@[A-Za-z]", manuscript),
+  grepl("# Methods", manuscript, fixed = TRUE),
+  grepl("# Results", manuscript, fixed = TRUE),
+  grepl("# Discussion", manuscript, fixed = TRUE),
+  grepl("# Declarations", manuscript, fixed = TRUE),
+  grepl("# References", manuscript, fixed = TRUE)
+)
+
+extract_all <- function(pattern, text) {
+  matches <- regmatches(text, gregexpr(pattern, text, perl = TRUE))[[1]]
+  if (identical(matches, character(0)) || identical(matches, "")) character(0) else matches
+}
+
+used_refs <- unique(sub("^#ref-", "", extract_all("#ref-[A-Za-z0-9_-]+", manuscript)))
+defined_refs <- extract_all('<a id="ref-[A-Za-z0-9_-]+">', manuscript)
+defined_refs <- unique(sub('">$', "", sub('^<a id="ref-', "", defined_refs)))
+stopifnot(length(used_refs) > 0, length(setdiff(used_refs, defined_refs)) == 0)
+
+figure_paths <- extract_all("\\(figures/figure-[^)]+\\.png\\)", manuscript)
+figure_paths <- unique(sub("\\)$", "", sub("^\\(", "", figure_paths)))
+stopifnot(length(figure_paths) == 5, all(file.exists(file.path(round_dir, figure_paths))))
+
+stopifnot(
+  nchar(metadata$title) >= 3,
+  nchar(metadata$title) <= 300,
+  nchar(abstract) >= 50,
+  nchar(abstract) <= 3000,
+  nchar(manuscript) >= 200,
+  nchar(manuscript) <= 150000,
+  length(metadata$keywords) <= 20,
+  identical(metadata$license, "CC-BY-4.0"),
+  identical(metadata$authorship, "human")
+)
+
+stopifnot(
+  grepl("11,313 valid responses", abstract, fixed = TRUE),
+  grepl("Withhold Judgement for stable age differences", abstract, fixed = TRUE),
+  grepl("## Proposition 2 — Withhold Judgement", manuscript, fixed = TRUE),
+  grepl("28-, 35-, 42-, and 44-day", manuscript, fixed = TRUE),
+  grepl("December 17, 2026", manuscript, fixed = TRUE),
+  !grepl("11,291 valid responses", manuscript, fixed = TRUE),
+  !grepl("STUB — DO NOT SUBMIT", manuscript, fixed = TRUE),
+  !grepl("TO BE COMPLETED", response, fixed = TRUE),
+  !grepl("TO BE COMPLETED", manuscript, fixed = TRUE)
+)
+
+word_count <- length(strsplit(gsub("[[:space:]]+", " ", manuscript), " ")[[1]])
+report <- c(
+  "# Round 2 local readiness audit",
+  "",
+  paste("Audit date:", format(Sys.time(), tz = "UTC", usetz = TRUE)),
+  "",
+  "Status: **PASS for local scientific, reproduction, and Markdown checks; external validation and submission not performed**",
+  "",
+  "## Checks passed",
+  "",
+  paste0("- Clean manuscript body: ", format(nchar(manuscript), big.mark = ","), " characters; approximately ", format(word_count, big.mark = ","), " words."),
+  paste0("- Abstract: ", nchar(abstract), " characters."),
+  paste0("- Citation targets: ", length(used_refs), " used references; every target is defined."),
+  "- Five local PNG figures are referenced and present.",
+  "- Body begins with Introduction and contains Methods, Results, Discussion, Declarations, and References.",
+  "- No YAML front matter, Quarto include, executable R cell, `index_files` path, raw bibliography `div`, unresolved citation, or completion placeholder remains.",
+  "- Abstract and body use 11,313 valid responses and the revised Proposition 2 recommendation of Withhold Judgement.",
+  "- Proposition 4 explicitly contains 28-, 35-, 42-, and 44-day windows.",
+  "- Metadata retains one human author, seven keywords, and CC-BY-4.0.",
+  "- `R/verify-revision-results.R` separately passes all statistical, grid, bootstrap, figure, and rendered-manuscript checks.",
+  "",
+  "## Provenance and external-action status",
+  "",
+  "- The final source commit is pending the author's repository checkpoint and will be recorded afterward.",
+  "- No round-two Publish.fun validation, figure upload, payload mutation, or revision submission has been performed.",
+  "- A new exact payload hash and explicit author approval are required before any revision endpoint call."
+)
+
+writeLines(report, file.path(round_dir, "AUDIT.md"))
+writeLines(report)

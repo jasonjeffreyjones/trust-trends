@@ -1,0 +1,8 @@
+Round 2 verification: PASS
+Verified at: 2026-12-18 19:59:26 UTC
+Primary estimates: P1 -0.0654968434; P2 0.2618638491; P3 -0.0543572713; P4 -0.0469272455
+Endpoint specifications: 16/16 negative with 95% intervals below zero
+Election specifications: 12/12 present (4 windows x 3 partisan definitions)
+Moving-block bootstrap: 12/12 specifications have 2,000 successful replicates
+Production figures: 5 PNG files present
+Rendered manuscript: present

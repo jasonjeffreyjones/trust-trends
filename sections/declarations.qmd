@@ -1,0 +1,17 @@
+## Declarations
+
+### Data and code availability
+
+The deidentified data analyzed in this article, the complete R analysis code, the Quarto manuscript source, machine-readable results, and the frozen round-two reproduction materials are publicly available at <https://github.com/jasonjeffreyjones/trust-trends>. The command `publish-fun/round-02/reproduction/reproduce.sh` verifies fixed input checksums and regenerates the analyses, figures, and rendered manuscript. The reproduction directory contains an R dependency lockfile, session record, result and artifact checksums, and a verification report.
+
+### Funding
+
+AI Daily data collection was funded by Jason Jeffrey Jones Productions. No additional funding or material support was received for this analysis or manuscript. The funder's interest is in providing free, open datasets; its role in this work was funding the source data collection.
+
+### Competing interests
+
+Jason Jeffrey Jones created and controls AI Daily and Jason Jeffrey Jones Productions, the organization that funded and released the source data. The funder's interest is in providing free, open datasets. The author declares no competing interests.
+
+### Human-subjects ethics
+
+Respondents consented by accepting and completing the online survey and could stop participating at any time without penalty. In the author's assessment, the data collection meets the exemption criteria for survey research in 45 C.F.R. § 46.104(d)(2) because the released records contain no information through which respondents' identities can readily be ascertained, directly or through linked identifiers. No institutional review board or other ethics body made this exemption determination. This analysis uses the deidentified, publicly released dataset.

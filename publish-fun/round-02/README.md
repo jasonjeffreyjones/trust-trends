@@ -1,51 +1,60 @@
-# Publish.fun round 2 workspace
+# Publish.fun round 2 revision workspace
 
-Status: **analysis plan approved in principle; data intake and plan freeze still required before analysis**
+Status: **revision implemented and locally verified; final source commit, Publish.fun validation, figure upload, payload approval, and submission remain pending**
 
-This directory will hold the revision package requested in Publish.fun’s round-one major-revision decision. The reviewed round-one artifacts remain frozen in [`../round-01/`](../round-01/). Nothing in this directory supersedes that record until the revised manuscript has been completed, checked, approved, and submitted.
+Paper ID: `p_J17ZOJyWVVPsooBu`
+Revision date: December 18, 2026
 
-## Confirmed data snapshot
+The reviewed round-one record is preserved unchanged in `../round-01/`. This directory contains the revised manuscript bundle, point-by-point response, production figures, and frozen reproduction materials. No round-two Publish.fun API mutation has been performed.
 
-The revision will use observations through **December 17, 2026**. The requested snapshot is now present at:
+## Scientific outcome
 
-```text
-data/jjjp-ai-support-daily-2026-12-17.csv
+The revision implements all six editor concerns. The final recommendations are:
+
+1. Proposition 1, overall decrease: **Believe**.
+2. Proposition 2, stable age differences: **Withhold Judgement**. The age gradient is large, but its change is too imprecise to establish stability.
+3. Proposition 3, stable female advantage: **Disbelieve**.
+4. Proposition 4, post-election Democratic increase: **Withhold Judgement**.
+
+The Proposition 2 change is the principal departure from round one.
+
+## Frozen input and date rationale
+
+The revision uses `data/jjjp-ai-support-daily-2026-12-17.csv`, SHA-256 `ff0f1c0eec8eb5c15df856809e2daa4b2d6592097d7608cc846bed0bffb40a06`. The manuscript is authored on December 18, 2026. Freezing the cumulative file one day earlier maximizes data coverage and timeliness while retaining a fixed input. The date and analysis windows are described as revision-stage choices, not as preregistered or prespecified.
+
+## Contents
+
+- `REVISION_PLAN.md`: the committed pre-analysis plan and decision history.
+- `PRE_ANALYSIS_AUDIT.md`: public-repository and input-intake audit performed before analysis.
+- `abstract.txt`: revised plain-text abstract.
+- `manuscript-quarto.md`: direct Quarto-to-GFM derivative, retained for provenance.
+- `manuscript.md`: cleaned Publish.fun Markdown body with local round-two figure paths.
+- `metadata.json`: author-confirmed round-one metadata carried forward.
+- `response-letter.md`: complete point-by-point response to all six key concerns.
+- `figures/`: five production figures in PNG and PDF formats.
+- `reproduction/`: input manifest, dependency lock, one-command runner, checksum manifest, and verification report.
+- `api/`: sanitized API records only, currently containing no round-two API action.
+
+Machine-readable estimates and diagnostics are in `../../results/round-02/`.
+
+## Reproduce
+
+From the repository root:
+
+```bash
+publish-fun/round-02/reproduction/reproduce.sh
 ```
 
-Jason confirmed on December 18, 2026 that this is the intended cumulative snapshot. It has not been analyzed. Its checksum, dimensions, date range, fields, and relationship to the round-one snapshot must be recorded before it is used.
+The command verifies fixed inputs, regenerates analyses and figures, renders the manuscript, checks expected results, and writes artifact checksums. The complete offline run passes.
 
-## Why December 17 is the cutoff
+## Remaining approval gates
 
-The revised manuscript is being authored on **December 18, 2026**. Freezing the cumulative data on **December 17, 2026**, one day earlier, is a deliberate choice to maximize the amount of available data and the timeliness of the analysis while retaining a fixed, reproducible input. This is a transparent revision-stage choice, not a claim that the cutoff was prespecified before the data were examined.
+1. Commit and push the finalized source, analysis, results, figures, and revision materials to the public repository.
+2. Record that source commit in the round-two provenance file and derived manuscript.
+3. Review the clean manuscript and response letter.
+4. Validate the revision payload without submitting it.
+5. Obtain explicit approval before uploading figures if new public URLs are required.
+6. Obtain explicit approval of the exact payload SHA-256.
+7. Obtain a separate explicit instruction before calling the Publish.fun revision endpoint.
 
-## Files
-
-- `REVISION_PLAN.md`: complete concern-by-concern work plan and decision gates.
-- `manuscript.md`: stub for the full clean revised manuscript submitted to Publish.fun.
-- `abstract.txt`: stub for the replacement abstract.
-- `response-letter.md`: point-by-point response-letter skeleton keyed to all six editor concerns.
-- `figures/`: placeholder for revised submission figures after the analysis is approved and run.
-- `reproduction/`: placeholder and manifest plan for the frozen data-and-code bundle.
-- `api/`: placeholder for sanitized validation, upload, and revision receipts.
-
-`revision-payload.json`, `SOURCE_COMMIT`, and `SHA256SUMS` will not be created as misleading stubs. They will be generated only after the revised sources and artifacts are final and author-approved.
-
-## Work explicitly not performed yet
-
-- The updated data file has not been loaded or inspected analytically.
-- No statistical analysis has been run.
-- No models, estimates, tables, or figures have been changed.
-- No authoritative Quarto manuscript source has been edited.
-- No figures have been uploaded.
-- No Publish.fun validation or revision endpoint has been called.
-
-## Approval gates
-
-1. Verify and checksum the confirmed December 17 data snapshot.
-2. Freeze the approved methodological decisions in `REVISION_PLAN.md`.
-3. Review and publicly commit the frozen plan before any new analysis is run.
-4. Review the resulting analysis and proposed conclusion changes.
-5. Approve edits to the authoritative Quarto manuscript.
-6. Approve the exact frozen revision payload and its SHA-256 hash.
-7. Separately authorize the external Publish.fun revision submission.
-
+Validation, upload, or repository publication does not authorize the revision submission.
