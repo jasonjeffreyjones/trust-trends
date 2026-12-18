@@ -1,11 +1,11 @@
 # Publish.fun round 2 revision workspace
 
-Status: **revision implemented, pushed, and locally verified; Publish.fun validation, figure upload, payload approval, and submission remain pending**
+Status: **round-two revision submitted to Publish.fun on December 18, 2026; review pending**
 
 Paper ID: `p_J17ZOJyWVVPsooBu`
 Revision date: December 18, 2026
 
-The reviewed round-one record is preserved unchanged in `../round-01/`. This directory contains the revised manuscript bundle, point-by-point response, production figures, and frozen reproduction materials. No round-two Publish.fun API mutation has been performed.
+The reviewed round-one record is preserved unchanged in `../round-01/`. This directory contains the revised manuscript bundle, point-by-point response, production figures, frozen reproduction materials, and sanitized round-two API records.
 
 The authoritative round-two source is commit `ab786d6e4788b5507db548cd733efe5445f01179`, verified on `origin/main` and recorded in `SOURCE_COMMIT`.
 
@@ -50,13 +50,8 @@ publish-fun/round-02/reproduction/reproduce.sh
 
 The command verifies fixed inputs, regenerates analyses and figures, renders the manuscript, checks expected results, and writes artifact checksums. The complete offline run passes.
 
-## Remaining approval gates
+## Submission record
 
-1. Commit and push this small provenance-only follow-up.
-2. Review the clean manuscript and response letter.
-3. Validate the revision payload without submitting it.
-4. Obtain explicit approval before uploading figures if new public URLs are required.
-5. Obtain explicit approval of the exact payload SHA-256.
-6. Obtain a separate explicit instruction before calling the Publish.fun revision endpoint.
+The manuscript content passed Publish.fun validation with no problems or warnings. Five figures use public URLs pinned to commit `cb6da2936173e4b8475a72be355b3343e61bbcf3`, so no separate figure upload was needed. Jason Jeffrey Jones approved exact revision-payload SHA-256 `90cf2c11716711794712dc15c416294d3349aadc0eb20eee9d18c00e5bf2474c` and separately authorized submission.
 
-Validation, upload, or repository publication does not authorize the revision submission.
+The locked revision script made one request at `2026-12-18T21:44:14Z`. Publish.fun accepted paper `p_J17ZOJyWVVPsooBu` as round `2` with status `submitted`. Sanitized validation, preflight, attempt, payload, and response records are in `api/`. Do not resubmit this round; retrieve status instead.

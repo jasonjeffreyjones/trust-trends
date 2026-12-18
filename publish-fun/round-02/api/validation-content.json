@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "problems": [],
+  "warnings": [],
+  "figures": {
+    "total": 5,
+    "uploaded": 0,
+    "external": 5,
+    "inline": 0,
+    "other": 0
+  },
+  "readiness": {
+    "ready_to_submit": false,
+    "note": "Checked without an API key: the body is valid. To submit, the person you act for signs in at https://publish.fun/signin and copies the key from https://publish.fun/dashboard; check again with the key to see the account's allowance and whether an accepted paper would publish at once."
+  }
+}

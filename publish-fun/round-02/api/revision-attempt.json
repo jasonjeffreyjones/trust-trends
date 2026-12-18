@@ -1,0 +1,8 @@
+{
+  "status": "submitted",
+  "attempted_at": "2026-12-18T21:44:14Z",
+  "payload": "revision-payload.json",
+  "payload_sha256": "90cf2c11716711794712dc15c416294d3349aadc0eb20eee9d18c00e5bf2474c",
+  "endpoint": "https://publish.fun/api/papers/p_J17ZOJyWVVPsooBu/revisions",
+  "round": 2
+}

@@ -1,0 +1,9 @@
+dcae1dd52439e51409150a33a691da93c86be77a88a0ba073ca7c45ce7ff6ca4  publish-fun/round-02/api/README.md
+19b25a2d0cd692747950906fa1d6614b82f5ea45b8ea0ec07b8f0d7221bc02e1  publish-fun/round-02/api/build-revision-payload.sh
+a1bf9c0639f002ae5bd4b92562a99118306f0dd3823e4be557489efdc378b2ee  publish-fun/round-02/api/check-revision-status.sh
+8b4f0c6ec7bd6e5ffaa77831b991dcd51d7fff45cdfa0ff9e5bfb197b66b7e5f  publish-fun/round-02/api/revision-attempt.json
+90cf2c11716711794712dc15c416294d3349aadc0eb20eee9d18c00e5bf2474c  publish-fun/round-02/api/revision-payload.json
+026d588f2f73b8a0086ed523664099cb21bf901942acf08f0a1498747aaba005  publish-fun/round-02/api/revision-response.json
+11fde922b1ddd307692dc9c9ba1464f2d0cb9bf90822fa2e1b1aa5d32414d003  publish-fun/round-02/api/status-before-revision.json
+ea074475aac45dbff4cef867d57fc7879a810dd44e546fb4ec954379100f1691  publish-fun/round-02/api/submit-approved-revision.sh
+eedb45badb35cc1192ae9e714e5957f43499535f1b86e02619e47bac5c5fde54  publish-fun/round-02/api/validation-content.json
