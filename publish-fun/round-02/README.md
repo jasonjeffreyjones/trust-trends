@@ -1,11 +1,13 @@
 # Publish.fun round 2 revision workspace
 
-Status: **revision implemented and locally verified; final source commit, Publish.fun validation, figure upload, payload approval, and submission remain pending**
+Status: **revision implemented, pushed, and locally verified; Publish.fun validation, figure upload, payload approval, and submission remain pending**
 
 Paper ID: `p_J17ZOJyWVVPsooBu`
 Revision date: December 18, 2026
 
 The reviewed round-one record is preserved unchanged in `../round-01/`. This directory contains the revised manuscript bundle, point-by-point response, production figures, and frozen reproduction materials. No round-two Publish.fun API mutation has been performed.
+
+The authoritative round-two source is commit `ab786d6e4788b5507db548cd733efe5445f01179`, verified on `origin/main` and recorded in `SOURCE_COMMIT`.
 
 ## Scientific outcome
 
@@ -26,6 +28,7 @@ The revision uses `data/jjjp-ai-support-daily-2026-12-17.csv`, SHA-256 `ff0f1c0e
 
 - `REVISION_PLAN.md`: the committed pre-analysis plan and decision history.
 - `PRE_ANALYSIS_AUDIT.md`: public-repository and input-intake audit performed before analysis.
+- `SOURCE_COMMIT`: authoritative pushed source commit for this revision.
 - `abstract.txt`: revised plain-text abstract.
 - `manuscript-quarto.md`: direct Quarto-to-GFM derivative, retained for provenance.
 - `manuscript.md`: cleaned Publish.fun Markdown body with local round-two figure paths.
@@ -49,12 +52,11 @@ The command verifies fixed inputs, regenerates analyses and figures, renders the
 
 ## Remaining approval gates
 
-1. Commit and push the finalized source, analysis, results, figures, and revision materials to the public repository.
-2. Record that source commit in the round-two provenance file and derived manuscript.
-3. Review the clean manuscript and response letter.
-4. Validate the revision payload without submitting it.
-5. Obtain explicit approval before uploading figures if new public URLs are required.
-6. Obtain explicit approval of the exact payload SHA-256.
-7. Obtain a separate explicit instruction before calling the Publish.fun revision endpoint.
+1. Commit and push this small provenance-only follow-up.
+2. Review the clean manuscript and response letter.
+3. Validate the revision payload without submitting it.
+4. Obtain explicit approval before uploading figures if new public URLs are required.
+5. Obtain explicit approval of the exact payload SHA-256.
+6. Obtain a separate explicit instruction before calling the Publish.fun revision endpoint.
 
 Validation, upload, or repository publication does not authorize the revision submission.

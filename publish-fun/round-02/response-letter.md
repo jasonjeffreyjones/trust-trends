@@ -107,6 +107,8 @@ publish-fun/round-02/reproduction/reproduce.sh
 
 verifies the fixed input, ACS-target, and benchmark checksums; regenerates every machine-readable analysis; builds all production figures; renders the Quarto manuscript; checks expected headline estimates, grid dimensions, convergence, successful bootstrap counts, figure presence, and rendered output; and writes an artifact checksum manifest. The bundle includes `renv.lock`, `session-info.txt`, all specification-level CSVs, the verification report, Census source documentation, and input manifests. The complete offline clean run passed.
 
+The authoritative revised source is Git commit `ab786d6e4788b5507db548cd733efe5445f01179`, recorded in `publish-fun/round-02/SOURCE_COMMIT` and verified on `origin/main`.
+
 We also document the 12 exact duplicate released rows. Because the public data lack a respondent identifier, the primary analysis retains every released row; a sensitivity removes later exact copies. Headline changes are zero or less than 0.04 percentage points.
 
 **Changes made.** Terminology audit; explicit cutoff rationale; fixed checksums; one-command reproduction; dependency and session records; complete result grid; duplicate-row sensitivity; Data and Code Availability declaration.

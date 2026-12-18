@@ -862,7 +862,8 @@ frozen reproduction record.
 The deidentified data analyzed in this article, the complete R analysis
 code, the Quarto manuscript source, machine-readable results, and the
 frozen round-two reproduction materials are publicly available at
-<https://github.com/jasonjeffreyjones/trust-trends>. The command
+<https://github.com/jasonjeffreyjones/trust-trends>. The source version used to derive this revision is Git commit `ab786d6e4788b5507db548cd733efe5445f01179`.
+The command
 `publish-fun/round-02/reproduction/reproduce.sh` verifies fixed input
 checksums and regenerates the analyses, figures, and rendered
 manuscript. The reproduction directory contains an R dependency

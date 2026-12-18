@@ -1,12 +1,12 @@
 # Round 2 local readiness audit
 
-Audit date: 2026-12-18 19:59:58 UTC
+Audit date: 2026-12-18 20:10:05 UTC
 
 Status: **PASS for local scientific, reproduction, and Markdown checks; external validation and submission not performed**
 
 ## Checks passed
 
-- Clean manuscript body: 53,729 characters; approximately 7,310 words.
+- Clean manuscript body: 53,835 characters; approximately 7,322 words.
 - Abstract: 1702 characters.
 - Citation targets: 22 used references; every target is defined.
 - Five local PNG figures are referenced and present.
@@ -19,6 +19,6 @@ Status: **PASS for local scientific, reproduction, and Markdown checks; external
 
 ## Provenance and external-action status
 
-- The final source commit is pending the author's repository checkpoint and will be recorded afterward.
+- Authoritative source commit `ab786d6e4788b5507db548cd733efe5445f01179` is recorded in `SOURCE_COMMIT` and was verified on `origin/main`.
 - No round-two Publish.fun validation, figure upload, payload mutation, or revision submission has been performed.
 - A new exact payload hash and explicit author approval are required before any revision endpoint call.

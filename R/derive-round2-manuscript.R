@@ -77,6 +77,23 @@ text <- gsub(
 text <- gsub("</div>", "", text, fixed = TRUE)
 text <- gsub("<span class=\"nocase\">", "", text, fixed = TRUE)
 text <- gsub("</span>", "", text, fixed = TRUE)
+
+source_commit_path <- "publish-fun/round-02/SOURCE_COMMIT"
+if (file.exists(source_commit_path)) {
+  source_commit <- trimws(readLines(source_commit_path, warn = FALSE)[1])
+  availability_marker <- paste0(
+    "The command[[:space:]]+",
+    "`publish-fun/round-02/reproduction/reproduce\\.sh` verifies"
+  )
+  availability_replacement <- paste0(
+    "The source version used to derive this revision is Git commit `",
+    source_commit, "`.\n",
+    "The command\n",
+    "`publish-fun/round-02/reproduction/reproduce.sh` verifies"
+  )
+  text <- sub(availability_marker, availability_replacement, text, perl = TRUE)
+}
+
 text <- gsub("\n{3,}", "\n\n", text, perl = TRUE)
 text <- sub("\n*$", "\n", text)
 

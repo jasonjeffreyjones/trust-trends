@@ -37,4 +37,4 @@ The latest verified run is recorded in `verification-report.txt`. `renv.lock` re
 - Verification report: `publish-fun/round-02/reproduction/verification-report.txt`
 - Artifact checksums: `publish-fun/round-02/reproduction/ARTIFACT-SHA256SUMS`
 
-The final Git source commit will be recorded after the author commits and pushes the completed revision. That provenance step is intentionally not represented by a placeholder hash.
+The authoritative source commit is `ab786d6e4788b5507db548cd733efe5445f01179`. It is recorded in `../SOURCE_COMMIT` and was verified on `origin/main` before this provenance-only follow-up was prepared.

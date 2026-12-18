@@ -7,13 +7,18 @@ manuscript_path <- file.path(round_dir, "manuscript.md")
 abstract_path <- file.path(round_dir, "abstract.txt")
 response_path <- file.path(round_dir, "response-letter.md")
 metadata_path <- file.path(round_dir, "metadata.json")
+source_commit_path <- file.path(round_dir, "SOURCE_COMMIT")
 
-stopifnot(all(file.exists(c(manuscript_path, abstract_path, response_path, metadata_path))))
+stopifnot(all(file.exists(c(
+  manuscript_path, abstract_path, response_path, metadata_path, source_commit_path
+))))
 
 manuscript <- paste(readLines(manuscript_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 abstract <- paste(readLines(abstract_path, warn = FALSE, encoding = "UTF-8"), collapse = " ")
 response <- paste(readLines(response_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 metadata <- jsonlite::fromJSON(metadata_path)
+source_commit <- trimws(readLines(source_commit_path, warn = FALSE)[1])
+stopifnot(grepl("^[0-9a-f]{40}$", source_commit))
 
 stopifnot(
   startsWith(manuscript, "# Introduction"),
@@ -62,6 +67,7 @@ stopifnot(
   grepl("## Proposition 2 — Withhold Judgement", manuscript, fixed = TRUE),
   grepl("28-, 35-, 42-, and 44-day", manuscript, fixed = TRUE),
   grepl("December 17, 2026", manuscript, fixed = TRUE),
+  grepl(source_commit, manuscript, fixed = TRUE),
   !grepl("11,291 valid responses", manuscript, fixed = TRUE),
   !grepl("STUB — DO NOT SUBMIT", manuscript, fixed = TRUE),
   !grepl("TO BE COMPLETED", response, fixed = TRUE),
@@ -91,7 +97,7 @@ report <- c(
   "",
   "## Provenance and external-action status",
   "",
-  "- The final source commit is pending the author's repository checkpoint and will be recorded afterward.",
+  paste0("- Authoritative source commit `", source_commit, "` is recorded in `SOURCE_COMMIT` and was verified on `origin/main`."),
   "- No round-two Publish.fun validation, figure upload, payload mutation, or revision submission has been performed.",
   "- A new exact payload hash and explicit author approval are required before any revision endpoint call."
 )
