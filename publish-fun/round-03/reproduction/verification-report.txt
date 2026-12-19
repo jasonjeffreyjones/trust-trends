@@ -1,5 +1,5 @@
 Round 3 verification: PASS
-Verified at: 2026-12-19 15:00:22 UTC
+Verified at: 2026-12-19 16:53:48 UTC
 Primary estimates: P1 -0.0654968434; P2 0.2618638491; P3 -0.0543572713; P4 -0.0469272455
 Endpoint specifications: 16/16 negative with 95% intervals below zero
 Same-row comparison: every unweighted complete-case interval excludes zero
