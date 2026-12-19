@@ -14,6 +14,7 @@ stopifnot(all(file.exists(c(
 ))))
 
 manuscript <- paste(readLines(manuscript_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+manuscript_flat <- gsub("[[:space:]]+", " ", manuscript)
 abstract <- paste(readLines(abstract_path, warn = FALSE, encoding = "UTF-8"), collapse = " ")
 response <- paste(readLines(response_path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 metadata <- jsonlite::fromJSON(metadata_path)
@@ -64,12 +65,12 @@ stopifnot(
 stopifnot(
   grepl("11,313 valid responses", abstract, fixed = TRUE),
   grepl("## Proposition 2 — Withhold Judgement", manuscript, fixed = TRUE),
-  grepl("Complete-case restriction does not explain the attenuation", manuscript, fixed = TRUE),
-  grepl("removes any basis for retaining the old 68-day claim", manuscript, fixed = TRUE),
-  grepl("51.7% place the daily argmin at the upper boundary", manuscript, fixed = TRUE),
-  !grepl("falls between the GSS", manuscript, fixed = TRUE),
-  grepl("published online in 2021", manuscript, fixed = TRUE),
-  grepl("December 17, 2026", manuscript, fixed = TRUE),
+  grepl("Complete-case restriction does not explain the attenuation", manuscript_flat, fixed = TRUE),
+  grepl("removes any basis for retaining the old 68-day claim", manuscript_flat, fixed = TRUE),
+  grepl("51.7% place the daily argmin at the upper boundary", manuscript_flat, fixed = TRUE),
+  !grepl("falls between the GSS", manuscript_flat, fixed = TRUE),
+  grepl("published online in 2021", manuscript_flat, fixed = TRUE),
+  grepl("December 17, 2026", manuscript_flat, fixed = TRUE),
   grepl(source_commit, manuscript, fixed = TRUE),
   !grepl("STUB — DO NOT SUBMIT", manuscript, fixed = TRUE),
   !grepl("NOT DRAFTED", response, fixed = TRUE),
