@@ -1482,7 +1482,7 @@ write_result(duplicate_sensitivity, "duplicate-row-sensitivity.csv")
 
 # Session record ----------------------------------------------------------
 
-session_lines <- capture.output(sessionInfo())
+session_lines <- sub("[[:space:]]+$", "", capture.output(sessionInfo()))
 writeLines(session_lines, file.path(output_dir, "session-info.txt"))
 
 message("Round 3 analysis complete. Results written to ", output_dir)
