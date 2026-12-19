@@ -11,9 +11,11 @@ The four propositions receive different answers because they make different comb
 
 The direct evidence is an ending 90-day trust proportion 6.5 percentage points below the beginning proportion. That result is not an artifact of the unusually large weekly batches early in the series: the daily-phase-only estimate is −7.4 points. Nor is it produced by dates with more respondents: equal-date weighting yields −7.1 points for the original windows and −7.5 for the daily-phase windows. All 16 combinations of endpoint width, phase, and weighting are negative, spline endpoint changes are negative at every tested degree of freedom, and moving-block intervals remain below zero.
 
-Composition matters, but it does not supply a simple alternative explanation. Standardizing age, sex, and party reduces the original-window estimate from −6.5 to −5.1 points; adding other released demographics reduces it further to −3.3 points and widens its interval. This attenuation means that some of the raw change is associated with who entered the two endpoint samples. It would be wrong to describe the unadjusted estimate as purely within-composition change.
+Complete-case restriction does not explain the attenuation. Every unweighted same-row estimate remains negative, from −6.1 points in the original core and Census samples to −8.1 in the daily-phase expanded sample, and every interval excludes zero. In the original expanded model, row restriction changes −6.5 to −6.3 points, whereas reweighting changes −6.3 to −3.3. In the daily-phase expanded model, restriction strengthens −7.4 to −8.1 before reweighting attenuates it to −5.6. The measured-margin weights, not merely the loss of incomplete records, produce most of the expanded-model attenuation.
 
-The Census analysis asks a different question. Its original-window point estimate, −6.6 points, is close to the unweighted result, while its daily-phase estimate, −4.0, is smaller. Both intervals are wide because a few observations receive substantial weights and effective sample sizes fall sharply. We regard this as compatible with a decline under an externally calibrated demographic profile, not as proof of nationally representative decline. Taken together, the unweighted, internally standardized, Census-calibrated, alternative-window, and serial-dependence checks justify **Believe** for the stated target—sampled American adults—while requiring caution about the population magnitude.
+The more composition-aggressive specifications are individually non-decisive. Both expanded internal intervals include zero: −3.3 points [−8.3, 1.7] in the original windows and −5.6 [−11.4, 0.2] in the daily-phase windows. Both Census-calibrated intervals also include zero: −6.6 [−14.8, 1.5] and −4.0 [−12.5, 4.6]. The Census weights sharply reduce effective sample size, and their intervals do not establish population change. We therefore do not make these four estimates carry the recommendation.
+
+The basis for **Believe** is the convergence of the full-sample unweighted decline, the core-standardized estimates whose intervals exclude zero, the daily-phase and equal-date analyses, all 16 alternative endpoint specifications, spline sensitivity, and moving-block intervals. The same-row analyses show that complete-case selection does not remove the decline. This recommendation concerns sampled American adults; the aggressive adjustments appropriately widen uncertainty about its magnitude and do not establish a nationally representative trend.
 
 ### Proposition 2 — Withhold Judgement
 
@@ -31,9 +33,9 @@ We are less certain that the gap's magnitude was fixed. The primary 90-day chang
 
 ### Proposition 4 — Withhold Judgement
 
-The data do not support the proposed increase. Combined Democrats' trust is 4.7 points lower after the election in the primary 44-day comparison. Alternative direct estimates range from −1.1 to −4.7 points, and segmented models find no clear upward jump. Democratic identifiers have consistently negative point estimates, while leaners have positive but very imprecise estimates. This separation matters: combining them is conventional, but it conceals potentially different responses.
+The data do not support the proposed increase. Combined Democrats' trust is 4.7 points lower after the election in the primary 44-day comparison. Alternative direct estimates range from −1.1 to −4.7 points, and segmented models find no clear upward jump. Democratic identifiers have consistently negative point estimates, while leaners have positive but very imprecise estimates. This descriptive split motivates further study but does not establish heterogeneity.
 
-We nevertheless stop short of **Disbelieve**. The primary 95% interval extends from −12.2 to +2.8 points, so a small increase remains possible. Only the 28-day-block bootstrap interval excludes zero; the date-clustered and 7- and 14-day-block intervals do not. The leaner group is especially small. The honest conclusion is that the observed point estimates oppose the proposition but do not bound a small increase tightly enough. We therefore **Withhold Judgement**.
+We nevertheless stop short of **Disbelieve**. The primary 95% interval extends from −12.2 to +2.8 points, so a small increase remains possible. Only the 28-day-block bootstrap interval excludes zero; the date-clustered and 7- and 14-day-block intervals do not. With only 44 calendar days on each side, a 28-day block represents about 1.6 nonoverlapping block lengths per side and supplies little independent block information. The leaner group is especially small. The honest conclusion is that the observed point estimates oppose the proposition but do not bound a small increase tightly enough. We therefore **Withhold Judgement**.
 
 The analysis is temporal, not causal. Respondents before and after November 3 are different people; the election was not assigned; and other events can occur in the same period. Even a precise discontinuity would require stronger assumptions than this descriptive design provides.
 
@@ -42,18 +44,18 @@ The analysis is temporal, not causal. Respondents before and after November 3 ar
 ```{r}
 #| label: fig-temporal-resolution
 #| echo: false
-#| fig-width: 10
-#| fig-height: 5.8
-#| fig-cap: "Localization of the steepest fitted decline at daily, weekly, monthly, and quarterly temporal resolutions."
-#| fig-alt: "A dot plot shows that daily and weekly models place the steepest decline in early November 2026, while monthly and quarterly models shift it backward to October and September. The number of time points falls from 968 daily to 12 quarterly."
+#| fig-width: 12
+#| fig-height: 8.5
+#| fig-cap: "Uncertainty and specification sensitivity in the estimated date of steepest fitted decline at daily, weekly, monthly, and quarterly resolutions."
+#| fig-alt: "Three panels show wide and boundary-concentrated intervals around steepest-decline dates, highly skewed paired daily-minus-quarterly intervals, and reversal of the date displacement when bins are coded by their end rather than their start or midpoint."
 figure_resolution
 ```
 
-The chief contribution of daily measurement is localization, not a different headline endpoint slope. Fitting the same spline after aggregating time to day, week, month, and quarter produces similar opening-to-cutoff declines of about 9.9–10.1 points. A coarser survey could therefore recover the broad decrease if its field periods happened to span the endpoints.
+The defensible contribution of daily measurement is preservation of temporal information, not proof that one exact change date has been recovered. Under the primary midpoint coding and the common March 9, 2024–November 8, 2026 support, the day, week, month, and quarter curves all estimate a broad decline of about 7.6–8.0 points. Coarser aggregation therefore preserves the headline decrease in this specification.
 
-Exact dates reveal what those broad comparisons suppress. The daily encoding retains 968 time points and locates the steepest fitted decrease on November 9, 2026. Weekly aggregation retains 148 points and places it on November 6. Monthly aggregation reduces the series to 35 points and shifts the date to October 23; quarterly aggregation leaves 12 points and shifts it to September 2. The 68-day spread between daily and quarterly localization is large relative to an event window. Weekly, monthly, and quarterly bins also each contain a bin spanning observations from both sides of the election, whereas exact dates keep the sides separate.
+Point dates still vary with resolution. The primary four-df models place the steepest decrease on November 8 for daily and weekly data, November 3 for monthly data, and October 12 for quarterly data, a 27-day daily-minus-quarterly displacement. The daily and weekly dates equal the final day of the common search span. In the primary 14-day residual moving-block bootstrap, the daily interval is September 20–November 8, while the weekly and monthly intervals extend from March 10, 2024, to November 8, 2026, and the quarterly interval extends from March 10, 2024, to October 25, 2026. The paired daily-minus-quarterly interval is +8 to +268 days. All 2,000 replicates succeed, but 51.7% place the daily argmin at the upper boundary. These skewed, boundary-concentrated distributions show that an exact date is poorly localized, especially after aggregation.
 
-Daily measurement does not mean that 11 responses can estimate a daily population percentage precisely. Individual daily proportions are noisy, as the election figure makes plain. The advantage comes from preserving calendar order so that researchers can pool transparent windows, identify gaps, compare nearby periods, and revisit event definitions without having first erased timing information.
+The specification grid removes any basis for retaining the old 68-day claim. Across spline degrees of freedom 3–6, start coding places the daily date 25–32 days later than the quarterly date and midpoint coding places it 24–28 days later; end coding places it 9–14 days earlier. Thus the direction itself depends on which calendar date represents a coarse bin. Weekly, monthly, and quarterly bins also each mix pre- and post-election observations, whereas exact dates keep them separate. Daily measurement does not make roughly 11 responses per date precise. Its robust advantage is that it preserves calendar order so researchers can pool transparent windows, identify gaps, and compare alternative aggregations without having erased timing information in advance.
 
 ### External benchmarks and the level gap
 
@@ -82,7 +84,7 @@ Third, the outcome is one forced-choice item. Its response alternatives affect l
 
 Fourth, subgroup precision is uneven. Respondents aged 65+ and Democratic leaners are much fewer than the largest groups. That imbalance is exactly why probability-scale bounds change the Proposition 2 conclusion and why the Proposition 4 subgroup estimates remain inconclusive.
 
-Finally, the analysis is exploratory. Window lengths, spline flexibility, equivalence margins, weighting targets, and block lengths are defensible choices rather than natural constants. We froze a finite grid before running the revised analyses and report its full pattern. The date cutoff maximizes timeliness but was selected during revision, so claims of preregistration would be inappropriate.
+Finally, the analysis is exploratory. Window lengths, spline flexibility, equivalence margins, weighting targets, bin-date conventions, and block lengths are defensible choices rather than natural constants. An argmin date from a smooth curve has an irregular, boundary-concentrated uncertainty distribution here, and its daily-minus-quarterly direction reverses under end coding. We froze a finite grid before running the revised analyses and report its full pattern. The date cutoff maximizes timeliness but was selected during revision, so claims of preregistration would be inappropriate.
 
 ### Predictions for the evidence in December 2027
 

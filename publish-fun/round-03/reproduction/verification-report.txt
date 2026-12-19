@@ -1,0 +1,12 @@
+Round 3 verification: PASS
+Verified at: 2026-12-19 15:00:22 UTC
+Primary estimates: P1 -0.0654968434; P2 0.2618638491; P3 -0.0543572713; P4 -0.0469272455
+Endpoint specifications: 16/16 negative with 95% intervals below zero
+Same-row comparison: every unweighted complete-case interval excludes zero
+Decomposition: all 12 row-restriction plus reweighting identities pass
+Adjusted evidence: both expanded and both Census-calibrated primary intervals include zero
+Temporal support: 48/48 resolution x coding x df estimates use common support
+Temporal bootstrap: 6,000/6,000 paired replicates successful
+Temporal conclusion: primary point difference 27 days; end coding reverses its sign
+Production figures: 5 PNG and 5 PDF files present
+Rendered manuscript: corrected benchmark, same-row interpretation, and tempered localization claim present

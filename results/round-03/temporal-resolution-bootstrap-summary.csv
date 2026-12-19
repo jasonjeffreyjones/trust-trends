@@ -1,0 +1,16 @@
+"block_length","replicates","statistic","resolution","units","estimate_date","median_date","conf_low_date","conf_high_date","estimate_days","median_days","conf_low_days","conf_high_days","lower_boundary_percent","upper_boundary_percent","successful"
+7,2000,"steepest date","day","calendar date","2026-11-08","2026-11-08","2026-10-11","2026-11-08",,,,,1.75,50.7,2000
+7,2000,"steepest date","week","calendar date","2026-11-08","2026-11-06","2024-03-10","2026-11-08",,,,,2.6,43.85,2000
+7,2000,"steepest date","month","calendar date","2026-11-03","2026-11-02","2024-03-10","2026-11-08",,,,,2.95,29.05,2000
+7,2000,"steepest date","quarter","calendar date","2026-10-12","2026-10-11","2024-03-10","2026-10-25",,,,,4.15,0,2000
+7,2000,"daily minus quarterly","day-quarter","days",,,,,27,25,11,949.224999999999,,,2000
+14,2000,"steepest date","day","calendar date","2026-11-08","2026-11-08","2026-09-20","2026-11-08",,,,,1.9,51.7,2000
+14,2000,"steepest date","week","calendar date","2026-11-08","2026-11-06","2024-03-10","2026-11-08",,,,,2.85,44.55,2000
+14,2000,"steepest date","month","calendar date","2026-11-03","2026-11-02","2024-03-10","2026-11-08",,,,,3,28.05,2000
+14,2000,"steepest date","quarter","calendar date","2026-10-12","2026-10-11","2024-03-10","2026-10-25",,,,,4.15,0,2000
+14,2000,"daily minus quarterly","day-quarter","days",,,,,27,25,7.975,267.899999999941,,,2000
+28,2000,"steepest date","day","calendar date","2026-11-08","2026-11-08","2026-10-11","2026-11-08",,,,,1.75,53.15,2000
+28,2000,"steepest date","week","calendar date","2026-11-08","2026-11-06","2025-12-13","2026-11-08",,,,,2.45,46.65,2000
+28,2000,"steepest date","month","calendar date","2026-11-03","2026-11-03","2026-01-22","2026-11-08",,,,,2.4,29.95,2000
+28,2000,"steepest date","quarter","calendar date","2026-10-12","2026-10-11","2024-03-10","2026-10-26",,,,,3.65,0,2000
+28,2000,"daily minus quarterly","day-quarter","days",,,,,27,24,9,36,,,2000

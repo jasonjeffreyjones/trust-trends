@@ -1,6 +1,6 @@
-# Round 2 reproducible analyses requested by the Publish.fun editor.
+# Round 3 reproducible analyses requested by the Publish.fun editor.
 #
-# This script writes machine-readable results to results/round-02/. It does not
+# This script writes machine-readable results to results/round-03/. It does not
 # edit manuscript prose. The frozen inputs are checked before any model runs.
 
 suppressPackageStartupMessages({
@@ -17,7 +17,7 @@ options(scipen = 999)
 
 data_path <- "data/jjjp-ai-support-daily-2026-12-17.csv"
 census_target_path <- "data/acs-2025-national-adult-targets.csv"
-output_dir <- "results/round-02"
+output_dir <- "results/round-03"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 # The authoritative SHA-256 is checked before R starts by the reproduction script.
@@ -447,6 +447,8 @@ composition_results <- list()
 composition_diagnostics <- list()
 composition_balance <- list()
 composition_variable_selection <- list()
+same_row_comparisons <- list()
+adjustment_decompositions <- list()
 
 for (scope in c("original", "daily")) {
   scope_data <- if (scope == "original") primary_window else daily_window
@@ -477,6 +479,7 @@ for (scope in c("original", "daily")) {
     for (win in c(FALSE, TRUE)) {
       label <- paste0("Internal ", definition)
       fit <- fit_raked_contrast(scope_data, variables, targets, label, winsorized = win)
+      same_rows_unweighted <- weighted_period_contrast(fit$data)
       composition_results[[length(composition_results) + 1]] <- bind_cols(
         tibble(scope = scope, adjustment = label, winsorized = win),
         fit$fit$contrast
@@ -485,6 +488,55 @@ for (scope in c("original", "daily")) {
         mutate(scope = scope, .before = 1)
       composition_balance[[length(composition_balance) + 1]] <- fit$balance |>
         mutate(scope = scope, winsorized = win, .before = 1)
+      same_row_comparisons[[length(same_row_comparisons) + 1]] <- bind_rows(
+        bind_cols(
+          tibble(scope = scope, adjustment = label, winsorized = win, estimate_type = "Full-sample unweighted"),
+          unweighted$contrast
+        ) |>
+          mutate(
+            beginning_n = sum(scope_data$window == "Beginning"),
+            end_n = sum(scope_data$window == "End"),
+            row_id_sum = sum(scope_data$row_id),
+            row_id_sum_squares = sum(scope_data$row_id^2)
+          ),
+        bind_cols(
+          tibble(scope = scope, adjustment = label, winsorized = win, estimate_type = "Same-row unweighted"),
+          same_rows_unweighted$contrast
+        ) |>
+          mutate(
+            beginning_n = sum(fit$data$window == "Beginning"),
+            end_n = sum(fit$data$window == "End"),
+            row_id_sum = sum(fit$data$row_id),
+            row_id_sum_squares = sum(fit$data$row_id^2)
+          ),
+        bind_cols(
+          tibble(scope = scope, adjustment = label, winsorized = win, estimate_type = "Adjusted"),
+          fit$fit$contrast
+        ) |>
+          mutate(
+            beginning_n = sum(fit$data$window == "Beginning"),
+            end_n = sum(fit$data$window == "End"),
+            row_id_sum = sum(fit$data$row_id),
+            row_id_sum_squares = sum(fit$data$row_id^2)
+          )
+      )
+      adjustment_decompositions[[length(adjustment_decompositions) + 1]] <- tibble(
+        scope = scope,
+        adjustment = label,
+        winsorized = win,
+        full_sample_unweighted = unweighted$contrast$estimate,
+        same_row_unweighted = same_rows_unweighted$contrast$estimate,
+        adjusted = fit$fit$contrast$estimate,
+        row_restriction_component = same_rows_unweighted$contrast$estimate - unweighted$contrast$estimate,
+        reweighting_component = fit$fit$contrast$estimate - same_rows_unweighted$contrast$estimate,
+        total_change_from_reference = fit$fit$contrast$estimate - unweighted$contrast$estimate,
+        beginning_full_n = sum(scope_data$window == "Beginning"),
+        end_full_n = sum(scope_data$window == "End"),
+        beginning_same_row_n = sum(fit$data$window == "Beginning"),
+        end_same_row_n = sum(fit$data$window == "End"),
+        same_row_id_sum = sum(fit$data$row_id),
+        same_row_id_sum_squares = sum(fit$data$row_id^2)
+      )
     }
   }
 }
@@ -516,6 +568,8 @@ for (scope in c("original", "daily")) {
       "Census calibrated",
       winsorized = win
     )
+    full_unweighted <- weighted_period_contrast(scope_data)
+    same_rows_unweighted <- weighted_period_contrast(fit$data)
     composition_results[[length(composition_results) + 1]] <- bind_cols(
       tibble(scope = scope, adjustment = "Census calibrated", winsorized = win),
       fit$fit$contrast
@@ -524,6 +578,55 @@ for (scope in c("original", "daily")) {
       mutate(scope = scope, .before = 1)
     composition_balance[[length(composition_balance) + 1]] <- fit$balance |>
       mutate(scope = scope, winsorized = win, .before = 1)
+    same_row_comparisons[[length(same_row_comparisons) + 1]] <- bind_rows(
+      bind_cols(
+        tibble(scope = scope, adjustment = "Census calibrated", winsorized = win, estimate_type = "Full-sample unweighted"),
+        full_unweighted$contrast
+      ) |>
+        mutate(
+          beginning_n = sum(scope_data$window == "Beginning"),
+          end_n = sum(scope_data$window == "End"),
+          row_id_sum = sum(scope_data$row_id),
+          row_id_sum_squares = sum(scope_data$row_id^2)
+        ),
+      bind_cols(
+        tibble(scope = scope, adjustment = "Census calibrated", winsorized = win, estimate_type = "Same-row unweighted"),
+        same_rows_unweighted$contrast
+      ) |>
+        mutate(
+          beginning_n = sum(fit$data$window == "Beginning"),
+          end_n = sum(fit$data$window == "End"),
+          row_id_sum = sum(fit$data$row_id),
+          row_id_sum_squares = sum(fit$data$row_id^2)
+        ),
+      bind_cols(
+        tibble(scope = scope, adjustment = "Census calibrated", winsorized = win, estimate_type = "Adjusted"),
+        fit$fit$contrast
+      ) |>
+        mutate(
+          beginning_n = sum(fit$data$window == "Beginning"),
+          end_n = sum(fit$data$window == "End"),
+          row_id_sum = sum(fit$data$row_id),
+          row_id_sum_squares = sum(fit$data$row_id^2)
+        )
+    )
+    adjustment_decompositions[[length(adjustment_decompositions) + 1]] <- tibble(
+      scope = scope,
+      adjustment = "Census calibrated",
+      winsorized = win,
+      full_sample_unweighted = full_unweighted$contrast$estimate,
+      same_row_unweighted = same_rows_unweighted$contrast$estimate,
+      adjusted = fit$fit$contrast$estimate,
+      row_restriction_component = same_rows_unweighted$contrast$estimate - full_unweighted$contrast$estimate,
+      reweighting_component = fit$fit$contrast$estimate - same_rows_unweighted$contrast$estimate,
+      total_change_from_reference = fit$fit$contrast$estimate - full_unweighted$contrast$estimate,
+      beginning_full_n = sum(scope_data$window == "Beginning"),
+      end_full_n = sum(scope_data$window == "End"),
+      beginning_same_row_n = sum(fit$data$window == "Beginning"),
+      end_same_row_n = sum(fit$data$window == "End"),
+      same_row_id_sum = sum(fit$data$row_id),
+      same_row_id_sum_squares = sum(fit$data$row_id^2)
+    )
   }
 }
 
@@ -535,6 +638,10 @@ write_result(composition_results, "proposition1-composition-adjustment.csv")
 write_result(composition_diagnostics, "composition-weight-diagnostics.csv")
 write_result(composition_balance, "composition-balance.csv")
 write_result(composition_variable_selection, "composition-variable-selection.csv")
+same_row_comparisons <- bind_rows(same_row_comparisons)
+adjustment_decompositions <- bind_rows(adjustment_decompositions)
+write_result(same_row_comparisons, "proposition1-same-row-comparisons.csv")
+write_result(adjustment_decompositions, "proposition1-adjustment-decomposition.csv")
 
 spline_sensitivity <- bind_rows(lapply(3:6, function(df_value) {
   model <- glm(trust ~ ns(day, df = df_value), family = binomial(), data = analysis_data)
@@ -801,48 +908,373 @@ floor_date_base <- function(date, unit) {
   as.Date(sprintf("%s-%02d-01", format(date, "%Y"), quarter_month))
 }
 
-resolution_results <- bind_rows(lapply(c("day", "week", "month", "quarter"), function(unit) {
+add_months_start <- function(date, months) {
+  year <- as.integer(format(date, "%Y"))
+  month_zero <- as.integer(format(date, "%m")) - 1L + months
+  new_year <- year + month_zero %/% 12L
+  new_month <- month_zero %% 12L + 1L
+  as.Date(sprintf("%04d-%02d-01", new_year, new_month))
+}
+
+calendar_bin_end <- function(bin_start, unit) {
+  if (unit == "day") return(bin_start)
+  if (unit == "week") return(bin_start + 6L)
+  if (unit == "month") return(add_months_start(bin_start, 1L) - 1L)
+  add_months_start(bin_start, 3L) - 1L
+}
+
+clip_date <- function(date, lower = series_start, upper = series_end) {
+  as.Date(
+    pmin(pmax(as.numeric(date), as.numeric(lower)), as.numeric(upper)),
+    origin = "1970-01-01"
+  )
+}
+
+representative_bin_date <- function(bin_start, unit, coding) {
+  if (unit == "day") return(bin_start)
+  clipped_start <- clip_date(bin_start)
+  clipped_end <- clip_date(calendar_bin_end(bin_start, unit))
+  if (coding == "start") return(clipped_start)
+  if (coding == "end") return(clipped_end)
+  # For an even number of included dates, use the earlier central date.
+  clipped_start + floor(as.integer(clipped_end - clipped_start) / 2)
+}
+
+resolutions <- c("day", "week", "month", "quarter")
+bin_codings <- c("start", "midpoint", "end")
+
+observed_daily <- analysis_data |>
+  group_by(Obs_Date) |>
+  summarise(successes = sum(trust), n = n(), .groups = "drop") |>
+  arrange(Obs_Date)
+
+temporal_support <- bind_rows(lapply(bin_codings, function(coding) {
+  bind_rows(lapply(resolutions, function(unit) {
+    bin_starts <- sort(unique(floor_date_base(observed_daily$Obs_Date, unit)))
+    encoded_dates <- representative_bin_date(bin_starts, unit, coding)
+    tibble(
+      coding = coding,
+      resolution = unit,
+      support_start = min(encoded_dates),
+      support_end = max(encoded_dates)
+    )
+  }))
+})) |>
+  group_by(coding) |>
+  mutate(
+    common_start = max(support_start),
+    common_end = min(support_end),
+    common_days = as.integer(common_end - common_start) + 1L
+  ) |>
+  ungroup()
+
+stopifnot(all(temporal_support$common_start <= temporal_support$common_end))
+write_result(temporal_support, "temporal-resolution-support-audit.csv")
+
+weighted_tabulate <- function(index, weights, nbins) {
+  output <- numeric(nbins)
+  grouped <- rowsum(weights, group = index, reorder = FALSE)
+  output[as.integer(rownames(grouped))] <- grouped[, 1]
+  output
+}
+
+build_temporal_spec <- function(unit, coding, df_value, common_start, common_end) {
+  observed_bin_start <- floor_date_base(observed_daily$Obs_Date, unit)
+  bin_starts <- sort(unique(observed_bin_start))
+  bin_index <- match(observed_bin_start, bin_starts)
+  encoded_dates <- representative_bin_date(bin_starts, unit, coding)
+  encoded_day <- as.integer(encoded_dates - series_start)
+  boundary_knots <- range(encoded_day)
+  basis <- ns(encoded_day, df = df_value, Boundary.knots = boundary_knots)
+  x <- cbind(`(Intercept)` = 1, basis)
+
+  grid_dates <- seq(common_start, common_end, by = "day")
+  grid_day <- as.integer(grid_dates - series_start)
+  prediction_x <- cbind(`(Intercept)` = 1, predict(basis, grid_day))
+
+  original_n <- weighted_tabulate(bin_index, observed_daily$n, length(bin_starts))
+  first_dates <- as.Date(
+    as.numeric(tapply(observed_daily$Obs_Date, bin_index, min)),
+    origin = "1970-01-01"
+  )
+  last_dates <- as.Date(
+    as.numeric(tapply(observed_daily$Obs_Date, bin_index, max)),
+    origin = "1970-01-01"
+  )
+
+  list(
+    resolution = unit,
+    coding = coding,
+    df = df_value,
+    bin_starts = bin_starts,
+    encoded_dates = encoded_dates,
+    encoded_day = encoded_day,
+    bin_index = bin_index,
+    x = x,
+    prediction_x = prediction_x,
+    grid_dates = grid_dates,
+    original_n = original_n,
+    first_dates = first_dates,
+    last_dates = last_dates
+  )
+}
+
+fit_temporal_spec <- function(
+  spec,
+  daily_successes = observed_daily$successes,
+  daily_totals = observed_daily$n
+) {
+  successes <- weighted_tabulate(
+    spec$bin_index,
+    daily_successes,
+    length(spec$bin_starts)
+  )
+  totals <- weighted_tabulate(
+    spec$bin_index,
+    daily_totals,
+    length(spec$bin_starts)
+  )
+  response <- ifelse(totals > 0, successes / totals, 0)
+
+  fit <- tryCatch(
+    suppressWarnings(glm.fit(
+      x = spec$x,
+      y = response,
+      weights = totals,
+      family = binomial()
+    )),
+    error = function(e) NULL
+  )
+  if (is.null(fit) || !isTRUE(fit$converged) || any(!is.finite(fit$coefficients))) {
+    return(list(success = FALSE, steepest_date = as.Date(NA), summary = NULL))
+  }
+
+  predictions <- plogis(drop(spec$prediction_x %*% fit$coefficients))
+  changes <- c(NA_real_, diff(predictions))
+  # which.min returns the earliest date in an exact tie.
+  steepest_index <- which.min(replace(changes, !is.finite(changes), Inf))
+  steepest_date <- spec$grid_dates[steepest_index]
+  bin_mixes_election <- spec$first_dates < election_date & spec$last_dates > election_date
+
+  list(
+    success = TRUE,
+    steepest_date = steepest_date,
+    summary = tibble(
+      resolution = spec$resolution,
+      coding = spec$coding,
+      df = spec$df,
+      time_points = length(spec$bin_starts),
+      median_respondents_per_point = median(spec$original_n),
+      maximum_calendar_span_days = max(as.integer(spec$last_dates - spec$first_dates)) + 1L,
+      support_start = min(spec$encoded_dates),
+      support_end = max(spec$encoded_dates),
+      common_start = min(spec$grid_dates),
+      common_end = max(spec$grid_dates),
+      fitted_start = predictions[1],
+      fitted_end = tail(predictions, 1),
+      fitted_end_minus_start = tail(predictions, 1) - predictions[1],
+      steepest_daily_change_date = steepest_date,
+      steepest_daily_change = changes[steepest_index],
+      bins_mixing_pre_and_post_election = sum(bin_mixes_election)
+    )
+  )
+}
+
+# Preserve exact round-two point estimates as a regression audit. Those values
+# used start-coded bins and searched the full respondent-date span, including
+# beyond the support of the last quarterly encoded date.
+legacy_resolution_results <- bind_rows(lapply(resolutions, function(unit) {
   data <- analysis_data |>
     mutate(
       bin_date = floor_date_base(Obs_Date, unit),
       bin_day = as.integer(bin_date - series_start)
     )
   model <- glm(trust ~ ns(bin_day, df = 4), family = binomial(), data = data)
-  vcov_matrix <- sandwich::vcovCL(model, cluster = data$bin_date, type = "HC1")
   grid <- tibble(
     bin_day = 0:as.integer(series_end - series_start),
     Obs_Date = series_start + bin_day
   )
-  predictions <- predict_probability(model, vcov_matrix, grid) |>
-    mutate(change = estimate - lag(estimate))
-  steepest <- predictions |>
-    filter(is.finite(change)) |>
-    slice_min(change, n = 1, with_ties = FALSE)
-  bin_summary <- data |>
-    group_by(bin_date) |>
-    summarise(
-      n = n(),
-      first_date = min(Obs_Date),
-      last_date = max(Obs_Date),
-      .groups = "drop"
-    )
-  mixed_election <- sum(
-    bin_summary$first_date < election_date & bin_summary$last_date > election_date
-  )
+  estimates <- predict(model, newdata = grid, type = "response")
+  changes <- c(NA_real_, diff(estimates))
+  steepest_index <- which.min(replace(changes, !is.finite(changes), Inf))
   tibble(
     resolution = unit,
-    time_points = nrow(bin_summary),
-    median_respondents_per_point = median(bin_summary$n),
-    maximum_calendar_span_days = max(as.integer(bin_summary$last_date - bin_summary$first_date)) + 1,
-    fitted_start = predictions$estimate[1],
-    fitted_end = tail(predictions$estimate, 1),
-    fitted_end_minus_start = tail(predictions$estimate, 1) - predictions$estimate[1],
-    steepest_daily_change_date = as.character(steepest$Obs_Date),
-    steepest_daily_change = steepest$change,
-    bins_mixing_pre_and_post_election = mixed_election
+    coding = "legacy start",
+    search_start = series_start,
+    search_end = series_end,
+    last_encoded_date = max(data$bin_date),
+    steepest_daily_change_date = grid$Obs_Date[steepest_index],
+    steepest_daily_change = changes[steepest_index]
   )
 }))
+write_result(legacy_resolution_results, "temporal-resolution-legacy-audit.csv")
+
+temporal_sensitivity <- list()
+temporal_specs <- list()
+for (coding_value in bin_codings) {
+  support_row <- temporal_support |>
+    filter(.data$coding == .env$coding_value) |>
+    slice(1)
+  for (df_value in 3:6) {
+    key <- paste(coding_value, df_value, sep = "_")
+    temporal_specs[[key]] <- setNames(lapply(resolutions, function(unit) {
+      build_temporal_spec(
+        unit,
+        coding_value,
+        df_value,
+        support_row$common_start,
+        support_row$common_end
+      )
+    }), resolutions)
+    specification_results <- bind_rows(lapply(temporal_specs[[key]], function(spec) {
+      fit_temporal_spec(spec)$summary
+    }))
+    stopifnot(nrow(specification_results) == length(resolutions))
+    daily_date <- specification_results$steepest_daily_change_date[
+      specification_results$resolution == "day"
+    ]
+    quarterly_date <- specification_results$steepest_daily_change_date[
+      specification_results$resolution == "quarter"
+    ]
+    specification_results$daily_minus_quarterly_days <- as.integer(daily_date - quarterly_date)
+    temporal_sensitivity[[length(temporal_sensitivity) + 1]] <- specification_results
+  }
+}
+temporal_sensitivity <- bind_rows(temporal_sensitivity)
+resolution_results <- temporal_sensitivity |>
+  filter(coding == "midpoint", df == 4)
+stopifnot(nrow(resolution_results) == 4L)
+write_result(temporal_sensitivity, "temporal-resolution-sensitivity.csv")
+write_result(resolution_results, "temporal-resolution-point-estimates.csv")
 write_result(resolution_results, "temporal-resolution-comparison.csv")
+
+# Paired moving-block uncertainty for the primary midpoint, four-df model.
+calendar_dates <- seq(series_start, series_end, by = "day")
+observed_calendar_index <- match(observed_daily$Obs_Date, calendar_dates)
+primary_specs <- temporal_specs[["midpoint_4"]]
+bootstrap_replicates_resolution <- 2000L
+resolution_bootstrap <- list()
+set.seed(20261219)
+
+# A fixed-design residual block bootstrap preserves the fitted temporal trend.
+# Standardized date-level residuals are resampled in calendar blocks and added
+# to the fitted daily counts at their original target dates. One pseudo-dataset
+# is then aggregated and refit at all four resolutions, making contrasts paired.
+daily_spec <- primary_specs[["day"]]
+daily_response <- observed_daily$successes / observed_daily$n
+daily_baseline_fit <- glm.fit(
+  x = daily_spec$x,
+  y = daily_response,
+  weights = observed_daily$n,
+  family = binomial()
+)
+stopifnot(isTRUE(daily_baseline_fit$converged), all(is.finite(daily_baseline_fit$coefficients)))
+daily_fitted_probability <- plogis(drop(daily_spec$x %*% daily_baseline_fit$coefficients))
+daily_scale <- sqrt(observed_daily$n * daily_fitted_probability * (1 - daily_fitted_probability))
+observed_pearson_residual <- (
+  observed_daily$successes - observed_daily$n * daily_fitted_probability
+) / daily_scale
+observed_pearson_residual <- observed_pearson_residual - mean(observed_pearson_residual)
+calendar_residual <- numeric(length(calendar_dates))
+calendar_residual[observed_calendar_index] <- observed_pearson_residual
+
+for (block_length in c(7L, 14L, 28L)) {
+  message("Temporal-resolution bootstrap: ", block_length, "-day blocks")
+  replicate_rows <- vector("list", bootstrap_replicates_resolution)
+  for (replicate_id in seq_len(bootstrap_replicates_resolution)) {
+    sampled_positions <- moving_block_positions(length(calendar_dates), block_length)
+    sampled_residual <- calendar_residual[sampled_positions][observed_calendar_index]
+    pseudo_successes <- round(
+      observed_daily$n * daily_fitted_probability + sampled_residual * daily_scale
+    )
+    pseudo_successes <- pmin(observed_daily$n, pmax(0, pseudo_successes))
+    fitted <- lapply(
+      primary_specs,
+      fit_temporal_spec,
+      daily_successes = pseudo_successes,
+      daily_totals = observed_daily$n
+    )
+    successful <- vapply(fitted, `[[`, logical(1), "success")
+    fitted_dates <- as.Date(
+      vapply(fitted, function(x) as.numeric(x$steepest_date), numeric(1)),
+      origin = "1970-01-01"
+    )
+    names(fitted_dates) <- names(primary_specs)
+    replicate_rows[[replicate_id]] <- tibble(
+      block_length = block_length,
+      replicate = replicate_id,
+      successful = all(successful),
+      day_date = fitted_dates[["day"]],
+      week_date = fitted_dates[["week"]],
+      month_date = fitted_dates[["month"]],
+      quarter_date = fitted_dates[["quarter"]],
+      daily_minus_quarterly_days = as.integer(fitted_dates[["day"]] - fitted_dates[["quarter"]])
+    )
+  }
+  resolution_bootstrap[[length(resolution_bootstrap) + 1]] <- bind_rows(replicate_rows)
+}
+resolution_bootstrap <- bind_rows(resolution_bootstrap)
+write_result(resolution_bootstrap, "temporal-resolution-bootstrap.csv")
+
+summarize_bootstrap_dates <- function(data, column, resolution_label) {
+  values <- as.numeric(data[[column]])
+  values <- values[is.finite(values)]
+  point_date <- resolution_results$steepest_daily_change_date[
+    resolution_results$resolution == resolution_label
+  ]
+  tibble(
+    statistic = "steepest date",
+    resolution = resolution_label,
+    units = "calendar date",
+    estimate_date = as.character(point_date),
+    median_date = as.character(as.Date(median(values), origin = "1970-01-01")),
+    conf_low_date = as.character(as.Date(quantile(values, 0.025, names = FALSE), origin = "1970-01-01")),
+    conf_high_date = as.character(as.Date(quantile(values, 0.975, names = FALSE), origin = "1970-01-01")),
+    estimate_days = NA_real_,
+    median_days = NA_real_,
+    conf_low_days = NA_real_,
+    conf_high_days = NA_real_,
+    lower_boundary_percent = mean(values == as.numeric(min(primary_specs[[resolution_label]]$grid_dates) + 1L)) * 100,
+    upper_boundary_percent = mean(values == as.numeric(max(primary_specs[[resolution_label]]$grid_dates))) * 100,
+    successful = length(values)
+  )
+}
+
+resolution_bootstrap_summary <- bind_rows(lapply(c(7L, 14L, 28L), function(block_value) {
+  block_data <- resolution_bootstrap |>
+    filter(.data$block_length == .env$block_value)
+  date_rows <- bind_rows(lapply(resolutions, function(unit) {
+    summarize_bootstrap_dates(block_data, paste0(unit, "_date"), unit)
+  }))
+  differences <- block_data$daily_minus_quarterly_days
+  differences <- differences[is.finite(differences)]
+  point_difference <- unique(resolution_results$daily_minus_quarterly_days)
+  bind_rows(
+    date_rows,
+    tibble(
+      statistic = "daily minus quarterly",
+      resolution = "day-quarter",
+      units = "days",
+      estimate_date = NA_character_,
+      median_date = NA_character_,
+      conf_low_date = NA_character_,
+      conf_high_date = NA_character_,
+      estimate_days = point_difference,
+      median_days = median(differences),
+      conf_low_days = quantile(differences, 0.025, names = FALSE),
+      conf_high_days = quantile(differences, 0.975, names = FALSE),
+      lower_boundary_percent = NA_real_,
+      upper_boundary_percent = NA_real_,
+      successful = length(differences)
+    )
+  ) |>
+    mutate(
+      block_length = block_value,
+      replicates = bootstrap_replicates_resolution,
+      .before = 1
+    )
+}))
+write_result(resolution_bootstrap_summary, "temporal-resolution-bootstrap-summary.csv")
 
 # Primary models retained for figures and manuscript inline values --------
 
@@ -1053,4 +1485,4 @@ write_result(duplicate_sensitivity, "duplicate-row-sensitivity.csv")
 session_lines <- capture.output(sessionInfo())
 writeLines(session_lines, file.path(output_dir, "session-info.txt"))
 
-message("Round 2 analysis complete. Results written to ", output_dir)
+message("Round 3 analysis complete. Results written to ", output_dir)

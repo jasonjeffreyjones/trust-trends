@@ -1,4 +1,4 @@
-# Production figures and inline objects for the round-two manuscript.
+# Production figures and inline objects for the round-three manuscript.
 
 source("R/revision-analysis.R", encoding = "UTF-8")
 
@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(tidyr)
 })
 
-figure_dir <- "publish-fun/round-02/figures"
+figure_dir <- "publish-fun/round-03/figures"
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 
 pct <- function(x, accuracy = 0.1) scales::percent(x, accuracy = accuracy)
@@ -169,26 +169,46 @@ p1_specs <- ggplot(endpoint_plot_data, aes(estimate, specification, color = wind
   theme_article +
   theme(legend.position = "bottom")
 
-composition_plot_data <- composition_results |>
+composition_plot_data <- same_row_comparisons |>
   filter(!winsorized) |>
+  filter(estimate_type != "Full-sample unweighted") |>
   mutate(
     scope = recode(scope, original = "Full series windows", daily = "Daily-phase windows"),
-    adjustment = factor(
-      adjustment,
-      levels = rev(c("Unweighted", "Internal core", "Internal expanded", "Census calibrated"))
+    specification = case_when(
+      estimate_type == "Same-row unweighted" ~ paste(adjustment, "same rows"),
+      TRUE ~ paste(adjustment, "adjusted")
+    )
+  ) |>
+  bind_rows(
+    same_row_comparisons |>
+      filter(!winsorized, adjustment == "Internal core", estimate_type == "Full-sample unweighted") |>
+      mutate(
+        scope = recode(scope, original = "Full series windows", daily = "Daily-phase windows"),
+        specification = "Full-sample unweighted"
+      )
+  ) |>
+  mutate(
+    specification = factor(
+      specification,
+      levels = rev(c(
+        "Full-sample unweighted",
+        "Internal core same rows", "Internal core adjusted",
+        "Internal expanded same rows", "Internal expanded adjusted",
+        "Census calibrated same rows", "Census calibrated adjusted"
+      ))
     )
   )
 
-p1_adjust <- ggplot(composition_plot_data, aes(estimate, adjustment, color = scope)) +
+p1_adjust <- ggplot(composition_plot_data, aes(estimate, specification, color = scope)) +
   geom_vline(xintercept = 0, color = ink, linewidth = 0.45) +
   geom_errorbarh(aes(xmin = conf_low, xmax = conf_high), height = 0, position = position_dodge(width = 0.45), linewidth = 0.5) +
   geom_point(position = position_dodge(width = 0.45), size = 2.3) +
   scale_x_continuous(labels = label_percent(accuracy = 1), limits = c(-0.16, 0.06)) +
   scale_color_manual(values = c("Full series windows" = purple, "Daily-phase windows" = teal)) +
   labs(
-    title = "C. Adjustment attenuates the decrease",
-    subtitle = "Census intervals widen as calibration weights reduce effective sample size.",
-    x = "Adjusted end minus beginning",
+    title = "C. Row restriction and reweighting are distinct",
+    subtitle = "Each adjustment is paired with an unweighted contrast on its exact complete cases.",
+    x = "End minus beginning",
     y = NULL
   ) +
   theme_article +
@@ -198,7 +218,7 @@ figure_overall <- (p1_time / (p1_specs | p1_adjust)) +
   plot_layout(heights = c(1.15, 1)) +
   plot_annotation(
     title = "Proposition 1: generalized trust was lower at the end of the series",
-    subtitle = "The result survives daily-phase restriction, equal date weighting, window changes, and composition adjustment; external calibration is less precise.",
+    subtitle = "The result survives phase, date-weighting, and window changes; same-row comparisons isolate complete-case restriction from reweighting.",
     caption = source_caption,
     theme = theme_article
   )
@@ -440,38 +460,97 @@ figure_election <- (p4_time / p4_specs) +
   plot_layout(heights = c(1.1, 1)) +
   plot_annotation(
     title = "Proposition 4: evidence for a post-election Democratic increase is absent but imprecise",
-    subtitle = "Combined Democrats decrease by 4.7 points in the 44-day comparison; identifier and leaner estimates differ, with wide intervals.",
+    subtitle = "Combined Democrats decrease by 4.7 points in the 44-day comparison; the small leaner subgroup remains highly uncertain.",
     caption = source_caption,
     theme = theme_article
   )
 
 # Temporal-resolution comparison ----------------------------------------
 
-resolution_plot_data <- resolution_results |>
+resolution_plot_data <- resolution_bootstrap_summary |>
+  filter(block_length == 14, statistic == "steepest date") |>
   mutate(
     resolution = factor(resolution, levels = rev(c("day", "week", "month", "quarter"))),
-    steepest_date = as.Date(steepest_daily_change_date)
+    estimate_date = as.Date(estimate_date),
+    conf_low_date = as.Date(conf_low_date),
+    conf_high_date = as.Date(conf_high_date)
   )
 
-figure_resolution <- ggplot(resolution_plot_data, aes(steepest_date, resolution)) +
-  geom_vline(xintercept = as.Date("2026-11-09"), color = teal, linewidth = 0.5, linetype = "22") +
-  geom_segment(aes(x = min(steepest_date), xend = steepest_date, yend = resolution), color = grid, linewidth = 1) +
-  geom_point(aes(size = time_points, color = resolution), alpha = 0.85) +
-  geom_text(aes(label = paste0(time_points, " points")), nudge_x = 5, hjust = 0, size = 3, color = ink) +
-  scale_x_date(date_breaks = "2 weeks", date_labels = "%b %d, %Y", limits = as.Date(c("2026-08-25", "2026-11-18"))) +
+p5_dates <- ggplot(resolution_plot_data, aes(estimate_date, resolution, color = resolution)) +
+  geom_errorbarh(aes(xmin = conf_low_date, xmax = conf_high_date), height = 0, linewidth = 0.7) +
+  geom_point(size = 3) +
+  geom_text(aes(label = format(estimate_date, "%b %d, %Y")), nudge_x = -5, hjust = 1, size = 3, color = ink) +
+  scale_x_date(date_breaks = "4 months", date_labels = "%b\n%Y", expand = expansion(mult = c(0.01, 0.02))) +
   scale_color_manual(values = c(day = teal, week = blue, month = orange, quarter = purple), guide = "none") +
-  scale_size_continuous(range = c(3, 8), guide = "none") +
   labs(
-    title = "Daily measurement localizes recent change more precisely",
-    subtitle = "Same four-df spline at each resolution; coarser bins mix pre- and post-election dates.",
-    x = "Estimated date of steepest decline",
-    y = "Aggregation",
-    caption = paste(strwrap(source_caption, width = 125), collapse = "\n")
+    title = "A. Timing uncertainty expands under coarser aggregation",
+    subtitle = "Point date and 95% residual moving-block interval; midpoint coding, four-df spline, 14-day blocks.",
+    x = "Estimated date of steepest fitted decline",
+    y = "Aggregation"
   ) +
   theme_article
+
+resolution_difference_plot <- resolution_bootstrap_summary |>
+  filter(statistic == "daily minus quarterly") |>
+  mutate(block = factor(paste0(block_length, " days"), levels = rev(paste0(c(7, 14, 28), " days"))))
+
+p5_difference <- ggplot(resolution_difference_plot, aes(estimate_days, block)) +
+  geom_vline(xintercept = 0, color = ink, linewidth = 0.45) +
+  geom_errorbarh(aes(xmin = conf_low_days, xmax = conf_high_days), height = 0, color = teal, linewidth = 0.65) +
+  geom_point(color = teal, size = 2.8) +
+  scale_x_continuous(
+    trans = pseudo_log_trans(sigma = 10),
+    breaks = c(0, 10, 25, 50, 100, 250, 500, 1000),
+    labels = label_number(accuracy = 1)
+  ) +
+  labs(
+    title = "B. Paired intervals are highly skewed",
+    subtitle = "Daily date minus quarterly date; paired 95% intervals on a transformed axis.",
+    x = "Daily minus quarterly date (days)",
+    y = "Block length"
+  ) +
+  theme_article
+
+resolution_sensitivity_plot <- temporal_sensitivity |>
+  distinct(coding, df, daily_minus_quarterly_days) |>
+  mutate(coding = factor(coding, levels = c("start", "midpoint", "end")))
+
+p5_sensitivity <- ggplot(
+  resolution_sensitivity_plot,
+  aes(df, daily_minus_quarterly_days, color = coding, group = coding)
+) +
+  geom_hline(yintercept = 0, color = ink, linewidth = 0.45) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 2.5) +
+  scale_x_continuous(breaks = 3:6) +
+  scale_color_manual(values = c(start = orange, midpoint = teal, end = purple)) +
+  labs(
+    title = "C. Bin-date coding reverses direction",
+    subtitle = "Positive values place daily later; common support is enforced within each coding.",
+    x = "Spline degrees of freedom",
+    y = "Daily − quarterly (days)"
+  ) +
+  theme_article +
+  theme(legend.position = "bottom")
+
+resolution_caption <- paste(
+  "Source: AI Daily by Jason Jeffrey Jones Productions, frozen Dec. 17, 2026.",
+  "Intervals use 2,000 paired fixed-design residual moving-block replicates.",
+  "The primary common span is Mar. 9, 2024–Nov. 8, 2026; exact dates are estimates, not causal change points.",
+  "The Prolific sample is not nationally representative."
+)
+
+figure_resolution <- (p5_dates / (p5_difference | p5_sensitivity)) +
+  plot_layout(heights = c(1.05, 1)) +
+  plot_annotation(
+    title = "Estimated timing depends on temporal resolution and bin-date coding",
+    subtitle = "The old 68-day point comparison is not robust: common-support midpoint coding yields 27 days, while end coding reverses the sign.",
+    caption = paste(strwrap(resolution_caption, width = 135), collapse = "\n"),
+    theme = theme_article
+  )
 
 save_figure(figure_overall, "figure-1-proposition-1", 13, 9.4)
 save_figure(figure_age, "figure-2-proposition-2", 13, 10.2)
 save_figure(figure_sex, "figure-3-proposition-3", 13, 9.4)
 save_figure(figure_election, "figure-4-proposition-4", 13, 9.2)
-save_figure(figure_resolution, "figure-5-temporal-resolution", 10, 5.8)
+save_figure(figure_resolution, "figure-5-temporal-resolution", 12, 8.5)

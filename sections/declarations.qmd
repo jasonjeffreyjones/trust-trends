@@ -2,7 +2,7 @@
 
 ### Data and code availability
 
-The deidentified data analyzed in this article, the complete R analysis code, the Quarto manuscript source, machine-readable results, and the frozen round-two reproduction materials are publicly available at <https://github.com/jasonjeffreyjones/trust-trends>. The command `publish-fun/round-02/reproduction/reproduce.sh` verifies fixed input checksums and regenerates the analyses, figures, and rendered manuscript. The reproduction directory contains an R dependency lockfile, session record, result and artifact checksums, and a verification report.
+The deidentified data analyzed in this article, the complete R analysis code, the Quarto manuscript source, machine-readable results, and the frozen reproduction materials are publicly available at <https://github.com/jasonjeffreyjones/trust-trends>. The command `publish-fun/round-03/reproduction/reproduce.sh` verifies fixed input checksums and regenerates the analyses, figures, and rendered manuscript. The reproduction directory contains an R dependency lockfile, session record, result and artifact checksums, and a verification report.
 
 ### Funding
 

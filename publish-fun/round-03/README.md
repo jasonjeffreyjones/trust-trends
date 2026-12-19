@@ -1,6 +1,6 @@
 # Publish.fun round 3 workspace
 
-Status: **round-two minor-revision record archived; no round-three analysis, revision drafting, validation, upload, or submission has begun**
+Status: **round-three revision plan approved; local implementation in progress; no external validation, upload, push, or submission authorized**
 
 Paper ID: `p_J17ZOJyWVVPsooBu`
 Setup date: December 18, 2026
@@ -12,7 +12,7 @@ The exact round-two submission is preserved in `../round-02/api/revision-payload
 ## Files
 
 - `BASELINE_COMMIT`: pushed repository commit containing the complete round-two submission archive.
-- `REVISION_PLAN.md`: deliberately incomplete planning stub; it is not an approved analysis or revision plan.
+- `REVISION_PLAN.md`: approved round-three analysis and revision plan.
 - `response-letter.md`: deliberately empty response-letter stub.
 - `api/status/20261218T221313Z.json`: complete sanitized authenticated status record.
 - `api/status/round-02-editorial-decision.json`: exact round-two minor-revision decision.
@@ -21,7 +21,7 @@ The exact round-two submission is preserved in `../round-02/api/revision-payload
 
 ## Next checkpoint
 
-1. Read and discuss the archived decision with Jason Jeffrey Jones.
-2. Draft a complete round-three revision plan only after that discussion.
-3. Do not begin analysis or revise manuscript content until the plan is approved.
+1. Implement the approved analysis and manuscript revision locally.
+2. Complete offline reproduction and scientific audits.
+3. Treat upload, validation, public push, and submission as separate approval gates.
 
